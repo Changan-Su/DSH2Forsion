@@ -139,5 +139,12 @@
 | @xmanrui/dsh-im、dsh-bnnqqbot、@soffits/dsh-telegram-bot 等 | 让外面的聊天软件直接指挥本机的 DSH |
 | dsh-cost-meter | 部分额度查询要填别家控制台的 Cookie；看花费有 balance-dsh 和 dsh-live-token-stats |
 | dsh-claude-style、@deepseek-harness-tui/dsh-tui | 照着别家产品改整个界面，或换成终端界面 |
-| dsh-office-tools、dsh-macro-memory、dsh-motion、dsh-redline、dsh-zhuoer-theme | 体检过了，和已收的做同一件事，用的人更少 |
-| dsh-markdown-studio、dsh-tiddlywiki、dsh-podwave、@oakzhong/dsh-redis-client、@aiwayds/dsh-subagent-registry、dsh-consult-advisor、dsh-learning-coach、dsh-multiview | 体检过了，眼下用的人少，第一批先不收 |
+| dsh-office-tools | 体检过了，没收：办公文档已经有 Office Kit 和 Univer Office |
+| dsh-macro-memory | 体检过了，没收：启动时就要从 Hugging Face 下载模型，长期记忆已经有三个 |
+| dsh-motion | 体检过了，没收：做动画已经有 DrawAI |
+| dsh-redline | 体检过了，没收：对着网页改样式已经有 Design Studio |
+| dsh-zhuoer-theme | 体检过了，没收：配色已经有两套 |
+| dsh-multiview | 体检过了，没收：摆放和切换会话已经有 Talk Map 和 Arrowkey Nav |
+| @aiwayds/dsh-subagent-registry、dsh-consult-advisor | 体检过了，没收：多 Agent 分工已经有好几个 |
+| dsh-tiddlywiki、dsh-learning-coach、@oakzhong/dsh-redis-client | 体检过了，第一批先不收：用得上的人比较窄 |
+| dsh-markdown-studio、dsh-podwave | 体检过了，第一批先不收：累计下载不到 1000 |

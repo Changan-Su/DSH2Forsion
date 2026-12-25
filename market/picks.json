@@ -311,7 +311,14 @@
     { "names": "@xmanrui/dsh-im、dsh-bnnqqbot、@soffits/dsh-telegram-bot 等", "why": "让外面的聊天软件直接指挥本机的 DSH" },
     { "names": "dsh-cost-meter", "why": "部分额度查询要填别家控制台的 Cookie；看花费有 balance-dsh 和 dsh-live-token-stats" },
     { "names": "dsh-claude-style、@deepseek-harness-tui/dsh-tui", "why": "照着别家产品改整个界面，或换成终端界面" },
-    { "names": "dsh-office-tools、dsh-macro-memory、dsh-motion、dsh-redline、dsh-zhuoer-theme", "why": "体检过了，和已收的做同一件事，用的人更少" },
-    { "names": "dsh-markdown-studio、dsh-tiddlywiki、dsh-podwave、@oakzhong/dsh-redis-client、@aiwayds/dsh-subagent-registry、dsh-consult-advisor、dsh-learning-coach、dsh-multiview", "why": "体检过了，眼下用的人少，第一批先不收" }
+    { "names": "dsh-office-tools", "why": "体检过了，没收：办公文档已经有 Office Kit 和 Univer Office" },
+    { "names": "dsh-macro-memory", "why": "体检过了，没收：启动时就要从 Hugging Face 下载模型，长期记忆已经有三个" },
+    { "names": "dsh-motion", "why": "体检过了，没收：做动画已经有 DrawAI" },
+    { "names": "dsh-redline", "why": "体检过了，没收：对着网页改样式已经有 Design Studio" },
+    { "names": "dsh-zhuoer-theme", "why": "体检过了，没收：配色已经有两套" },
+    { "names": "dsh-multiview", "why": "体检过了，没收：摆放和切换会话已经有 Talk Map 和 Arrowkey Nav" },
+    { "names": "@aiwayds/dsh-subagent-registry、dsh-consult-advisor", "why": "体检过了，没收：多 Agent 分工已经有好几个" },
+    { "names": "dsh-tiddlywiki、dsh-learning-coach、@oakzhong/dsh-redis-client", "why": "体检过了，第一批先不收：用得上的人比较窄" },
+    { "names": "dsh-markdown-studio、dsh-podwave", "why": "体检过了，第一批先不收：累计下载不到 1000" }
   ]
 }
