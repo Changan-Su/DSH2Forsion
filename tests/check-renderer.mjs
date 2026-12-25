@@ -22,8 +22,8 @@ const until = async (fn, ms = 3000) => {
 // 卡片顶层不该有散落的文字节点（缺席的段落被 replaceChildren 当成文字 "null" 就会落在这里）
 const strayText = el => [...el.childNodes].filter(c => c.nodeType === 3 && c.textContent.trim()).map(c => c.textContent)
 
-function setup({ locale = 'zh', routes = {}, withSurface = false, tangu = {}, harness = true } = {}) {
-  const window = new Window({ url: 'http://localhost/' })
+function setup({ locale = 'zh', routes = {}, withSurface = false, tangu = {}, harness = true, ext = null, url = 'http://localhost/' } = {}) {
+  const window = new Window({ url })
   globalThis.window = window
   globalThis.document = window.document
   globalThis.Node = window.Node
@@ -60,9 +60,10 @@ function setup({ locale = 'zh', routes = {}, withSurface = false, tangu = {}, ha
     reg.surfaces.push(handle)
     return handle
   } }
-  new Function('ctx', source)(ctx)
+  if (ext) ctx.ext = ext
+  const dispose = new Function('ctx', source)(ctx)
   const setLocale = l => { loc = l; for (const cb of localeSubs) cb(l) }
-  return { window, ctx, reg, calls, setLocale }
+  return { window, ctx, reg, calls, setLocale, dispose }
 }
 
 const status = (over = {}) => ({
@@ -186,7 +187,7 @@ await it('rail page: follows the active conversation — files first, the page D
 })
 
 await it('every string exists in both languages, English has no Chinese characters, placeholders match', () => {
-  const STRINGS = new Function('ctx', `${source}\n;return STRINGS`)({ registerView() {}, registerSettingsView() {}, registerCommand() {} })
+  const STRINGS = new Function('ctx', `${source.replace(/\nreturn \(\) => .*\s*$/, '')}\n;return STRINGS`)({ registerView() {}, registerSettingsView() {}, registerCommand() {} })
   assert.deepEqual(Object.keys(STRINGS.zh).sort(), Object.keys(STRINGS.en).sort())
   for (const [k, v] of Object.entries(STRINGS.en)) {
     assert.ok(!/[㐀-鿿]/.test(v), `en.${k} has Chinese`)
@@ -677,6 +678,58 @@ await it('English UI: workbench card and harness labels switch with the host lan
   const rows = await reg.harness.rows({ agentSlug: 'a' })
   assert.equal(rows[0].text.en, 'Not downloaded yet')
   dispose()
+})
+
+await it('add-on catalogs: the whole list goes to the engine; "complete" only after Forsion has settled; other windows and hosts without the point stay silent', async () => {
+  const realInterval = globalThis.setInterval, realNow = Date.now
+  let now = 1_000_000, poll = null
+  globalThis.setInterval = (fn, ms) => { if (ms === 3000) { poll = fn; return 7 } return realInterval(fn, ms) }
+  Date.now = () => now
+  try {
+    let items = [], restart = true
+    const point = () => ({ items: () => items })
+    const ext = { collection: name => { assert.equal(name, 'plugin-indexes'); return point() } }
+    const step = async ms => { now += ms; poll(); await tick() }
+    const make = opts => setup({ ext, routes: { 'POST /indexes': () => ({ needsRestart: restart }) }, ...opts })
+    const { calls, reg, dispose } = make()
+    const sent = () => calls.filter(c => c.path === '/indexes').map(c => [c.body.items.map(i => i.value.url), c.body.complete])
+    await tick()
+    assert.deepEqual(sent(), [], 'nothing registered yet is not "withdrawn"')
+    items = [{ addonId: 'cat', id: 'main', value: { url: 'https://a.example/i.json', extra: 1 } }]
+    await step(3000); await step(3000)
+    assert.deepEqual(sent(), [[['https://a.example/i.json'], false]])
+    assert.deepEqual([reg.notes.length, reg.refreshed], [1, 1])
+    await step(60_000)
+    assert.deepEqual(sent().at(-1), [['https://a.example/i.json'], true])
+    items = [] // 拓展更新：先撤后加，几秒内就回来
+    await step(3000)
+    assert.deepEqual(sent().at(-1), [['https://a.example/i.json'], true], 'a short gap is not reported')
+    items = [{ addonId: 'cat', id: 'main', value: { url: 'https://a.example/i.json' } }]
+    await step(3000)
+    items = []
+    await step(3000); await step(12_000)
+    assert.deepEqual(sent().at(-1), [[], true])
+    assert.equal(reg.notes.length, 1, 'the notice is shown once')
+    let cleared = null
+    const realClear = globalThis.clearInterval
+    globalThis.clearInterval = id => { cleared = id }
+    dispose(); globalThis.clearInterval = realClear
+    assert.equal(cleared, 7)
+
+    items = [{ addonId: 'cat', id: 'main', value: { url: 'https://a.example/i.json' } }]
+    poll = null
+    assert.deepEqual([make({ url: 'http://localhost/?window=w2' }).calls.length, poll], [0, null], 'a popped-out window')
+    assert.deepEqual([make({ ext: { collection: () => () => {} } }).calls.length, poll], [0, null], 'the host has add-on points switched off')
+    assert.deepEqual([make({ ext: null }).calls.length, poll], [0, null], 'an older host')
+  } finally { globalThis.setInterval = realInterval; Date.now = realNow }
+})
+
+await it('Harness card: a waiting catalog asks for Restart DSH; Discover turned off and an unreadable record are said on the plugins row', async () => {
+  const rows = async indexes => (await setup({ routes: { '/status': status({ indexes }), '/plugins': { plugins: [] } } }).reg.harness.rows({ agentSlug: 'a' }))
+  assert.match((await rows({ needsRestart: true }))[0].hint.zh, /点「重启 DSH」.*中断正在跑的 DSH 对话/)
+  assert.equal((await rows({ count: 1 }))[0].hint, undefined)
+  assert.match((await rows({ discoverOff: true }))[2].hint.zh, /「发现」页关着/)
+  assert.match((await rows({ error: 'cannot read x' }))[2].hint.en, /could not be read.*cannot read x/)
 })
 
 console.log(`check-renderer: ${n} passed`)
