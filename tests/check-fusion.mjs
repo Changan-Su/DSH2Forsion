@@ -235,7 +235,7 @@ try {
   await it('deactivate stops DSH: the connection closes and no DSH process is left', async () => {
     await engine.deactivate()
     await Promise.race([conn.closed, sleep(8000).then(() => { throw new Error('connection did not close') })])
-    if (process.platform !== 'win32') await waitFor('no DSH left', () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8' }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes('--profile forsion') && l.includes(scratch)), 10_000)
+    if (process.platform !== 'win32') await waitFor('no DSH left', () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes('--profile forsion') && l.includes(scratch)), 10_000)
     assert.equal(await resident.connect(), null, 'after deactivate there is no resident process')
   })
 } catch (error) {

@@ -118,7 +118,7 @@ async function boot() {
   await attach()
   return { engine, call, acp, attach, get conn() { return conn } }
 }
-const noDshLeft = () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8' }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes(scratch))
+const noDshLeft = () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes(scratch))
 
 let A = null
 let browser = null

@@ -185,7 +185,7 @@ async function boot() {
   const say = (sessionId, text, ms) => acp('session/prompt', { sessionId, prompt: [{ type: 'text', text }] }, ms)
   return { engine, get conn() { return conn }, attach, call, acp, notify: (method, params) => send({ jsonrpc: '2.0', method, params }), webRpc, pending, webSay, newSession, say, forsion, answer }
 }
-const noDshLeft = () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8' }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes(scratch))
+const noDshLeft = () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes(scratch))
 const wrote = name => existsSync(join(OUTSIDE, name))
 const skillAt = name => existsSync(join(scratch, 'dsh', 'skills', name))
 const stubOnly = (name, fn) => LIVE ? console.log(`skip (stub script, not live) ${name}`) : it(name, fn)
