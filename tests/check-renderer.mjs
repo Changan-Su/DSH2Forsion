@@ -170,6 +170,19 @@ await it('rail page: follows the active conversation — files first, the page D
   await until(() => !el.querySelector('.d2f-rail-box').hidden)
   dispose()
   assert.equal(subs.size, 0, 'unmount unsubscribes')
+  // 头一次还没开成就切走（这一页卸了）：再切回来照样指名开「文件」，不能当成开过、让 DSH 停在它的「开始」页
+  report = () => null
+  setActive({ phase: 'idle', sessionId: 'f6' })
+  const early = reg.views.rail.mount(document.createElement('div'))
+  await until(() => reg.surfaces.length === 3)
+  early()
+  report = (n) => ({ state: 'ok', n: String(n) })
+  const back = document.createElement('div')
+  const disposeBack = reg.views.rail.mount(back)
+  await until(() => reg.surfaces.length === 4)
+  assert.equal(hashOf(reg.surfaces[3].opts.url).get('d2f-rail'), 'files')
+  await until(() => !back.querySelector('.d2f-rail-box').hidden)
+  disposeBack()
 })
 
 await it('every string exists in both languages, English has no Chinese characters, placeholders match', () => {

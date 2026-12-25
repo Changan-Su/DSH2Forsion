@@ -697,7 +697,8 @@ async function harnessRows() {
 // 先在常驻 DSH 里接上这一场（hold），再拿登录地址和回报口令，嵌 DSH 的网页、地址 # 带「哪一页、哪一场、口令、序号」，
 // 由桥的网页端小模块（dsh-bridge/client.js 的右栏模式）只画右侧栏那一页，并把开没开成报回来。
 const RAIL_WAIT_MS = 16_000 // 比网页那边的时限（会话上屏 8 秒 + 等页登记 5 秒）多留一点
-// 这一程里右栏开过的 DSH 会话：头一次开「文件」，之后不指定页（*），留着 DSH 为这一场记住的那页
+// 这一程里右栏开成过的 DSH 会话：头一次开「文件」，之后不指定页（*），留着 DSH 为这一场记住的那页。
+// 网页报回「开成了」才算：还没开成就切走的，DSH 那边什么都没记，下次不指定页会停在它的「开始」页
 const railShown = new Set()
 
 ctx.registerView({
@@ -758,7 +759,7 @@ ctx.registerView({
         if (r?.stopped) { stopped(); return }
         const rep = r?.report
         if (!rep || rep.n !== String(n)) continue
-        if (rep.state === 'ok') { state = 'surface'; note.hidden = true; box.hidden = false; box.style.visibility = ''; return }
+        if (rep.state === 'ok') { state = 'surface'; note.hidden = true; box.hidden = false; box.style.visibility = ''; return true }
         if (rep.state === 'incompatible') { mismatch(); return }
         if (rep.state === 'no-session') { say('no-session', t('railNoSessionTitle'), t('railNoSession')); return }
         failed(rep.reason || rep.state)
@@ -795,7 +796,6 @@ ctx.registerView({
       if (rail?.incompatible) { mismatch(); return }
       if (!rail?.url || !rail.nonce) { failed('no url'); return }
       const kind = railShown.has(esid) ? '*' : 'files'
-      railShown.add(esid)
       const n = ++seq
       const hash = `#d2f-rail=${encodeURIComponent(kind)}&d2f-session=${encodeURIComponent(esid)}&d2f-nonce=${encodeURIComponent(rail.nonce)}&n=${n}`
       if (surface && base === rail.base) {
@@ -808,7 +808,7 @@ ctx.registerView({
         base = rail.base
         syncAppearance()
       }
-      await awaitReport(my, rail.nonce, n)
+      if (await awaitReport(my, rail.nonce, n)) railShown.add(esid)
     }
 
     // 跟着当前对话：换了一场就重来；还没开始的那场每次状态变了（发出第一句）再试

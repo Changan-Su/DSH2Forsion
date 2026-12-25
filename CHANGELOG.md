@@ -8,6 +8,7 @@
 - **工具表和提示词分节**：DSH 0.3 换了这两处的内部结构，桥两种都认。跟版自检多核一项：提示词分节读出来是空的就算不过；工具表读不出来时写明原因。
 - **只支持旧版 DSH 的插件装不上了**：DSH 0.3 会拒绝没声明支持它的插件，例如 `dsh-genui@0.3.3`、`@michengai/dsh-skills-manager@1.4.6`，装它们的新版（`0.3.7`、`1.5.25`）就行。已经装在组合里的旧插件不会挡住 DSH 启动，但会被跳过，在 DSH 插件页更新后恢复。
 - **跟版任务**：每天核的是 npm 的 `latest`。`next` / `alpha` 里更新的版本也跑一遍自检，结果只写进那次运行的摘要，不过也不算失败。
+- **右栏页**：第一次点开、还没开好就切走，再回来会停在 DSH 的「开始」页；现在照样开「文件」。
 - 桥 0.4.0；DSH 0.2.2-rc.3 上照样能跑（退回上一版 DSH 时用得到）。
 - Pins DSH `0.3.0-rc.4` (npm `latest`) and Node `v24.22.3`. DSH now asks for its web sign-in on every plugin route by default, which blocked the bridge with 401; the bridge opts out and keeps its own per-launch secret. The tool list and prompt sections follow DSH 0.3's new shapes, and the follow self-check fails when either cannot be read. DSH 0.3 refuses to install plugins that do not declare support for it and skips ones already in the profile; update them from the DSH plugin page. The daily follow job checks `latest`; newer previews are recorded without failing the run.
 
