@@ -97,6 +97,7 @@ async function review(planFile, out) {
   for (const d of ['home', 'dsh', 'xc', 'xd', 'xs', 'tmp', 'ws', 'data', 'page']) await mkdir(join(work, d), { recursive: true })
   const chrome = process.env.CHROME_EXE || ['/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync)
   if (!chrome) throw new Error('needs Google Chrome to open the DSH page (or set CHROME_EXE)')
+  const browserEnv = { ...process.env } // 浏览器用系统的临时目录：套接字路径超过一百来个字符 Chrome 起不来
   Object.assign(process.env, {
     HOME: join(work, 'home'), USERPROFILE: join(work, 'home'), DSH_HOME: join(work, 'dsh'), XDG_CACHE_HOME: join(work, 'xc'), XDG_DATA_HOME: join(work, 'xd'),
     XDG_STATE_HOME: join(work, 'xs'), TMPDIR: join(work, 'tmp'), DSH_TELEMETRY_DISABLED: '1',
@@ -119,7 +120,7 @@ async function review(planFile, out) {
   await ensureBridge(paths, paths.home, bridgeDir)
   const main = new Sidecar(paths, { cwd: join(work, 'ws') }) // 不启动：体检只要它的组合目录
   const plugins = new PluginManager(paths, { main, bridgeDir, netHook: join(bridgeDir, 'trial-net-hook.mjs'), known: () => ({}), log: () => {}, restart: async () => {} })
-  const browser = await chromium.launch({ executablePath: chrome, headless: true })
+  const browser = await chromium.launch({ executablePath: chrome, headless: true, env: browserEnv })
 
   /** 装上以后真起一次，用无头浏览器打开 DSH 的网页：启动页自己收掉 = 打得开；「Failed to load plugins」= 打不开。 */
   const openPage = async spec => {

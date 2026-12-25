@@ -113,6 +113,10 @@ const STRINGS = {
     toolsOn: '交给 Tangu 的工具 {n} 个：{list}',
     busy: '正在处理：{job}',
     restartNote: '重启 DSH 会中断正在跑的 DSH 对话。',
+    indexesRestart: '插件目录登记好了：点「重启 DSH」，DSH 插件页里就有「发现」可以逛。重启会中断正在跑的 DSH 对话。',
+    indexesNotice: '插件目录登记好了。到用 DSH 的 Agent 的 Harness 卡上点「重启 DSH」，DSH 插件页里就有「发现」可以逛。',
+    indexesOff: '「发现」页关着：在 DSH 插件页打开「自定义插件索引」，就能看到拓展登记的插件目录。',
+    indexesUnreadable: '读不出插件目录的记录，先不加也不撤：{reason}',
     oldHostResident: '这个版本的 Forsion 还不能让 DSH 的对话连这个常驻的 DSH：对话照旧每轮起一个 DSH，工作台里看不到它们。更新 Forsion 后连得上。',
     oldHostSurfaceTitle: '要更新 Forsion',
     oldHostSurface: '这个版本的 Forsion 没有给插件用的受控网页容器，DSH 工作台打不开。更新 Forsion 后再打开；DSH 的对话照旧能用。',
@@ -235,6 +239,10 @@ const STRINGS = {
     toolsOn: '{n} tools offered to Tangu: {list}',
     busy: 'Working on: {job}',
     restartNote: 'Restarting DSH interrupts DSH chats that are running.',
+    indexesRestart: 'A plugin catalog is ready: choose Restart DSH, then browse it under Discover on the DSH plugin page. Restarting interrupts DSH chats that are running.',
+    indexesNotice: 'A plugin catalog is ready. Choose Restart DSH on the Harness card of an agent that runs on DSH, then browse it under Discover on the DSH plugin page.',
+    indexesOff: 'Discover is off: turn on Custom plugin indexes on the DSH plugin page to see the catalogs your add-ons registered.',
+    indexesUnreadable: 'The record of plugin catalogs could not be read, so nothing is added or removed: {reason}',
     oldHostResident: 'This version of Forsion cannot connect DSH chats to this DSH yet: each turn still starts its own DSH, and the workbench does not show those chats. Update Forsion to connect them.',
     oldHostSurfaceTitle: 'Update Forsion',
     oldHostSurface: 'This version of Forsion has no controlled web surface for plugins, so the DSH workbench cannot open. Update Forsion, then open it again; DSH chats still work.',
@@ -671,7 +679,7 @@ async function harnessRows() {
         { id: 'open-workbench', label: both('openWorkbench'), primary: true, run: openWorkbench },
         ...(s.runtime?.installed ? [{ id: 'restart-dsh', label: both('restart'), run: () => { void call('/sidecar/restart', { method: 'POST' }).catch(e => ctx.notify?.(String(e.message ?? e), { level: 'error' })).finally(refresh) } }] : []),
       ],
-    hint: s.fusion?.incompatible ? { zh: `${STRINGS.zh.incompatibleTitle}。${STRINGS.zh.incompatibleChat}${s.runtime?.previous ? '' : STRINGS.zh.noPrevious}`, en: `${STRINGS.en.incompatibleTitle}. ${STRINGS.en.incompatibleChat}${s.runtime?.previous ? '' : ` ${STRINGS.en.noPrevious}`}` } : undefined,
+    hint: s.fusion?.incompatible ? { zh: `${STRINGS.zh.incompatibleTitle}。${STRINGS.zh.incompatibleChat}${s.runtime?.previous ? '' : STRINGS.zh.noPrevious}`, en: `${STRINGS.en.incompatibleTitle}. ${STRINGS.en.incompatibleChat}${s.runtime?.previous ? '' : ` ${STRINGS.en.noPrevious}`}` } : s.indexes?.needsRestart ? both('indexesRestart') : undefined,
   }
   const channel = {
     id: 'channel', label: both('rowChannel'),
@@ -687,9 +695,44 @@ async function harnessRows() {
   const pluginsRow = {
     id: 'dsh-plugins', label: both('rowPlugins'), text: plugins === null ? both('pluginsReading') : plugins.length ? both('pluginsCount', { n: plugins.length }) : both('pluginsNone'),
     actions: [{ id: 'manage-plugins', label: both('pluginsManage'), run: openWorkbench }],
-    hint: both('pluginsHint'),
+    hint: s.indexes?.error ? both('indexesUnreadable', { reason: s.indexes.error }) : s.indexes?.discoverOff ? both('indexesOff') : both('pluginsHint'),
   }
   return [runtime, channel, pluginsRow]
+}
+
+// ── 拓展登记的插件目录 ────────────────────────────────────────────────────────────────
+// 拓展往位置 plugin-indexes 里放 { id, value: { url } }，这里把整份名单报给引擎半身，由它加进 DSH 的「发现」页、拓展走了再撤。
+// 宿主只给「此刻有哪些」，没有变化通知，所以隔几秒看一眼。拓展位置开关没开的宿主上没有 items：那是「不知道」，什么都不报。
+const INDEX_POLL_MS = 3000
+// 名单齐没齐：Forsion 启动时拓展晚于本插件登记，更新拓展时会先撤后加。开了这么久、又这么久没再变，名单里没有的才算真撤了
+const INDEX_SETTLED_MS = 60_000
+const INDEX_QUIET_MS = 10_000
+// 每个窗口各有一份拓展登记，只由主窗口报：弹出的窗口不一定装着全部拓展，报上来会把别人的撤掉
+const mainWindow = (() => { try { return !new URLSearchParams(window.location.search).get('window') } catch { return false } })()
+const indexPoint = mainWindow ? ctx.ext?.collection?.('plugin-indexes') : null
+let indexTimer = null
+if (typeof indexPoint?.items === 'function') {
+  const startedAt = Date.now()
+  let seen = null, changedAt = startedAt, sent = null, busy = false, noticed = false
+  const report = async () => {
+    if (busy) return
+    const items = indexPoint.items().map(({ addonId, id, value }) => ({ addonId, id, value: { url: value?.url } }))
+    const key = JSON.stringify(items), now = Date.now()
+    if (key !== seen) { seen = key; changedAt = now }
+    const complete = now - startedAt >= INDEX_SETTLED_MS && now - changedAt >= INDEX_QUIET_MS
+    // 一个都没登记、名单也还没齐：没什么可报的
+    if (!items.length && !complete) return
+    if (sent === `${key}${complete}`) return
+    busy = true
+    try {
+      const r = await call('/indexes', { method: 'POST', body: { items, complete } })
+      sent = `${key}${complete}`
+      harness?.refresh()
+      if (r.needsRestart && !noticed) { noticed = true; ctx.notify?.(t('indexesNotice')) }
+    } catch { /* 引擎还没起来：下一轮再报 */ } finally { busy = false }
+  }
+  indexTimer = setInterval(() => void report(), INDEX_POLL_MS)
+  void report()
 }
 
 // ── 右栏页（第 2 档）：DSH 跑的对话，右栏「详情 / 文件 / 大纲」后面多一页，里面是 DSH 右侧栏本来的样子 ──────────
@@ -989,3 +1032,5 @@ ctx.registerCommand({
   title: () => t('cmdManage'),
   run: () => openManage(),
 })
+
+return () => clearInterval(indexTimer)

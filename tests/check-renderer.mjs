@@ -66,7 +66,7 @@ function setup({ locale = 'zh', routes = {}, withSurface = false, tangu = {}, ha
 }
 
 const status = (over = {}) => ({
-  pluginVersion: '0.4.0', dshVersion: '0.3.0-rc.4', pinnedVersion: '0.3.0-rc.4', nodeVersion: 'v24.22.3',
+  pluginVersion: '0.5.0', dshVersion: '0.3.0-rc.4', pinnedVersion: '0.3.0-rc.4', nodeVersion: 'v24.22.3',
   runtime: { installed: true, installedVersions: ['0.3.0-rc.4'], previous: null }, job: { running: false, lines: [] },
   fusion: { home: '/home/u/.dsh', profile: 'forsion', incompatible: null, resident: true, events: [] },
   channel: { published: null, latest: null }, sidecar: { state: 'running', base: 'http://127.0.0.1:4100' },

@@ -9,6 +9,7 @@ import { listModels, modelSeesImages, resolveModel, readModelBody, streamModelRe
 import { APPROVAL_EVENT, createApprovalRouter } from './approvals.js'
 import { createRailReports } from './rail.js'
 import { executeTool, toolSchemas } from './dsh-tools.js'
+import { changeIndexes, readIndexes } from './indexes.js'
 
 export { executeTool }
 
@@ -16,7 +17,7 @@ export const name = 'dsh2forsion-bridge'
 export const inject = ['tools', 'webServer', 'systemPrompt', 'sessionProjections', 'skills', 'llm']
 
 const PREFIX = '/forsion-bridge'
-const BRIDGE_VERSION = '0.4.0'
+const BRIDGE_VERSION = '0.5.0'
 const MAX_BODY = 1 << 20
 const MAX_RAIL_BODY = 64 << 10
 const APPROVAL_TTL_MS = 60_000
@@ -273,6 +274,9 @@ async function handle(ctx, state, req, res) {
       state.approved.delete(callId)
     }
   }
+  // 「发现」页的插件目录地址：拓展登记的由引擎半身加进来、撤掉
+  if (req.method === 'GET' && path === `${PREFIX}/indexes`) return send(res, 200, readIndexes(ctx))
+  if (req.method === 'POST' && path === `${PREFIX}/indexes`) return send(res, 200, await changeIndexes(ctx, JSON.parse(await readBody(req))))
   if (req.method === 'POST' && path === `${PREFIX}/appearance`) {
     const body = JSON.parse(await readBody(req))
     return send(res, 200, await applyAppearance(ctx, body))

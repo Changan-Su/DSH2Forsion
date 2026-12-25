@@ -2,13 +2,14 @@
   "id": "dsh2forsion",
   "name": "DSH2Forsion",
   "nameEn": "DSH2Forsion",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "apiVersion": 1,
   "minAppVersion": "2.13.4",
   "isDesktopOnly": true,
   "description": "在 Forsion 里常驻一个 DeepSeek Harness：DSH 这个 Agent 的对话连它，DSH 工作台开它自己的界面，在工作台里装 DSH 插件前先体检。完整能力需要新版 Forsion。兼容 DeepSeek Harness，非 DeepSeek 官方出品。",
   "descriptionEn": "Keeps one DeepSeek Harness running in Forsion: chats with the DSH agent connect to it, the DSH workbench opens its own interface, and DSH plugins installed there are checked first. Full support requires an updated Forsion. Compatible with DeepSeek Harness; not made or endorsed by DeepSeek.",
   "main": "main.js",
+  "extensionPoints": [{ "name": "plugin-indexes", "kind": "collection" }],
   "onboarding": {
     "intro": "第一次使用会下载兼容运行时（约 1.1 GB 磁盘）。DSH 用你自己的 DSH 目录，另用一份名叫 forsion 的组合。",
     "steps": [

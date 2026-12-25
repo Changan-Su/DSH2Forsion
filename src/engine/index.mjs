@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { DSH_VERSION, ENGINE_ID, NODE_VERSION, PLUGIN_ID, PROFILE } from './constants.mjs'
 import { activeVersion, compareVersions, fetchChannel, installedVersions, PLUGIN_VERSION, previousVersion, setActiveVersion, storedManifest, verifiedVersions } from './channel.mjs'
 import { ensureFusedProfile } from './fusion.mjs'
+import { PluginIndexes } from './indexes.mjs'
 import { layout, resolveDshHome } from './layout.mjs'
 import { PluginManager } from './plugins.mjs'
 import { ensureBridge, userPlugins } from './profile.mjs'
@@ -65,6 +66,8 @@ export function createPlugin() {
         catch (error) { profileError = String(error.message ?? error); throw error }
         if (disposed) throw offline
         if (await ensureBridge(paths, paths.home, bridgeDir, { log })) log('bridge installed / updated')
+        // 拓展登记的插件目录要用「发现」页：只在 DSH 没起来的这一刻往组合里写。出错不挡 DSH 启动
+        await indexes.beforeStart().catch(error => log(`plugin indexes: ${error.message}`))
         if (disposed) throw offline
         await sidecar.start()
         if (disposed) { await sidecar.stop(1000); throw offline }
@@ -78,6 +81,7 @@ export function createPlugin() {
           throw new Error(incompatible.reason)
         }
         incompatible = null
+        void indexes.afterStart().catch(error => log(`plugin indexes: ${error.message}`))
         await plugins.saveLastGood().catch(error => log(`save last good failed: ${error.message}`))
         await tools.refresh()
         if (disposed) return
@@ -98,7 +102,8 @@ export function createPlugin() {
         await stop()
         if (!disposed) await start().catch(error => log(`restart failed: ${error.message}`))
       }
-      const plugins = new PluginManager(paths, { main: sidecar, bridgeDir, netHook, known, log, restart })
+      const indexes = new PluginIndexes(paths, { sidecar, log })
+      const plugins = new PluginManager(paths, { main: sidecar, bridgeDir, netHook, known, log, restart, restored: () => indexes.afterRestore() })
 
       // 工作台里装插件：桥把安装停住 → 这里体检 → 界面问用户 → 回桥放行 / 拒绝
       const reviews = {
@@ -157,6 +162,7 @@ export function createPlugin() {
         paths = layout(root, process.platform, { dshHome, dshVersion: version })
         sidecar.paths = paths
         plugins.paths = paths
+        indexes.paths = paths
         incompatible = null
         log(`switched to DSH ${version}`)
         if (!disposed) await start().catch(error => log(`start on DSH ${version} failed: ${error.message}`))
@@ -281,6 +287,8 @@ export function createPlugin() {
         reviews: reviews.list().filter(r => r.state === 'checking' || r.state === 'ready').length,
         // DSH 自己的审批:mode 'forsion' = Forsion 发的轮问到 Forsion 的审批卡;'workbench' = 自检没过,退回工作台提示(reason 写原因)
         approvals: sidecar.state === 'running' ? await sidecar.bridge('/approvals', { signal: AbortSignal.timeout(1500) }).catch(() => null) : null,
+        // 拓展登记的插件目录（DSH「发现」页）：加上了几个、要不要重启 DSH 才生效
+        indexes: indexes.status(),
         settings: settings(),
         nativeSkills: { supported: typeof ctx.registerSkillProvider === 'function' },
       })
@@ -331,6 +339,8 @@ export function createPlugin() {
           if (sidecar.state !== 'running') return { ok: false, reason: 'not running' }
           return sidecar.bridge('/appearance', { method: 'POST', body: JSON.stringify({ theme: req.body?.theme, locale: req.body?.locale }) })
         }))
+        // 界面半身把拓展登记的插件目录整份报来；complete = 拓展都登记完了，名单里没有的才算撤
+        router.post('/indexes', (req, res) => send(res, () => indexes.sync(req.body?.items, req.body?.complete)))
         router.get('/plugins', (_req, res) => send(res, async () => ({ plugins: await plugins.list(), known: known() })))
         router.get('/reviews', (_req, res) => send(res, () => ({ reviews: reviews.list() })))
         router.post('/reviews/decide', (req, res) => send(res, () => reviews.decide(String(req.body?.id ?? ''), req.body?.allow === true)))
