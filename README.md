@@ -90,19 +90,19 @@ DSH 工作台插件页的「发现」读的是「目录」（DSH 叫插件索引
 
 改了 `picks.json` 里的文案或分类：`node market/build.mjs render` 重写目录和清单，`npm run check` 会核它们对得上。
 
-**拓展点 `plugin-indexes`**：别的拓展也能登记自己的目录。清单里写 `"extends": "dsh2forsion"`，代码里：
+**拓展点 `plugin-indexes`**：别的拓展也能登记自己的目录。清单里写 `"extends": { "id": "dsh2forsion", "uses": { "points": ["plugin-indexes"] } }`，代码里：
 
 ```js
 ctx.base.point('plugin-indexes').add({ id: 'my-catalog', value: { url: 'https://example.com/index.json' } })
 ```
 
 - 只收 `https://` 的地址（本机地址可以用 `http://`，给测试用）。DSH 不跟跳转，网址要直接给出 JSON。
-- 登记和撤销在下次启动 DSH 时生效，Harness 卡上会提示「重启 DSH」；有对话在跑时不会自己重启。
+- 「发现」页还没打开过时，登记以后要重启 DSH 才看得到，Harness 卡上会提示。DSH2Forsion 不会自己重启它。「发现」页开着时，登记和撤销当场生效。
 - 停用或卸载拓展，只撤它自己加的那条。用户自己加过的同一个网址不动。
-- 头一次登记时替用户打开「发现」页；用户关掉以后不再替他打开。
+- 头一次登记时替用户打开「发现」页；用户关掉以后不再替他打开。用户在 DSH 里删掉的地址，也不再加回去。
 - 要 Forsion 2.15.3 以上，并且打开了插件拓展点（`pluginAddonPointsEnabled`）。
 
-An add-on in `addons/dsh-catalog/` puts a reviewed catalog into Discover on DSH's plugin page. To propose a plugin, add an entry to `market/picks.json` and open a pull request; the `market` workflow installs and starts it on a throwaway machine, and version, checksum and license come from npm only. The job runs weekly and opens a pull request; nothing reaches users before it is merged. A plugin that cannot be read or measured keeps its last accepted version, and a catalog that would lose more than 30% is not written. Other add-ons can register their own catalog through the `plugin-indexes` extension point shown above; it takes effect when DSH restarts, turning the add-on off withdraws only its own entry, and a Discover page the user switched off stays off.
+An add-on in `addons/dsh-catalog/` puts a reviewed catalog into Discover on DSH's plugin page. To propose a plugin, add an entry to `market/picks.json` and open a pull request; the `market` workflow installs and starts it on a throwaway machine, and version, checksum and license come from npm only. The job runs weekly and opens a pull request; nothing reaches users before it is merged. A plugin that cannot be read or measured keeps its last accepted version, and a catalog that would lose more than 30% is not written. Other add-ons can register their own catalog through the `plugin-indexes` extension point shown above; the first registration needs a DSH restart to show Discover (the Harness card says so, DSH2Forsion never restarts it by itself), later ones apply at once. Turning the add-on off withdraws only its own entry, and a Discover page the user switched off stays off.
 
 ## 开发 / Development
 
