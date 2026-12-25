@@ -53,6 +53,9 @@ jobs:
         if: ${{ !cancelled() }}
         shell: bash
         run: DSH2FORSION_ROOT="$PWD/$(ls -d .tmp/fusion-*/plugin-data | tail -1)" npm run test:bridge
+      - name: Add-on catalogs in DSH's Discover
+        shell: bash
+        run: DSH2FORSION_ROOT="$PWD/$(ls -d .tmp/fusion-*/plugin-data | tail -1)" npm run test:indexes
       - name: Approvals across Forsion and the workbench
         if: ${{ !cancelled() && runner.os == 'Linux' }}
         shell: bash
