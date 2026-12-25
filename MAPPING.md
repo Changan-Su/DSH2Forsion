@@ -1,6 +1,6 @@
 # DSH → Forsion 映射 / Mapping
 
-目标是 DSH Agent 级能力与 Tangu、WebUI 级内容与 Forsion 无缝兼容。后台复用 DSH 运行时只是实现手段；整页嵌入、另建 DSH 会话或另外登录不构成目标达成。下表区分当前实现与目标缺口。钉死版本：DSH `0.2.2-rc.3`（0.2.0 起）。
+目标是 DSH Agent 级能力与 Tangu、WebUI 级内容与 Forsion 无缝兼容。后台复用 DSH 运行时只是实现手段；整页嵌入、另建 DSH 会话或另外登录不构成目标达成。下表区分当前实现与目标缺口。钉死版本：DSH `0.3.0-rc.4`（0.4.0 起）。
 
 The goal is native use of DSH agent capabilities in Tangu and WebUI contributions in Forsion. Reusing the DSH runtime is an implementation choice. Whole-page embedding and separate DSH sessions/accounts do not meet that goal.
 

@@ -26,7 +26,8 @@ jobs:
         run: git diff --exit-code -- plugin
       - run: npm run check
 
-  # 真下载运行时（约 1.1 GB）、真起融合组合（网页界面 + 对话入口）、ACP 建会话、在 DSH 插件页装 dsh-genui 并走装前体检。
+  # 真下载运行时（约 1.1 GB）、真起融合组合（网页界面 + 对话入口）、ACP 建会话、在 DSH 插件页装 dsh-genui 并走装前体检，
+  # 再核桥在 DSH 里读到的工具 / 提示词 / 技能，和两边的审批。
   # Linux 每次跑；macOS / Windows 手动触发时跑。
   sidecar:
     needs: check
@@ -47,3 +48,11 @@ jobs:
       - run: npm run test:fusion
         env:
           DSH2FORSION_FRESH: '1'
+      # 用上一步装好的运行时，不再下载
+      - name: What the bridge reads and runs inside DSH
+        shell: bash
+        run: DSH2FORSION_ROOT="$PWD/$(ls -d .tmp/fusion-*/plugin-data | tail -1)" npm run test:bridge
+      - name: Approvals across Forsion and the workbench
+        if: runner.os == 'Linux'
+        shell: bash
+        run: DSH2FORSION_ROOT="$PWD/$(ls -d .tmp/fusion-*/plugin-data | tail -1)" npm run test:approvals

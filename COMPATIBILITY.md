@@ -1,6 +1,23 @@
 # 兼容性 / Compatibility
 
-0.2.0 起钉死 DSH `0.2.2-rc.3`。下面的 M0 矩阵是在 `0.2.1-rc.2` 上跑的，没在 0.2.2-rc.3 上重跑；0.2.0 的装前体检只在评级对应的 DSH 版本上才参考它（`known.json` 的 `matrixDsh`），其余一律看那次实测。
+0.4.0 起钉死 DSH `0.3.0-rc.4`（0.2.0 到 0.3.0 是 `0.2.2-rc.3`）。下面的 M0 矩阵是在 `0.2.1-rc.2` 上跑的，之后的版本都没重跑；装前体检只在评级对应的 DSH 版本上才参考它（`known.json` 的 `matrixDsh`），其余一律看那次实测。
+
+0.4.0 实跑（2026-12-25，macOS arm64，全新隔离目录，本机假模型）：
+
+| 检查 | DSH 0.3.0-rc.4 | DSH 0.2.2-rc.3 |
+|---|---|---|
+| `npm run test:fusion`（常驻进程、ACP、工作台、装前体检） | 9/9 | 9/9 |
+| `npm run test:bridge`（工具表、提示词分节、执行、技能、外观） | 3/3 | 3/3 |
+| `npm run test:approvals`（两边的审批） | 14/14 | 14/14 |
+| 右栏页 `tests/check-rail.mjs` | 12/12 | 未跑 |
+| 截图类工具 `tests/check-images.mjs` | 3/3 | 未跑 |
+
+DSH 0.3 按插件声明的版本范围（`engines.dsh` 和对 DSH 各包的依赖范围）判断支不支持：不支持的装不上；已经在组合里的，启动时跳过、别的照常（实测 `dsh-genui@0.3.3`）。测试用的两个社区插件因此换了新版，两个新版在两版 DSH 上都能装：
+
+| 插件 | DSH 0.3.0-rc.4 | 换掉的旧版 |
+|---|---|---|
+| `dsh-genui@0.3.7` | 体检通过，热加载，DSH 没重启 | `0.3.3`：DSH 0.3 拒绝安装 |
+| `@michengai/dsh-skills-manager@1.5.25` | 报告写明 koffi 的构建脚本；在 DSH 插件页允许后装上，要重启 | `1.4.6`：DSH 0.3 拒绝安装 |
 
 0.2.0 在融合组合上实跑（官方 DSH 0.2.2-rc.3、全新隔离目录、本机假模型，`npm run test:fusion`，2026-11-15）：
 
@@ -9,7 +26,7 @@
 | `dsh-genui@0.3.3` | 0 个工具；提示词 +57,982 字（`genui:cards` 一节）；各部分都启动；启动时没有外连 | 热加载，DSH 没重启，开着的会话还在 |
 | `dsh-free-search@0.9.48` | 9 个工具；提示词 +2,003 字（`free-search:engines`）；各部分都启动；启动时连了 `www.cloudflare.com` | 同上 |
 
-拒绝时插件没有进组合（负对照）。`@michengai/dsh-skills-manager@1.4.6` 还没在融合组合上跑。
+拒绝时插件没有进组合（负对照）。
 
 v0.1：钉死 DSH `0.2.1-rc.2`。数据来自 M0 兼容矩阵（2026-10-18，Linux x64），原始结果在 [`spike/m0/results/2026-10-18/`](spike/m0/results/2026-10-18/)，随包发的评级在 [`compat/known.json`](compat/known.json)。
 

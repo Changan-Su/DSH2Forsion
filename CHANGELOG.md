@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 — 未发布 / Unreleased
+
+换到 DSH `0.3.0-rc.4`（上游 npm `latest`），Node 换到 `v24.22.3`（DSH 0.3 要求 24.22.3 起）。
+
+- **桥在 DSH 0.3 上能用了**：DSH 从 0.2.3 起，插件登记的网页路由缺省要先登录 DSH 网页，桥的请求在到桥之前就被挡下，返回 401，融合自检过不了、工作台停用。桥现在声明自己的路由不走 DSH 的登录，照旧由每次启动新生成的密钥把关：没带密钥、密钥不对、只带 DSH 的登录 cookie，都拿不到东西；别的网页来的请求 DSH 先按来源拒掉。
+- **工具表和提示词分节**：DSH 0.3 换了这两处的内部结构，桥两种都认。跟版自检多核一项：提示词分节读出来是空的就算不过；工具表读不出来时写明原因。
+- **只支持旧版 DSH 的插件装不上了**：DSH 0.3 会拒绝没声明支持它的插件，例如 `dsh-genui@0.3.3`、`@michengai/dsh-skills-manager@1.4.6`，装它们的新版（`0.3.7`、`1.5.25`）就行。已经装在组合里的旧插件不会挡住 DSH 启动，但会被跳过，在 DSH 插件页更新后恢复。
+- **跟版任务**：每天核的是 npm 的 `latest`。`next` / `alpha` 里更新的版本也跑一遍自检，结果只写进那次运行的摘要，不过也不算失败。
+- 桥 0.4.0；DSH 0.2.2-rc.3 上照样能跑（退回上一版 DSH 时用得到）。
+- Pins DSH `0.3.0-rc.4` (npm `latest`) and Node `v24.22.3`. DSH now asks for its web sign-in on every plugin route by default, which blocked the bridge with 401; the bridge opts out and keeps its own per-launch secret. The tool list and prompt sections follow DSH 0.3's new shapes, and the follow self-check fails when either cannot be read. DSH 0.3 refuses to install plugins that do not declare support for it and skips ones already in the profile; update them from the DSH plugin page. The daily follow job checks `latest`; newer previews are recorded without failing the run.
+
 ## 0.3.0 — 未发布 / Unreleased
 
 第 2 档（右栏页 + 截图类工具）。仍钉 DSH `0.2.2-rc.3`。需要 Changan-Su/Forsion#722 的宿主接缝（未发布；旧宿主上没有右栏页，别的照旧）。

@@ -1,17 +1,18 @@
 // 每个 DSH2Forsion 版本钉死的上游版本。升级流程见 Forsion-Root 方案 §7：跑兼容矩阵 → 改映射 → 发版。
-export const DSH_VERSION = '0.2.2-rc.3'
-export const NODE_VERSION = 'v24.22.0'
+export const DSH_VERSION = '0.3.0-rc.4'
+// DSH 0.2.3 起要求 Node ^24.22.3（或 >=26.13.1）；用它官方桌面版自带的那一版。
+export const NODE_VERSION = 'v24.22.3'
 export const PNPM_VERSION = '11.28.6'
 
 // 官方 SHASUMS256.txt 里这一版的哈希，钉进代码：国内镜像连 SHASUMS 一起被篡改也校验得出来。
 // 升级 NODE_VERSION 时一起换（https://nodejs.org/dist/<版本>/SHASUMS256.txt）。
 export const NODE_SHA256 = {
-  'node-v24.22.0-darwin-arm64.tar.gz': '6a9724d9b50a5f22b4816cded441b5a8d9ddae546191a5e5b7efa5a5e2ee26d5',
-  'node-v24.22.0-darwin-x64.tar.gz': '495e3f273c645f3c4677d438304cdfc701729ea5dec5728f5c8e76a2dece4b91',
-  'node-v24.22.0-linux-arm64.tar.gz': 'b7e7991d5407815adfa74a2a9cd4db683552c8ce32ff4a295c22e972849c3f5d',
-  'node-v24.22.0-linux-x64.tar.gz': '28ea0a438de9a13bd7891fd758eee6c7819ee8af5442dfd8d45bd65e56d4228c',
-  'node-v24.22.0-win-arm64.zip': '3a5c209a5bc59e65b3bc0fa13ed5e166a26bd3d55332847f498b76b037408d61',
-  'node-v24.22.0-win-x64.zip': 'f9683a19877e12a9b167305c8db71040d812876359de21f0d2e97c3f321f80c3',
+  'node-v24.22.3-darwin-arm64.tar.gz': 'ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd',
+  'node-v24.22.3-darwin-x64.tar.gz': '977614af0504c81045e7fd85596dbca0e5f951b96681516dadafedcca8c447f7',
+  'node-v24.22.3-linux-arm64.tar.gz': '261af2af250dfd7e9f25cf151d1b2713a0adf8f10a9ad116c4947f68627affe8',
+  'node-v24.22.3-linux-x64.tar.gz': '061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2',
+  'node-v24.22.3-win-arm64.zip': 'b3cc74a295b39d4f273271e96f58c06dd2b35757ca12abec64c7d0598b434f14',
+  'node-v24.22.3-win-x64.zip': 'e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f',
 }
 
 // DSH 自己的原生依赖：装运行时时只给这三个跑构建脚本，其余一律 --ignore-scripts。

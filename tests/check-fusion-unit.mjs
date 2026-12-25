@@ -10,7 +10,9 @@ import { PluginManager } from '../src/engine/plugins.mjs'
 import { activeVersion, compareVersions, previousVersion, setActiveVersion, validateManifest, verifiedVersions } from '../src/engine/channel.mjs'
 import { DSH_VERSION, FUSION_MARKER, NODE_VERSION, PNPM_VERSION } from '../src/engine/constants.mjs'
 import { layout, resolveDshHome } from '../src/engine/layout.mjs'
-import { executeTool, installGate } from '../src/dsh-bridge/index.js'
+import { executeTool, installGate, promptSections } from '../src/dsh-bridge/index.js'
+import { toolSchemas } from '../src/dsh-bridge/dsh-tools.js'
+import { pickVersions } from './pick-dsh.mjs'
 import { relocateLock } from '../src/engine/profile.mjs'
 
 let n = 0
@@ -80,12 +82,12 @@ try {
   })
 
   const manifest = (over = {}) => {
-    const packageJson = JSON.stringify({ name: 'dsh2forsion-runtime', private: true, dependencies: { '@deepseek-ai/dsh': '0.2.3', pnpm: PNPM_VERSION } })
+    const packageJson = JSON.stringify({ name: 'dsh2forsion-runtime', private: true, dependencies: { '@deepseek-ai/dsh': '9.9.9', pnpm: PNPM_VERSION } })
     const lock = '{"lockfileVersion":3}'
-    return { schema: 1, dsh: '0.2.3', node: NODE_VERSION, pnpm: PNPM_VERSION, plugin: { min: '0.2.0' }, files: { packageJson, lock }, sha256: { packageJson: sha(packageJson), lock: sha(lock) }, selfCheck: { ok: true }, ...over }
+    return { schema: 1, dsh: '9.9.9', node: NODE_VERSION, pnpm: PNPM_VERSION, plugin: { min: '0.2.0' }, files: { packageJson, lock }, sha256: { packageJson: sha(packageJson), lock: sha(lock) }, selfCheck: { ok: true }, ...over }
   }
   await it('runtime manifest: accepted only with matching checksums, Node / pnpm, plugin version and a passed self-check', () => {
-    assert.equal(validateManifest(manifest()).dsh, '0.2.3')
+    assert.equal(validateManifest(manifest()).dsh, '9.9.9')
     assert.throws(() => validateManifest({ ...manifest(), sha256: { ...manifest().sha256, lock: 'x' } }), /checksum/)
     assert.throws(() => validateManifest(manifest({ node: 'v22.0.0' })), /Node/)
     assert.throws(() => validateManifest(manifest({ plugin: { min: '9.0.0' } })), /needs DSH2Forsion 9\.0\.0/)
@@ -106,25 +108,50 @@ try {
       await writeFile(join(root, 'runtime', v, '.dsh2forsion-ready'), JSON.stringify({ dsh: v, node: NODE_VERSION, pnpm: PNPM_VERSION }))
     }
     assert.equal(await previousVersion(root, DSH_VERSION), null)
-    // 通道上校验过的 0.2.3 装好了、在用；随包那一版就是「上一版」
+    // 通道上校验过的一版更新的（9.9.9，永远比随包钉死的新）装好了、在用；随包那一版就是「上一版」
     const m = manifest()
     await mkdir(join(root, 'channel'), { recursive: true })
-    await writeFile(join(root, 'channel', 'manifest-0.2.3.json'), JSON.stringify(m))
-    await mkdir(join(root, 'runtime', '0.2.3'), { recursive: true })
-    await writeFile(join(root, 'runtime', '0.2.3', '.dsh2forsion-ready'), JSON.stringify({ dsh: '0.2.3', node: NODE_VERSION, pnpm: PNPM_VERSION }))
-    assert.ok(verifiedVersions(root).includes('0.2.3'))
-    await setActiveVersion(root, '0.2.3')
-    assert.equal(activeVersion(root), '0.2.3')
-    assert.equal(await previousVersion(root, '0.2.3'), DSH_VERSION)
+    await writeFile(join(root, 'channel', 'manifest-9.9.9.json'), JSON.stringify(m))
+    await mkdir(join(root, 'runtime', '9.9.9'), { recursive: true })
+    await writeFile(join(root, 'runtime', '9.9.9', '.dsh2forsion-ready'), JSON.stringify({ dsh: '9.9.9', node: NODE_VERSION, pnpm: PNPM_VERSION }))
+    assert.ok(verifiedVersions(root).includes('9.9.9'))
+    await setActiveVersion(root, '9.9.9')
+    assert.equal(activeVersion(root), '9.9.9')
+    assert.equal(await previousVersion(root, '9.9.9'), DSH_VERSION)
   })
 
-  await it('bridge tool calls: DSH 0.2.2 batch input (arguments as JSON text) and the 0.2.1 single call', async () => {
-    const seen = []
-    const batch = { selectExecutor() {}, execute: async input => { seen.push(input); return { results: [{ callId: input.calls[0].id, result: { content: 'ok' } }] } } }
-    assert.deepEqual(await executeTool(batch, { callId: 'c1', name: 'read', args: { path: 'a' } }), { content: 'ok' })
-    assert.deepEqual(seen[0].calls, [{ type: 'tool-call', id: 'c1', name: 'read', arguments: '{"path":"a"}' }])
+  await it('bridge tool calls: DSH 0.2.2 / 0.3 batch input (arguments as JSON text) and the 0.2.1 single call', async () => {
+    for (const marker of ['selectExecutor', 'setRoot']) {
+      const seen = []
+      const batch = { [marker]() {}, execute: async input => { seen.push(input); return { results: [{ callId: input.calls[0].id, result: { content: 'ok' } }] } } }
+      assert.deepEqual(await executeTool(batch, { callId: 'c1', name: 'read', args: { path: 'a' } }), { content: 'ok' })
+      assert.deepEqual(seen[0].calls, [{ type: 'tool-call', id: 'c1', name: 'read', arguments: '{"path":"a"}' }], marker)
+    }
     const single = { execute: async input => ({ got: input }) }
     assert.deepEqual((await executeTool(single, { callId: 'c2', name: 'x', args: { a: 1 } })).got, { callId: 'c2', name: 'x', arguments: { a: 1 }, signal: undefined })
+  })
+
+  await it('follow job: checks the latest tag; newer previews are only recorded; a registry answer without latest is an error', async () => {
+    const tags = { alpha: '0.4.0-alpha.1', latest: '0.3.0-rc.4', next: '0.3.0-rc.5' }
+    assert.deepEqual(pickVersions(tags, '0.2.2-rc.3'), { version: '0.3.0-rc.4', newer: true, preview: '0.4.0-alpha.1', previewNewer: true })
+    assert.deepEqual(pickVersions(tags, '0.3.0-rc.4'), { version: '0.3.0-rc.4', newer: false, preview: '0.4.0-alpha.1', previewNewer: true })
+    assert.deepEqual(pickVersions({ latest: '0.3.0', next: '0.3.0-rc.5' }, '0.3.0'), { version: '0.3.0', newer: false, preview: '', previewNewer: false })
+    assert.throws(() => pickVersions({ next: '0.3.0-rc.5' }, '0.3.0'), /latest/)
+  })
+
+  await it('prompt sections: one definition per name (DSH 0.2.2) and a list of registrations, latest wins (0.3)', async () => {
+    const at = entries => promptSections({ systemPrompt: { layers: { global: { sections: new Map(entries) } } } })
+    assert.deepEqual(at([['a', { order: 1, text: 'one' }], ['b', { order: 2, text: () => 'two' }]]), [{ name: 'a', order: 1, text: 'one' }, { name: 'b', order: 2, text: 'two' }])
+    assert.deepEqual(at([['a', [{ definition: { order: 1, text: 'old' } }, { definition: { order: 3, text: () => 'new' } }]], ['gone', []]]), [{ name: 'a', order: 3, text: 'new' }])
+  })
+
+  await it('tool list: DSH 0.2.2 schemas(); 0.3 getAll() keeps only what the model sees, as copies', async () => {
+    const parameters = { type: 'object', properties: { a: { type: 'string' } } }
+    assert.deepEqual(toolSchemas({ schemas: scope => [{ name: scope }] }, 'agent-1'), [{ name: 'agent-1' }])
+    const definition = Object.freeze({ name: 'read', description: 'reads', parameters, output: {}, execute() {}, timeoutMs: 5 })
+    const [got] = toolSchemas({ setRoot() {}, getAll: scope => (scope === 'agent-1' ? [definition] : []) }, 'agent-1')
+    assert.deepEqual(got, { name: 'read', description: 'reads', parameters })
+    assert.notEqual(got.parameters, parameters)
   })
 
   await it('install gate: holds only installs the plugin page starts, releases on allow, rejects on deny / dispose, restores on unload', async () => {

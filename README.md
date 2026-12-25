@@ -24,6 +24,10 @@ The compatibility runtime may remain an implementation detail. Users should keep
 
 ## 状态 / Status
 
+**0.4.0**（开发中）：钉死 DSH `0.3.0-rc.4`、Node `v24.22.3`、pnpm `11.28.6`。DSH 0.3 会拒绝没声明支持它的插件，旧插件要先更新。
+
+**0.4.0** (in development): pins DSH `0.3.0-rc.4` and Node `v24.22.3`. DSH 0.3 refuses plugins that do not declare support for it; update older plugins first.
+
 **0.3.0**（开发中）：第 2 档，右栏页与截图类工具，需要 Changan-Su/Forsion#722（未发布）；旧宿主上没有右栏页，别的同 0.2.0。
 
 **0.3.0** (in development): tier 2, the right sidebar page and screenshot tools; needs Changan-Su/Forsion#722 (unreleased). Older hosts have no right sidebar page; everything else is as in 0.2.0.
@@ -60,7 +64,7 @@ DSH 插件是**不在沙箱里**的本机代码，权限和你的账户一样。
 - **安装不跑脚本**：插件一律 `--ignore-scripts`；运行时只给 DSH 自己的三个原生依赖跑构建。
 - **下载校验**：Node 的哈希按官方值钉在代码里。新安装的 DSH 与 pnpm 使用随插件发布的完整依赖锁，版本与完整性哈希来自 npm 官方源；官方源和国内镜像都通过 `npm ci` 安装同一份锁，镜像返回不同内容会被拒绝。旧版已安装的运行时保留原状，不自动重装。
 - **环境变量白名单**：sidecar 拿不到 Forsion 的令牌、provider key、`FORSION_*` / `TANGU_*`。
-- **只听本机**：DSH 只监听 `127.0.0.1` 随机端口；DSH 的插件路由本身没有鉴权，所以桥的每个请求都核对每次启动新生成的密钥。
+- **只听本机**：DSH 只监听 `127.0.0.1` 随机端口。桥的路由不走 DSH 网页的登录，每个请求都核对每次启动新生成的密钥；别的网页来的请求 DSH 按来源拒掉。
 - **工具每次都问**：Tangu 侧声明 `approval: 'always'`；你批了，桥才替这一次调用回答 DSH 侧的审批。
 
 ## 开发 / Development
@@ -73,8 +77,11 @@ See [SCENARIOS.md](SCENARIOS.md) for real community-plugin workflows and reprodu
 npm ci
 npm run build        # 产出 plugin/（提交进仓库，CI 会重建并要求 git diff 为空）
 npm run check        # 单测 + 渲染半身（happy-dom）+ 包结构，几秒
-DSH2FORSION_ROOT=<已装好运行时的根目录> npm run test:fusion    # 真 DSH 融合端到端（常驻进程、ACP、工作台、装前体检，装 dsh-genui@0.3.3），约 40 秒
+DSH2FORSION_ROOT=<已装好运行时的根目录> npm run test:fusion    # 真 DSH 融合端到端（常驻进程、ACP、工作台、装前体检，装 dsh-genui@0.3.7），约 40 秒
+DSH2FORSION_ROOT=<同上> npm run test:bridge                     # 桥在 DSH 里读和调的那几样：工具表、提示词分节、执行、技能、外观，约 15 秒
+DSH2FORSION_ROOT=<同上> npm run test:approvals                  # 两边的审批，装 dsh-skills-manager@1.5.25，几分钟
 DSH2FORSION_FRESH=1 npm run test:fusion                          # 连运行时下载一起
+DSH2FORSION_MANIFEST=<runtime-manifest.json> npm run test:fusion # 换一版 DSH 跑（运行时要先装在根目录的 runtime/<版本>/）；上面几条都认
 node tests/follow-dsh.mjs check <DSH 版本> <输出目录>            # 跟版通道的自检与清单（CI 每天跑）
 tests/tangu/run.sh <Forsion>/tangu-agent <运行时根目录>          # tangu-agent 真加载器
 FORSION_DESKTOP=<Forsion>/desktop node tests/gui/dsh2forsion.e2e.cjs   # 真 Forsion 桌面（先在 desktop 里 npm run build；Linux 无显示套 xvfb-run -a）
@@ -91,9 +98,9 @@ The v0.1 suites (`tests/tangu/`, `tests/gui/*`, `test:live`) still exercise remo
 
 CI（`.github/workflows/ci.yml`）每个 PR 与 main 推送跑构建、检查和 Linux 上的完整下载端到端；手动触发时 macOS、Windows 一起跑。
 
-跟版通道（`.github/workflows/follow-dsh.yml`）：每天看 `@deepseek-ai/dsh` 的发布标签，有新版就从官方源生成运行时锁、全新装一遍、起融合组合自检（桥、装插件闸、基础工具、ACP 建会话、网页界面认得那场会话），写出带 sha256 的 `runtime-manifest.json`。清单先只留作这次运行的构件；**发布到通道（Release `dsh-channel`）那一步写好了但关着**，要维护者同意再打开。改到流程或自检脚本的 PR 也跑一次（用随包那一版）。
+跟版通道（`.github/workflows/follow-dsh.yml`）：每天看 `@deepseek-ai/dsh` 的 `latest`，比随包钉死的新就从官方源生成运行时锁、全新装一遍、起融合组合自检（桥、装插件闸、基础工具、ACP 建会话、网页界面认得那场会话），写出带 sha256 的 `runtime-manifest.json`；自检不过，这次运行就算失败。`next` / `alpha` 里更新的版本也自检一遍，结果只写进运行摘要，不过不算失败。清单先只留作这次运行的构件；**发布到通道（Release `dsh-channel`）那一步写好了但关着**，要维护者同意再打开。改到流程或自检脚本的 PR 也跑一次（用随包那一版）。
 
-Follow-version channel: daily, the newest dist-tag is locked from the official registry, installed fresh and self-checked in the fused profile; the checksummed `runtime-manifest.json` is kept as an artifact. **Publishing to the channel is written but switched off** until the maintainer agrees.
+Follow-version channel: daily, npm `latest` is locked from the official registry, installed fresh and self-checked in the fused profile; the checksummed `runtime-manifest.json` is kept as an artifact. Newer `next` / `alpha` versions are checked too, recorded in the run summary only. **Publishing to the channel is written but switched off** until the maintainer agrees.
 
 | 目录 | 内容 |
 |---|---|

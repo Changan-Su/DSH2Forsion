@@ -7,7 +7,7 @@
 //
 //   DSH2FORSION_ROOT=<已装好运行时的根目录:node/ 与 runtime/> node tests/check-approvals.mjs
 //
-// 只装 @michengai/dsh-skills-manager@1.4.6(获准实跑的三个之一),走工作台装插件的真路径(停住 → 体检 → 放行)。启动令牌不打印。
+// 只装 @michengai/dsh-skills-manager@1.5.25(声明 DSH 0.2.2 到 0.4 都支持,新旧两版 DSH 用同一个包),走工作台装插件的真路径(停住 → 体检 → 放行)。启动令牌不打印。
 //
 // 真模型:DSH2FORSION_LIVE_HOME=<一份登录过的 DSH 目录> [DSH2FORSION_LIVE_MODEL=<模型 id 或名字里的一段,缺省 deepseek-flash>]
 //   只把那份目录的登录(.credentials.yaml / .anonymous-user-id)拷进临时 DSH 目录,跑完删掉;那份目录本身不读别的、不写。
@@ -27,7 +27,7 @@ const repo = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pluginDir = join(repo, 'plugin/tangu-plugins/dsh2forsion')
 const sourceRoot = process.env.DSH2FORSION_ROOT
 if (!sourceRoot) { console.error('set DSH2FORSION_ROOT to a data root with node/ and runtime/'); process.exit(2) }
-const SKILLS_MANAGER = '@michengai/dsh-skills-manager@1.4.6'
+const SKILLS_MANAGER = '@michengai/dsh-skills-manager@1.5.25'
 const RENAMED = 'approval/request-renamed-by-test'
 const LIVE_HOME = process.env.DSH2FORSION_LIVE_HOME ?? ''
 const LIVE = !!LIVE_HOME
@@ -62,6 +62,7 @@ delete process.env.DSH2FORSION_APPROVAL_EVENT
 const { resolveDshHome } = await import('../src/engine/layout.mjs')
 assert.ok(resolveDshHome(process.env).startsWith(scratch) && !resolveDshHome(process.env).startsWith(join(homedir(), '.dsh')), 'DSH_HOME must point into the test folder')
 console.log(`test data: ${scratch}`)
+await (await import('./use-manifest.mjs')).useManifest(dataDir)
 
 const stub = LIVE ? null : await startStubModel({ outside: OUTSIDE })
 // 常驻 DSH 的环境走白名单、不带 provider key:像用户那样写进 DSH 目录的 .env
@@ -202,29 +203,32 @@ try {
     assert.equal(st.mode, 'forsion', `self-check: ${st.reason}`)
   })
 
+  let koffi = null // 体检报告里的那一个,例如 koffi@3.1.1
   await it(`${SKILLS_MANAGER} from the workbench: the report names koffi's build script; unallowed the install fails and DSH records it pending; nothing allows it for the user`, async () => {
-    // skills-manager 1.4.6 带的 koffi 有构建脚本;DSH 0.2.2 的 pnpm 11 不跑没允许过的构建脚本(ERR_PNPM_IGNORED_BUILDS)。
+    // skills-manager 的同伴依赖带进来的 koffi 有构建脚本(是哪一版随 DSH 走);DSH 的 pnpm 11 不跑没允许过的构建脚本(ERR_PNPM_IGNORED_BUILDS)。
     // 产品缺省不替用户允许:体检报告写明,放行后这次装不上,DSH 在组合里记下「待定」,允许的入口是 DSH 插件页「允许这些脚本并重试」
     const install = (options) => { const p = A.webRpc('pluginManager/installBundle', { spec: SKILLS_MANAGER, options: { enabled: true, requestId: randomUUID(), ...options } }); p.catch(() => {}); return p }
     const seen = new Set((await call('GET', '/reviews')).reviews.map(x => x.id))
     const nextReport = () => waitFor('the review report', async () => (await call('GET', '/reviews')).reviews.find(x => x.state === 'ready' && !seen.has(x.id)), 300_000).then(x => { seen.add(x.id); return x })
     let done = install({})
     let r = await nextReport()
-    assert.deepEqual(r.report?.builds, [{ key: 'koffi@3.1.1', state: 'needs' }], JSON.stringify(r.report))
+    koffi = r.report?.builds?.[0]?.key
+    assert.match(String(koffi), /^koffi@\d/, JSON.stringify(r.report))
+    assert.deepEqual(r.report.builds, [{ key: koffi, state: 'needs' }], JSON.stringify(r.report))
     await call('POST', '/reviews/decide', { id: r.id, allow: true })
     let res = await done
     assert.ok(res?.result?.ok === false || res?.result?.value?.application === 'failed', `unallowed build scripts did not stop the install: ${JSON.stringify(res).slice(0, 300)}`)
-    assert.match(JSON.stringify(res), /koffi@3\.1\.1/)
+    assert.ok(JSON.stringify(res).includes(koffi))
     const policy = join(scratch, 'dsh/profiles/forsion/pnpm-workspace.yaml')
-    assert.match(await readFile(policy, 'utf8'), /koffi@3\.1\.1: set this to true or false/, 'DSH records the build as waiting for a decision')
+    assert.ok((await readFile(policy, 'utf8')).includes(`${koffi}: set this to true or false`), 'DSH records the build as waiting for a decision')
     // DSH 插件页「允许这些脚本并重试」= 同一个安装带上 approvedBuilds:再体检一次,报告写「你在 DSH 里允许了」。这里按「不装」,不跑它的脚本
-    done = install({ approvedBuilds: ['koffi@3.1.1'] })
+    done = install({ approvedBuilds: [koffi] })
     r = await nextReport()
-    assert.deepEqual(r.report?.builds, [{ key: 'koffi@3.1.1', state: 'approved' }], JSON.stringify(r.report))
+    assert.deepEqual(r.report?.builds, [{ key: koffi, state: 'approved' }], JSON.stringify(r.report))
     await call('POST', '/reviews/decide', { id: r.id, allow: false })
     res = await done
     assert.notEqual(res?.result?.ok, true, 'declined in Forsion: not installed')
-    assert.match(await readFile(policy, 'utf8'), /koffi@3\.1\.1: set this to true or false/, 'declining did not allow the build script')
+    assert.ok((await readFile(policy, 'utf8')).includes(`${koffi}: set this to true or false`), 'declining did not allow the build script')
   })
 
   await it(`installs ${SKILLS_MANAGER} through the workbench once the profile says not to run koffi's script (held → review → allowed)`, async () => {
@@ -234,7 +238,7 @@ try {
     const done = A.webRpc('pluginManager/installBundle', { spec: SKILLS_MANAGER, options: { enabled: true, requestId } })
     done.catch(() => {})
     const r = await waitFor('the review report', async () => (await call('GET', '/reviews')).reviews.find(x => x.state === 'ready' && x.report?.builds?.[0]?.state === 'skipped'), 300_000)
-    assert.deepEqual(r.report.builds, [{ key: 'koffi@3.1.1', state: 'skipped' }])
+    assert.deepEqual(r.report.builds, [{ key: koffi, state: 'skipped' }])
     await call('POST', '/reviews/decide', { id: r.id, allow: true })
     const res = await done
     assert.equal(res?.result?.ok, true, JSON.stringify(res?.result?.error ?? res).slice(0, 300))
