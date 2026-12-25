@@ -53,7 +53,7 @@ async function test(name, run) {
           return { lastTurn: starts.at(-1)?.data.turn ?? 0, openTurnStartSeq: starts.length === ends.length ? null : 1 }
         },
       } : undefined,
-      webServer: { register: route => { handler = route.handler; return () => {} } },
+      webServer: { register: route => { handler = route.handler; state.route = route; return () => {} } },
       tools: { execute: async input => {
         calls.push(input)
         assert.equal(input.agent.session.events.at(-1)?.type, 'turn/start', 'approval must be enclosed by an actual turn')
@@ -64,7 +64,8 @@ async function test(name, run) {
       } },
     })
     await new Promise(r => server.listen(0, '127.0.0.1', r))
-    const url = `http://127.0.0.1:${server.address().port}/forsion-bridge/tools/execute`
+    state.base = `http://127.0.0.1:${server.address().port}/forsion-bridge`
+    const url = `${state.base}/tools/execute`
     state.post = async (directory = cwd) => {
       const res = await fetch(url, { method: 'POST', headers: { 'x-dsh2forsion-secret': secret }, body: JSON.stringify({ name: 'probe', cwd: directory, approved: true }) })
       return { status: res.status, body: await res.json() }
@@ -93,6 +94,27 @@ async function test(name, run) {
   }
 }
 
+await test('the route skips the DSH web sign-in, and the bridge itself refuses every caller without the launch secret', async state => {
+  assert.equal(state.route.auth, 'anonymous')
+  assert.equal(state.route.path, '/forsion-bridge')
+  for (const [method, path] of [['GET', '/health'], ['GET', '/fusion/check'], ['GET', '/tools'], ['POST', '/tools/execute'], ['POST', '/fusion/installs/decide'], ['GET', '/nothing-here']]) {
+    for (const headers of [{}, { 'x-dsh2forsion-secret': 'wrong' }, { cookie: 'dsh-session=whatever' }]) {
+      const res = await fetch(`${state.base}${path}`, { method, headers })
+      assert.equal(res.status, 401, `${method} ${path}`)
+      assert.deepEqual(await res.json(), { error: 'unauthorized' })
+    }
+  }
+  // 免密钥的只有 POST /rail/report 这一条，方法或路径差一点都不算
+  for (const [method, path] of [['GET', '/rail/report'], ['HEAD', '/rail/report'], ['OPTIONS', '/rail/report'], ['PUT', '/rail/report'], ['POST', '/rail/report/'], ['POST', '//rail/report'], ['POST', '/rail/report/x'], ['POST', '/rail%2Freport']]) {
+    assert.equal((await fetch(`${state.base}${path}`, { method })).status, 401, `${method} ${path}`)
+  }
+  // 别的网站的页面发来的先按来源拒掉，轮不到核口令
+  const report = origin => fetch(`${state.base}/rail/report`, { method: 'POST', headers: { origin, 'x-d2f-rail-nonce': 'nope' }, body: '{}' }).then(r => r.json())
+  assert.deepEqual(await report('https://example.com'), { error: 'foreign origin' })
+  assert.deepEqual(await report('null'), { error: 'foreign origin' })
+  assert.deepEqual(await report(new URL(state.base).origin), { error: 'unknown nonce or report' })
+  assert.equal(state.calls.length, 0)
+})
 await test('failed create and resume never execute without the selected workspace', async state => {
   state.registry = { create: async () => { throw new Error('create failed') }, resume: async () => { throw new Error('resume failed') } }
   const result = await state.post()

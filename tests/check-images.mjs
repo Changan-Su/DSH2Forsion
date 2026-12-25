@@ -41,6 +41,7 @@ Object.assign(process.env, {
 const { resolveDshHome } = await import('../src/engine/layout.mjs')
 assert.ok(resolveDshHome(process.env).startsWith(scratch) && !resolveDshHome(process.env).startsWith(join(homedir(), '.dsh')))
 console.log(`test data: ${scratch}`)
+await (await import('./use-manifest.mjs')).useManifest(dataDir)
 
 // 一张 16×16 的合成 PNG（纯色块，带一行可辨认的像素），不是屏幕截图
 function png() {
@@ -225,7 +226,7 @@ async function arm(modelPick, server = mcpServer) {
   return { stopReason: r.stopReason, model: last?.body?.model, value, sees: await resident.modelSeesImages(value), otherPaths: [...new Set(mine.map(x => `${x.method} ${x.path}`))], where }
 }
 
-const noDshLeft = () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8' }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes(scratch))
+const noDshLeft = () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes(scratch))
 const out = {}
 try {
   await it('image-capable model (deepseek-flash in DSH\'s own catalog): the MCP image reaches the model as an image', async () => {

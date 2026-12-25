@@ -7,7 +7,7 @@
 //   DSH2FORSION_FRESH=1 node tests/check-fusion.mjs     从网上真装一遍运行时（约 1.1 GB），走界面上「下载并启动」那条路由（CI 用）
 //
 // 全部在仓库的 .tmp/ 下一个全新目录里：HOME、DSH_HOME、XDG、TMPDIR 都指进去（DSH 用的是「用户自己的 DSH 目录」，测试里必须换掉）。
-// 装的社区插件只用 dsh-genui@0.3.3（三个获准实跑的之一）。启动令牌不打印。
+// 装的社区插件只用 dsh-genui@0.3.7（它声明 DSH 0.2 到 0.4 都支持，新旧两版 DSH 用同一个包）。启动令牌不打印。
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
@@ -22,7 +22,7 @@ const pluginDir = join(repo, 'plugin/tangu-plugins/dsh2forsion')
 const sourceRoot = process.env.DSH2FORSION_ROOT
 const fresh = process.env.DSH2FORSION_FRESH === '1'
 if (!sourceRoot && !fresh) { console.error('set DSH2FORSION_ROOT to a data root with node/ and runtime/, or DSH2FORSION_FRESH=1'); process.exit(2) }
-const PLUGIN = process.env.DSH2FORSION_REVIEW_SPEC || 'dsh-genui@0.3.3'
+const PLUGIN = process.env.DSH2FORSION_REVIEW_SPEC || 'dsh-genui@0.3.7'
 
 let n = 0
 const it = async (name, fn) => { const t0 = Date.now(); await fn(); n++; console.log(`ok ${n} ${name} (${((Date.now() - t0) / 1000).toFixed(1)}s)`) }
@@ -50,6 +50,7 @@ const { resolveDshHome } = await import('../src/engine/layout.mjs')
 // 硬闸：解析出来的 DSH 目录必须在这次的测试目录里，绝不能是真实的 ~/.dsh
 assert.ok(resolveDshHome(process.env).startsWith(scratch) && !resolveDshHome(process.env).startsWith(join(homedir(), '.dsh')), 'DSH_HOME must point into the test folder')
 console.log(`test data: ${scratch}`)
+await (await import('./use-manifest.mjs')).useManifest(dataDir)
 
 // 用户 DSH 目录顶层的 cordis.patch.yml：所有组合共用，融合插件只读不写
 const HOME_PATCH = '# the user\'s own global patch; DSH2Forsion must never write this file\n[]\n'
@@ -150,6 +151,33 @@ try {
     assert.equal(st?.result?.ok, true, `session/state: ${JSON.stringify(st?.result?.error ?? st).slice(0, 200)}`)
   })
 
+  await it('bridge routes: no DSH web sign-in is asked for, only the launch secret opens them, and the rail report keeps its own one-time code', async () => {
+    const at = (path, init) => fetch(`${web.base}/forsion-bridge${path}`, { redirect: 'manual', ...init })
+    // 没带密钥：是桥自己拒的（JSON），不是 DSH 的网页服务拒的（纯文本 unauthorized）；带着 DSH 的登录 cookie 也一样不行
+    const login = await fetch(web.url, { redirect: 'manual' })
+    const cookie = (login.headers.get('set-cookie') ?? '').split(';')[0]
+    assert.ok(cookie, 'signed in to the DSH web interface')
+    for (const headers of [{}, { cookie }, { 'x-dsh2forsion-secret': 'f'.repeat(64) }]) {
+      const res = await at('/fusion/check', { headers })
+      assert.equal(res.status, 401)
+      assert.deepEqual(await res.json(), { error: 'unauthorized' })
+    }
+    // 别的网页发来的（带它自己的 Origin）：DSH 的来源检查或桥的密钥检查，总之进不来
+    const foreign = await at('/fusion/check', { headers: { origin: 'https://example.com' } })
+    assert.ok([401, 403].includes(foreign.status), `foreign origin → ${foreign.status}`)
+    // 引擎半身那种请求（没有 Origin、没有 cookie，只有密钥）进得来：上面几步已经靠它跑通；这里核一个带内容的
+    const { nonce } = await call('POST', '/rail')
+    assert.ok(nonce)
+    const report = await at('/rail/report', { method: 'POST', headers: { origin: web.base, 'content-type': 'application/json', 'x-d2f-rail-nonce': nonce }, body: JSON.stringify({ state: 'ok', kind: 'files', n: '1', pages: [] }) })
+    assert.equal(report.status, 200, `rail report → ${report.status}`)
+    // 口令对、来源不对：不收（带着能通过的口令，才测得到来源检查本身）
+    const crossSite = await at('/rail/report', { method: 'POST', headers: { origin: 'https://example.com', 'content-type': 'application/json', 'x-d2f-rail-nonce': nonce }, body: JSON.stringify({ state: 'ok', kind: 'files', n: '2', pages: [] }) })
+    assert.equal(crossSite.status, 403, `rail report from another site → ${crossSite.status}`)
+    const wrong = await at('/rail/report', { method: 'POST', headers: { origin: web.base, 'x-d2f-rail-nonce': 'nope' }, body: '{}' })
+    assert.equal(wrong.status, 403)
+    assert.deepEqual(await wrong.json(), { error: 'unknown nonce or report' })
+  })
+
   await it('logs never carry the launch token', async () => {
     const { sidecar, lines } = await call('GET', '/logs')
     const all = [...sidecar, ...lines].join('\n')
@@ -175,7 +203,8 @@ try {
     console.log(`  report: ${JSON.stringify({ verdict: r.report?.verdict, tools: r.report?.tools, promptChars: r.report?.promptChars, sections: r.report?.sections, inactive: r.report?.inactive, hosts: r.report?.hosts, ms: r.report?.ms })}`)
     assert.ok(['ok', 'partial'].includes(r.report?.verdict), `verdict ${r.report?.verdict}: ${(r.report?.reasons ?? []).join('; ')}`)
     assert.ok(r.report.measured.before && r.report.measured.after, 'both trial starts came up')
-    assert.equal(typeof r.report.promptChars, 'number')
+    // genui 加一大段提示词：量出 0 就是桥读不出这一版 DSH 的分节
+    if (!process.env.DSH2FORSION_REVIEW_SPEC) assert.ok(r.report.promptChars > 1000, `prompt characters: ${r.report.promptChars}`)
     assert.ok(Array.isArray(r.report.hosts))
     await call('POST', '/reviews/decide', { id: r.id, allow: false })
     const res = await first.done
@@ -209,7 +238,7 @@ try {
   await it('deactivate stops DSH: the connection closes and no DSH process is left', async () => {
     await engine.deactivate()
     await Promise.race([conn.closed, sleep(8000).then(() => { throw new Error('connection did not close') })])
-    if (process.platform !== 'win32') await waitFor('no DSH left', () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8' }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes('--profile forsion') && l.includes(scratch)), 10_000)
+    if (process.platform !== 'win32') await waitFor('no DSH left', () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes('--profile forsion') && l.includes(scratch)), 10_000)
     assert.equal(await resident.connect(), null, 'after deactivate there is no resident process')
   })
 } catch (error) {

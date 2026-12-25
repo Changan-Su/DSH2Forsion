@@ -1,6 +1,5 @@
 // DSH2Forsion 桥：装进 sidecar 的 profile，经 DSH 的 webServer 给 Forsion 引擎半身提供几个口。
-// DSH 的插件路由默认没有任何鉴权（webserver README「No server-wide authentication」），
-// 所以每个请求都核对启动时注入的密钥。只在 sidecar 里跑，不依赖任何第三方包。
+// 每个请求都核对启动时注入的密钥：引擎半身没有 DSH 的登录 cookie，而 DSH 自己的登录也不该等于能用桥。只在 sidecar 里跑，不依赖任何第三方包。
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
 import { isAbsolute } from 'node:path'
 import { managedSkills } from './skills.js'
@@ -9,12 +8,15 @@ import { SessionScopePool } from './session-scope.js'
 import { listModels, modelSeesImages, resolveModel, readModelBody, streamModelResponse } from './models.js'
 import { APPROVAL_EVENT, createApprovalRouter } from './approvals.js'
 import { createRailReports } from './rail.js'
+import { executeTool, toolSchemas } from './dsh-tools.js'
+
+export { executeTool }
 
 export const name = 'dsh2forsion-bridge'
 export const inject = ['tools', 'webServer', 'systemPrompt', 'sessionProjections', 'skills', 'llm']
 
 const PREFIX = '/forsion-bridge'
-const BRIDGE_VERSION = '0.3.0'
+const BRIDGE_VERSION = '0.4.0'
 const MAX_BODY = 1 << 20
 const MAX_RAIL_BODY = 64 << 10
 const APPROVAL_TTL_MS = 60_000
@@ -62,6 +64,9 @@ export function apply(ctx) {
   const dispose = ctx.webServer.register({
     kind: 'prefix',
     path: PREFIX,
+    // DSH 0.2.3 起路由缺省要网页登录。桥不走那套登录：声明免登录，由 handle() 核对启动密钥（密钥只有引擎半身有）。
+    // DSH 自己的来源检查（Host / Origin）对免登录的路由照样生效。DSH 0.2.2 不认这个字段，也没有这层来源检查，请求直接交给 handle()。
+    auth: 'anonymous',
     handler: (req, res) => handle(ctx, { secret, approved, agents, scopes, gate, approvals, rail }, req, res).catch(error => {
       if (!res.headersSent && !res.destroyed) send(res, 500, { error: String(error?.message ?? error) })
     }),
@@ -154,17 +159,6 @@ export function installGate(ctx, log) {
   return gate
 }
 
-// DSH 0.2.2 起 ctx.tools.execute 收一批调用（ToolBatchInput），0.2.1 是一次一个；按有没有 selectExecutor 判版本。
-export async function executeTool(tools, { callId, name, args, signal, agent }) {
-  if (typeof tools.selectExecutor !== 'function') {
-    return tools.execute({ callId, name, arguments: args ?? {}, signal, ...(agent ? { agent } : {}) })
-  }
-  const out = await tools.execute({ calls: [{ type: 'tool-call', id: callId, name, arguments: JSON.stringify(args ?? {}) }], signal, ...(agent ? { agent } : {}) })
-  const hit = out?.results?.find(r => r.callId === callId) ?? out?.results?.[0]
-  if (!hit) throw new Error('DSH returned no result for the tool call')
-  return hit.result
-}
-
 // Forsion 崩溃或被强杀时引擎来不及停 sidecar，DSH 会变成孤儿常驻（约 400 MB，真桌面台架实测）。
 // 桥跑在 DSH 进程里：每 3 秒看一眼引擎还在不在，不在就自己退出。
 const PARENT_POLL_MS = 3000
@@ -189,7 +183,9 @@ function watchParent(ctx, log) {
 async function handle(ctx, state, req, res) {
   const path = new URL(req.url ?? '/', 'http://127.0.0.1').pathname
   // 唯一不要启动密钥的口子：右栏页（DSH 自己的网页）凭地址里的口令报回做没做成。只写这一份回报，别的什么都碰不到。
+  // 这页和桥同源，带着别的来源的一律不收（DSH 0.2.2 不替插件的路由查来源）。
   if (req.method === 'POST' && path === `${PREFIX}/rail/report`) {
+    if (!sameOrigin(req)) return send(res, 403, { error: 'foreign origin' })
     const nonce = String(req.headers['x-d2f-rail-nonce'] ?? '')
     let body = null
     try { body = JSON.parse(await readBody(req, MAX_RAIL_BODY)) } catch { return send(res, 400, { error: 'bad report' }) }
@@ -222,7 +218,7 @@ async function handle(ctx, state, req, res) {
     const agent = keys.length ? await state.scopes.get({ sessionKey: keys[0], cwd }, controller.signal) : await state.agents.forCwd(cwd)
     controller.signal.throwIfAborted()
     if (path.endsWith('/mcp/catalog')) return send(res, 200, await mcpSnapshot(ctx, { agent, signal: controller.signal }))
-    return send(res, 200, { tools: ctx.tools.schemas(agent) })
+    return send(res, 200, { tools: toolSchemas(ctx.tools, agent) })
   }
   if (req.method === 'GET' && path === `${PREFIX}/prompt`) return send(res, 200, { sections: promptSections(ctx) })
   if (req.method === 'GET' && path === `${PREFIX}/skills`) {
@@ -233,9 +229,10 @@ async function handle(ctx, state, req, res) {
   // 融合自检 + 装前体检用：桥在、装插件闸拦上了没有、全局工具和提示词分节（只给名字和字数）
   if (req.method === 'GET' && path === `${PREFIX}/fusion/check`) {
     const sections = promptSections(ctx).map(s => ({ name: s.name, chars: s.text.length }))
-    let tools = []
-    try { tools = ctx.tools.schemas().map(t => t.name) } catch { tools = [] }
-    return send(res, 200, { ok: true, bridge: BRIDGE_VERSION, gate: state.gate.armed, gateReason: state.gate.reason, approvals: state.approvals.status(), tools, sections })
+    // 读不出工具表时把原因带上：空表会让体检把「加了几个工具」算成 0、自检报「缺基础工具」，都看不出为什么
+    let tools = [], toolsError
+    try { tools = toolSchemas(ctx.tools).map(t => t.name) } catch (error) { toolsError = String(error?.message ?? error) }
+    return send(res, 200, { ok: true, bridge: BRIDGE_VERSION, gate: state.gate.armed, gateReason: state.gate.reason, approvals: state.approvals.status(), tools, ...(toolsError ? { toolsError } : {}), sections })
   }
   // 插件在 ACP 管道上看见 Forsion 的 session/prompt 进 / 回包出:先报到这里,再把那句交给 DSH
   if (req.method === 'POST' && path === `${PREFIX}/forsion-turns`) {
@@ -283,6 +280,13 @@ async function handle(ctx, state, req, res) {
   return send(res, 404, { error: 'not found' })
 }
 
+/** 网页发来的请求和桥是不是同一个来源。没带 Origin 的不是跨站网页请求，放过（后面还要核口令）。 */
+function sameOrigin(req) {
+  const origin = req.headers.origin
+  if (origin === undefined) return true
+  try { return new URL(origin).host === req.headers.host } catch { return false }
+}
+
 function requestCwd(req) {
   const values = new URL(req.url, 'http://127.0.0.1').searchParams.getAll('cwd')
   if (values.length > 1 || (values.length && !values[0].trim())) throw new Error('Exactly one nonempty cwd is allowed when supplied')
@@ -290,12 +294,15 @@ function requestCwd(req) {
 }
 
 // 全局层的提示词分节（含文本）。哪些是第三方加的由引擎半身按随版本发的基线名单判断。
-function promptSections(ctx) {
+export function promptSections(ctx) {
   const layer = ctx.systemPrompt?.layers?.global
   const entries = layer?.sections?.entries?.()
   if (!entries) return []
   const out = []
-  for (const [name, section] of entries) {
+  for (const [name, registered] of entries) {
+    // DSH 0.2.2：一个名字一条分节；0.2.3 起一个名字一串登记 `{ definition }`，最后登记的那条生效
+    const section = Array.isArray(registered) ? registered.at(-1)?.definition : registered
+    if (!section) continue
     let text = ''
     try { text = typeof section.text === 'function' ? String(section.text({}) ?? '') : String(section.text ?? '') }
     catch { text = '' }

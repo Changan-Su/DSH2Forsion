@@ -66,8 +66,8 @@ function setup({ locale = 'zh', routes = {}, withSurface = false, tangu = {}, ha
 }
 
 const status = (over = {}) => ({
-  pluginVersion: '0.3.0', dshVersion: '0.2.2-rc.3', pinnedVersion: '0.2.2-rc.3', nodeVersion: 'v24.22.0',
-  runtime: { installed: true, installedVersions: ['0.2.2-rc.3'], previous: null }, job: { running: false, lines: [] },
+  pluginVersion: '0.4.0', dshVersion: '0.3.0-rc.4', pinnedVersion: '0.3.0-rc.4', nodeVersion: 'v24.22.3',
+  runtime: { installed: true, installedVersions: ['0.3.0-rc.4'], previous: null }, job: { running: false, lines: [] },
   fusion: { home: '/home/u/.dsh', profile: 'forsion', incompatible: null, resident: true, events: [] },
   channel: { published: null, latest: null }, sidecar: { state: 'running', base: 'http://127.0.0.1:4100' },
   tools: [], promptSections: [], pluginJob: null, settings: { updateChannel: 'pinned' }, ...over,
@@ -170,6 +170,19 @@ await it('rail page: follows the active conversation — files first, the page D
   await until(() => !el.querySelector('.d2f-rail-box').hidden)
   dispose()
   assert.equal(subs.size, 0, 'unmount unsubscribes')
+  // 头一次还没开成就切走（这一页卸了）：再切回来照样指名开「文件」，不能当成开过、让 DSH 停在它的「开始」页
+  report = () => null
+  setActive({ phase: 'idle', sessionId: 'f6' })
+  const early = reg.views.rail.mount(document.createElement('div'))
+  await until(() => reg.surfaces.length === 3)
+  early()
+  report = (n) => ({ state: 'ok', n: String(n) })
+  const back = document.createElement('div')
+  const disposeBack = reg.views.rail.mount(back)
+  await until(() => reg.surfaces.length === 4)
+  assert.equal(hashOf(reg.surfaces[3].opts.url).get('d2f-rail'), 'files')
+  await until(() => !back.querySelector('.d2f-rail-box').hidden)
+  disposeBack()
 })
 
 await it('every string exists in both languages, English has no Chinese characters, placeholders match', () => {
@@ -328,7 +341,7 @@ await it('harness rows: runtime with open / restart, the update channel select, 
   const { reg, calls } = setup({ routes: { '/status': status(), '/plugins': { plugins: [{ name: 'dsh-genui', version: '0.3.3' }] }, 'POST /channel/set': status(), 'POST /sidecar/restart': status() } })
   const rows = await reg.harness.rows({ agentSlug: 'dsh-mate' })
   assert.deepEqual(rows.map(r => r.id), ['runtime', 'channel', 'dsh-plugins'])
-  assert.deepEqual(rows[0].text, { zh: 'DSH 0.2.2-rc.3 · 在运行', en: 'DSH 0.2.2-rc.3 · running' })
+  assert.deepEqual(rows[0].text, { zh: 'DSH 0.3.0-rc.4 · 在运行', en: 'DSH 0.3.0-rc.4 · running' })
   assert.equal(rows[0].tone, 'ok')
   assert.deepEqual(rows[0].actions.map(a => a.id), ['open-workbench', 'restart-dsh'])
   rows[0].actions[0].run()
@@ -344,7 +357,7 @@ await it('harness rows while DSH is starting ask the host to read them again unt
   let state = 'starting'
   const { reg } = setup({ routes: { '/status': () => status({ sidecar: { state, base: 'http://127.0.0.1:4100' } }), '/plugins': { plugins: [] } } })
   const first = await reg.harness.rows({ agentSlug: 'dsh-mate' })
-  assert.deepEqual(first[0].text, { zh: 'DSH 0.2.2-rc.3 · 正在启动', en: 'DSH 0.2.2-rc.3 · starting' })
+  assert.deepEqual(first[0].text, { zh: 'DSH 0.3.0-rc.4 · 正在启动', en: 'DSH 0.3.0-rc.4 · starting' })
   await until(() => reg.refreshed === 1, 4000)
   state = 'running'
   const second = await reg.harness.rows({ agentSlug: 'dsh-mate' })
@@ -638,14 +651,14 @@ await it('the workbench lands on the held conversation: on first mount through t
 
 await it('runtime page: versions, DSH folder, no install box (installs happen in the workbench), plugin list with uninstall; old hosts are told chats are not connected', async () => {
   const { reg, calls } = setup({ routes: {
-    '/status': status({ runtime: { installed: true, installedVersions: ['0.2.2-rc.3'], previous: null }, fusion: { ...status().fusion, resident: false } }),
+    '/status': status({ runtime: { installed: true, installedVersions: ['0.3.0-rc.4'], previous: null }, fusion: { ...status().fusion, resident: false } }),
     '/plugins': { plugins: [{ name: 'dsh-genui', version: '0.3.3', enabled: true }] }, '/logs': { lines: ['a'], sidecar: ['dsh web: http://127.0.0.1:1/?token=<redacted>'] },
     'POST /plugins/remove': { status: 'removed', name: 'dsh-genui' } } })
   const el = document.createElement('div')
   const dispose = reg.settings.manage.mount(el)
   await until(() => el.textContent.includes('dsh-genui'))
   assert.match(el.textContent, /\/home\/u\/\.dsh/)
-  assert.match(el.textContent, /这个插件版本验过 0\.2\.2-rc\.3/)
+  assert.match(el.textContent, /这个插件版本验过 0\.3\.0-rc\.4/)
   assert.match(el.textContent, /还不能让 DSH 的对话连这个常驻的 DSH/)
   assert.equal(el.querySelector('input'), null)
   const back = [...el.querySelectorAll('button')].find(b => b.textContent === '先退回上一版 DSH')

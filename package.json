@@ -1,6 +1,6 @@
 {
   "name": "dsh2forsion",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Adapt DeepSeek Harness agent capabilities to Tangu and WebUI contributions to Forsion",
   "type": "module",
@@ -21,6 +21,7 @@
     "gen:baseline": "node tests/gen-baseline.mjs",
     "gen:known": "node tests/gen-known.mjs",
     "test:fusion": "node tests/check-fusion.mjs",
+    "test:bridge": "node tests/check-bridge-live.mjs",
     "test:approvals": "node tests/check-approvals.mjs"
   },
   "devDependencies": {

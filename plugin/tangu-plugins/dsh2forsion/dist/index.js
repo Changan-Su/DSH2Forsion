@@ -5,16 +5,16 @@ import { existsSync as existsSync6, readFileSync as readFileSync4 } from "node:f
 import { join as join8 } from "node:path";
 
 // src/engine/constants.mjs
-var DSH_VERSION = "0.2.2-rc.3";
-var NODE_VERSION = "v24.22.0";
+var DSH_VERSION = "0.3.0-rc.4";
+var NODE_VERSION = "v24.22.3";
 var PNPM_VERSION = "11.28.6";
 var NODE_SHA256 = {
-  "node-v24.22.0-darwin-arm64.tar.gz": "6a9724d9b50a5f22b4816cded441b5a8d9ddae546191a5e5b7efa5a5e2ee26d5",
-  "node-v24.22.0-darwin-x64.tar.gz": "495e3f273c645f3c4677d438304cdfc701729ea5dec5728f5c8e76a2dece4b91",
-  "node-v24.22.0-linux-arm64.tar.gz": "b7e7991d5407815adfa74a2a9cd4db683552c8ce32ff4a295c22e972849c3f5d",
-  "node-v24.22.0-linux-x64.tar.gz": "28ea0a438de9a13bd7891fd758eee6c7819ee8af5442dfd8d45bd65e56d4228c",
-  "node-v24.22.0-win-arm64.zip": "3a5c209a5bc59e65b3bc0fa13ed5e166a26bd3d55332847f498b76b037408d61",
-  "node-v24.22.0-win-x64.zip": "f9683a19877e12a9b167305c8db71040d812876359de21f0d2e97c3f321f80c3"
+  "node-v24.22.3-darwin-arm64.tar.gz": "ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd",
+  "node-v24.22.3-darwin-x64.tar.gz": "977614af0504c81045e7fd85596dbca0e5f951b96681516dadafedcca8c447f7",
+  "node-v24.22.3-linux-arm64.tar.gz": "261af2af250dfd7e9f25cf151d1b2713a0adf8f10a9ad116c4947f68627affe8",
+  "node-v24.22.3-linux-x64.tar.gz": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
+  "node-v24.22.3-win-arm64.zip": "b3cc74a295b39d4f273271e96f58c06dd2b35757ca12abec64c7d0598b434f14",
+  "node-v24.22.3-win-x64.zip": "e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f"
 };
 var TRUSTED_NATIVE_PACKAGES = ["koffi", "node-pty", "@deepseek-ai/dsh-subprocess-local"];
 var PROFILE = "forsion";
@@ -62,7 +62,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 var CHANNEL_URL = "https://github.com/Changan-Su/DSH2Forsion/releases/download/dsh-channel/runtime-manifest.json";
-var PLUGIN_VERSION = "0.3.0";
+var PLUGIN_VERSION = "0.4.0";
 var VERSION_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 var sha256 = (text) => createHash("sha256").update(text).digest("hex");
 function compareVersions(a, b) {

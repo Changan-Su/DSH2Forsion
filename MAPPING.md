@@ -1,6 +1,6 @@
 # DSH → Forsion 映射 / Mapping
 
-目标是 DSH Agent 级能力与 Tangu、WebUI 级内容与 Forsion 无缝兼容。后台复用 DSH 运行时只是实现手段；整页嵌入、另建 DSH 会话或另外登录不构成目标达成。下表区分当前实现与目标缺口。钉死版本：DSH `0.2.2-rc.3`（0.2.0 起）。
+目标是 DSH Agent 级能力与 Tangu、WebUI 级内容与 Forsion 无缝兼容。后台复用 DSH 运行时只是实现手段；整页嵌入、另建 DSH 会话或另外登录不构成目标达成。下表区分当前实现与目标缺口。钉死版本：DSH `0.3.0-rc.4`（0.4.0 起）。
 
 The goal is native use of DSH agent capabilities in Tangu and WebUI contributions in Forsion. Reusing the DSH runtime is an implementation choice. Whole-page embedding and separate DSH sessions/accounts do not meet that goal.
 
@@ -55,7 +55,7 @@ The goal is native use of DSH agent capabilities in Tangu and WebUI contribution
 | 工作目录上下文故障 | agent 创建 / 恢复失败 | 指定了 `cwd` 就必须建立其上下文；失败时报错且不调用工具，下次调用可重试。等待上下文期间取消也不启动工具 | ✅ |
 | 工具审批 | `approval/request` 事件 | Tangu 先问；批了以后桥只为这一次调用（60 秒内、同一个 callId）回答 `allowed-once`，别的照常交给 DSH 自己的审批卡 | ✅ |
 | 工具取消 | `signal` | Tangu 中止 → HTTP 断开 → 桥中止那次 `execute` | ✅ |
-| 系统提示词分节 | `ctx.systemPrompt.section({ name, order, text })` | 拼成一段进 Tangu 的系统提示词（`promptSection`），DSH 自带分节按基线剔除，总长 4000 字封顶 | ✅ |
+| 系统提示词分节 | `ctx.systemPrompt.section({ name, order, text })` | 拼成一段进 Tangu 的系统提示词（`promptSection`），DSH 自带分节按基线剔除，总长 4000 字封顶。只读登记在全局层的分节，函数写的分节用空上下文求一次值：只挂在某个 agent 上的、靠对话内容现算的、在拼装时才改写的，读不到或读到的和 DSH 给模型的不一样 | ⚠️ 静态分节 ✅ |
 | 整页诊断入口 | `dsh.client`、插槽 | 独立 diagnostics 入口 | 兼容底座诊断 |
 | 插件 WebUI | 官方客户端图与公开插槽 | 主入口选择 TaskBoard / Skills Manager / Git Graph 原版面板；独立根不渲染 DSH AppFrame | bridge 0.1.6；固定版本适配 |
 | 看板执行 | 版本和哈希保护的 runner 接口 | 映射到 Tangu runs；原看板 CRUD/轮询/存储保留，真实审批、取消和状态回填；打开会话等待原生导航 ACK | bridge 0.1.6；新版本机宿主 |

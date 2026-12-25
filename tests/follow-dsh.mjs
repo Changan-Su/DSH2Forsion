@@ -1,7 +1,11 @@
 // 跟版通道（CI 每天跑，.github/workflows/follow-dsh.yml）：看上游发布标签 → 给那一版生成运行时锁 → 全新装一遍 →
 // 起融合组合自检 → 出带校验值的运行时清单（runtime-manifest.json）。客户端只装清单里自检过的版本（src/engine/channel.mjs）。
 //
-//   node tests/follow-dsh.mjs pick                 打印 version=<上游最新> 与 newer=<true|false>（给 $GITHUB_OUTPUT）
+//   node tests/follow-dsh.mjs pick                 打印（给 $GITHUB_OUTPUT）：
+//       version / newer   上游 latest 标签指着的那一版、它比随包钉死的新不新：每天自检的就是它，不过 = 这次运行失败
+//       preview / previewNewer   next、alpha 之类里最新的一版、它比上面那版新不新：也自检一遍留个底，不过只记录，不算失败
+//       tags   此刻所有标签（写进运行摘要）
+//   node tests/follow-dsh.mjs summary             把上面两版的结果写成运行摘要（环境变量给结果，工作流里用）
 //   node tests/follow-dsh.mjs check <版本> <输出目录>  生成锁、装、自检、写清单；自检不过退出码 1，清单照写（selfCheck.ok=false）
 //
 // 自检全部在输出目录下的全新目录里：HOME、DSH_HOME、XDG、TMPDIR 都指进去。启动令牌只在内存里，日志都先抹掉。
@@ -15,19 +19,43 @@ import { fileURLToPath } from 'node:url'
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..')
 const [mode, versionArg, outArg] = process.argv.slice(2)
 const { DSH_VERSION, NODE_VERSION, PNPM_VERSION } = await import('../src/engine/constants.mjs')
-const { compareVersions, PLUGIN_VERSION } = await import('../src/engine/channel.mjs')
+const { PLUGIN_VERSION } = await import('../src/engine/channel.mjs')
+const { pickVersions } = await import('./pick-dsh.mjs')
 const sha = text => createHash('sha256').update(text).digest('hex')
 // Tangu 的对话要用到的基础工具：融合组合里这些必须在（网页界面那份接线把它们关了，组合要重新打开）
 const CORE_TOOLS = ['read', 'write', 'edit', 'glob', 'grep', 'bash', 'skill', 'todo_write', 'subagent']
 
 if (mode === 'pick') {
   const tags = JSON.parse(execFileSync('npm', ['view', '@deepseek-ai/dsh', 'dist-tags', '--json', '--registry=https://registry.npmjs.org/'], { encoding: 'utf8' }))
-  const newest = Object.values(tags).filter(v => /^\d+\.\d+\.\d+/.test(v)).sort(compareVersions).at(-1)
-  console.log(`version=${newest}`)
-  console.log(`newer=${compareVersions(newest, DSH_VERSION) > 0}`)
+  const { version, newer, preview, previewNewer } = pickVersions(tags, DSH_VERSION)
+  console.log(`version=${version}`)
+  console.log(`newer=${newer}`)
+  console.log(`preview=${preview}`)
+  console.log(`previewNewer=${previewNewer}`)
+  console.log(`tags=${Object.entries(tags).map(([tag, v]) => `${tag} ${v}`).join(', ')}`)
   process.exit(0)
 }
-if (mode !== 'check' || !versionArg || !outArg) { console.error('usage: follow-dsh.mjs pick | check <version> <out-dir>'); process.exit(2) }
+if (mode === 'summary') {
+  // 运行摘要：这次看到的标签、两版各自的结果和没过的那几步（清单里记着）
+  const { TAGS = '', VERSION = '', NEWER = '', CHECK = '', PREVIEW = '', PREVIEW_CHECK = '' } = process.env
+  const failed = async dir => {
+    try {
+      const { selfCheck } = JSON.parse(await readFile(join(dir, 'runtime-manifest.json'), 'utf8'))
+      return selfCheck.steps.filter(s => !s.ok).map(s => `${s.name}: ${s.detail}`).join('; ')
+    } catch { return 'stopped before the self-check wrote its result' }
+  }
+  const row = async (label, version, outcome, dir) => {
+    if (!version) return
+    const result = outcome === 'success' ? 'passed' : outcome === 'failure' ? `FAILED (${await failed(dir)})` : outcome === 'skipped' && NEWER === 'false' ? 'not run (not newer than the pinned version)' : `not run (${outcome || 'an earlier step failed'})`
+    console.log(`- ${label} \`${version}\`: ${result}`)
+  }
+  console.log(`### Follow DSH\n\nPinned: \`${DSH_VERSION}\`${TAGS ? `. Tags: ${TAGS}` : ''}\n`)
+  if (!VERSION) console.log('- no version picked: the step that reads the npm tags did not finish')
+  await row('checked', VERSION, CHECK, 'channel-out')
+  await row('preview (recorded only)', PREVIEW, PREVIEW_CHECK, 'preview-out')
+  process.exit(0)
+}
+if (mode !== 'check' || !versionArg || !outArg) { console.error('usage: follow-dsh.mjs pick | check <version> <out-dir> | summary'); process.exit(2) }
 
 const version = versionArg
 const out = resolve(outArg)
@@ -73,8 +101,11 @@ try {
   note('bridge', check.ok === true, `bridge ${check.bridge}`)
   note('install review gate', check.gate === true, check.gateReason)
   const missing = CORE_TOOLS.filter(t => !check.tools.includes(t))
-  note('core tools', missing.length === 0, missing.length ? `missing ${missing.join(', ')}` : `${check.tools.length} tools`)
+  note('core tools', missing.length === 0, missing.length ? `missing ${missing.join(', ')}${check.toolsError ? ` (tool list: ${check.toolsError})` : ''}` : `${check.tools.length} tools`)
   self.tools = check.tools
+  // 提示词分节读得出文字：读法跟不上时每一节都是 0 字，体检会一直报「提示词 +0 字」
+  const chars = (check.sections ?? []).reduce((sum, s) => sum + s.chars, 0)
+  note('prompt sections', chars > 0, `${check.sections?.length ?? 0} sections, ${chars} characters`)
   // 审批接管的自检(依赖的 DSH 内部结构 1–3,清单见 MAPPING):只记不判 —— 对不上时插件整体退回「在工作台里等你批准」,
   // 不是不能用,不拦这一版上通道;清单里留着,升级时一眼看得出这一版接不接得了审批。4、5 两条要真跑一轮,在 npm run test:approvals
   self.approvals = check.approvals ? { mode: check.approvals.mode, reason: check.approvals.reason ?? null } : { mode: 'unknown', reason: 'bridge did not report approvals' }

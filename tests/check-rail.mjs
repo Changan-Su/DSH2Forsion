@@ -60,6 +60,7 @@ Object.assign(process.env, {
 const { resolveDshHome, layout } = await import('../src/engine/layout.mjs')
 assert.ok(resolveDshHome(process.env).startsWith(scratch) && !resolveDshHome(process.env).startsWith(join(homedir(), '.dsh')), 'DSH_HOME must point into the test folder')
 console.log(`test data: ${scratch}`)
+await (await import('./use-manifest.mjs')).useManifest(dataDir)
 
 const stub = await startStubModel({ outside: join(scratch, 'outside') })
 await writeFile(join(scratch, 'dsh', '.env'), `DEEPSEEK_BASE_URL=${stub.url}\nDEEPSEEK_API_KEY=stub-not-a-real-key\n`)
@@ -117,7 +118,7 @@ async function boot() {
   await attach()
   return { engine, call, acp, attach, get conn() { return conn } }
 }
-const noDshLeft = () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8' }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes(scratch))
+const noDshLeft = () => !execFileSync('ps', ['-axo', 'pid,command'], { encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n').some(l => l.includes('dsh/lib/bin.js') && l.includes(scratch))
 
 let A = null
 let browser = null
