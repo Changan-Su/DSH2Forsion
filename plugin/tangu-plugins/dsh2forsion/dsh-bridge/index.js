@@ -65,7 +65,7 @@ export function apply(ctx) {
     kind: 'prefix',
     path: PREFIX,
     // DSH 0.2.3 起路由缺省要网页登录。桥不走那套登录：声明免登录，由 handle() 核对启动密钥（密钥只有引擎半身有）。
-    // DSH 0.2.2 不认这个字段，照旧直接交给 handle()。DSH 自己的来源检查（Host / Origin）对免登录的路由照样生效。
+    // DSH 自己的来源检查（Host / Origin）对免登录的路由照样生效。DSH 0.2.2 不认这个字段，也没有这层来源检查，请求直接交给 handle()。
     auth: 'anonymous',
     handler: (req, res) => handle(ctx, { secret, approved, agents, scopes, gate, approvals, rail }, req, res).catch(error => {
       if (!res.headersSent && !res.destroyed) send(res, 500, { error: String(error?.message ?? error) })
@@ -183,7 +183,9 @@ function watchParent(ctx, log) {
 async function handle(ctx, state, req, res) {
   const path = new URL(req.url ?? '/', 'http://127.0.0.1').pathname
   // 唯一不要启动密钥的口子：右栏页（DSH 自己的网页）凭地址里的口令报回做没做成。只写这一份回报，别的什么都碰不到。
+  // 这页和桥同源，带着别的来源的一律不收（DSH 0.2.2 不替插件的路由查来源）。
   if (req.method === 'POST' && path === `${PREFIX}/rail/report`) {
+    if (!sameOrigin(req)) return send(res, 403, { error: 'foreign origin' })
     const nonce = String(req.headers['x-d2f-rail-nonce'] ?? '')
     let body = null
     try { body = JSON.parse(await readBody(req, MAX_RAIL_BODY)) } catch { return send(res, 400, { error: 'bad report' }) }
@@ -276,6 +278,13 @@ async function handle(ctx, state, req, res) {
     return send(res, 200, await applyAppearance(ctx, body))
   }
   return send(res, 404, { error: 'not found' })
+}
+
+/** 网页发来的请求和桥是不是同一个来源。没带 Origin 的不是跨站网页请求，放过（后面还要核口令）。 */
+function sameOrigin(req) {
+  const origin = req.headers.origin
+  if (origin === undefined) return true
+  try { return new URL(origin).host === req.headers.host } catch { return false }
 }
 
 function requestCwd(req) {

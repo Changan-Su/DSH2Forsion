@@ -170,6 +170,9 @@ try {
     assert.ok(nonce)
     const report = await at('/rail/report', { method: 'POST', headers: { origin: web.base, 'content-type': 'application/json', 'x-d2f-rail-nonce': nonce }, body: JSON.stringify({ state: 'ok', kind: 'files', n: '1', pages: [] }) })
     assert.equal(report.status, 200, `rail report → ${report.status}`)
+    // 口令对、来源不对：不收（带着能通过的口令，才测得到来源检查本身）
+    const crossSite = await at('/rail/report', { method: 'POST', headers: { origin: 'https://example.com', 'content-type': 'application/json', 'x-d2f-rail-nonce': nonce }, body: JSON.stringify({ state: 'ok', kind: 'files', n: '2', pages: [] }) })
+    assert.equal(crossSite.status, 403, `rail report from another site → ${crossSite.status}`)
     const wrong = await at('/rail/report', { method: 'POST', headers: { origin: web.base, 'x-d2f-rail-nonce': 'nope' }, body: '{}' })
     assert.equal(wrong.status, 403)
     assert.deepEqual(await wrong.json(), { error: 'unknown nonce or report' })

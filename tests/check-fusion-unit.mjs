@@ -137,6 +137,8 @@ try {
     assert.deepEqual(pickVersions(tags, '0.3.0-rc.4'), { version: '0.3.0-rc.4', newer: false, preview: '0.4.0-alpha.1', previewNewer: true })
     assert.deepEqual(pickVersions({ latest: '0.3.0', next: '0.3.0-rc.5' }, '0.3.0'), { version: '0.3.0', newer: false, preview: '', previewNewer: false })
     assert.throws(() => pickVersions({ next: '0.3.0-rc.5' }, '0.3.0'), /latest/)
+    for (const latest of ['0.3.0foo', '1.2.3.4', '0.3']) assert.throws(() => pickVersions({ latest }, '0.3.0'), /latest/)
+    assert.equal(pickVersions({ latest: '0.3.0', canary: '0.9.0-canary.1', next: '0.4.0foo' }, '0.3.0').preview, '', 'only the preview tags, only real versions')
   })
 
   await it('prompt sections: one definition per name (DSH 0.2.2) and a list of registrations, latest wins (0.3)', async () => {
@@ -145,7 +147,7 @@ try {
     assert.deepEqual(at([['a', [{ definition: { order: 1, text: 'old' } }, { definition: { order: 3, text: () => 'new' } }]], ['gone', []]]), [{ name: 'a', order: 3, text: 'new' }])
   })
 
-  await it('tool list: DSH 0.2.2 schemas(); 0.3 getAll() keeps only what the model sees, as copies', async () => {
+  await it('tool list: DSH 0.2.2 schemas(); 0.3 getAll() keeps name, description and parameters, as copies', async () => {
     const parameters = { type: 'object', properties: { a: { type: 'string' } } }
     assert.deepEqual(toolSchemas({ schemas: scope => [{ name: scope }] }, 'agent-1'), [{ name: 'agent-1' }])
     const definition = Object.freeze({ name: 'read', description: 'reads', parameters, output: {}, execute() {}, timeoutMs: 5 })

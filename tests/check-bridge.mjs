@@ -104,6 +104,15 @@ await test('the route skips the DSH web sign-in, and the bridge itself refuses e
       assert.deepEqual(await res.json(), { error: 'unauthorized' })
     }
   }
+  // 免密钥的只有 POST /rail/report 这一条，方法或路径差一点都不算
+  for (const [method, path] of [['GET', '/rail/report'], ['HEAD', '/rail/report'], ['OPTIONS', '/rail/report'], ['PUT', '/rail/report'], ['POST', '/rail/report/'], ['POST', '//rail/report'], ['POST', '/rail/report/x'], ['POST', '/rail%2Freport']]) {
+    assert.equal((await fetch(`${state.base}${path}`, { method })).status, 401, `${method} ${path}`)
+  }
+  // 别的网站的页面发来的先按来源拒掉，轮不到核口令
+  const report = origin => fetch(`${state.base}/rail/report`, { method: 'POST', headers: { origin, 'x-d2f-rail-nonce': 'nope' }, body: '{}' }).then(r => r.json())
+  assert.deepEqual(await report('https://example.com'), { error: 'foreign origin' })
+  assert.deepEqual(await report('null'), { error: 'foreign origin' })
+  assert.deepEqual(await report(new URL(state.base).origin), { error: 'unknown nonce or report' })
   assert.equal(state.calls.length, 0)
 })
 await test('failed create and resume never execute without the selected workspace', async state => {

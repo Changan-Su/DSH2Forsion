@@ -48,11 +48,12 @@ jobs:
       - run: npm run test:fusion
         env:
           DSH2FORSION_FRESH: '1'
-      # 用上一步装好的运行时，不再下载
+      # 用上一步装好的运行时，不再下载。前面哪组没过，后面的也照跑，一次看全
       - name: What the bridge reads and runs inside DSH
+        if: ${{ !cancelled() }}
         shell: bash
         run: DSH2FORSION_ROOT="$PWD/$(ls -d .tmp/fusion-*/plugin-data | tail -1)" npm run test:bridge
       - name: Approvals across Forsion and the workbench
-        if: runner.os == 'Linux'
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
         shell: bash
         run: DSH2FORSION_ROOT="$PWD/$(ls -d .tmp/fusion-*/plugin-data | tail -1)" npm run test:approvals

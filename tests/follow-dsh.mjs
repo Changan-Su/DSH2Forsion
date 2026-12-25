@@ -37,7 +37,7 @@ if (mode === 'pick') {
 }
 if (mode === 'summary') {
   // 运行摘要：这次看到的标签、两版各自的结果和没过的那几步（清单里记着）
-  const { TAGS = '', VERSION = '', CHECK = '', PREVIEW = '', PREVIEW_CHECK = '' } = process.env
+  const { TAGS = '', VERSION = '', NEWER = '', CHECK = '', PREVIEW = '', PREVIEW_CHECK = '' } = process.env
   const failed = async dir => {
     try {
       const { selfCheck } = JSON.parse(await readFile(join(dir, 'runtime-manifest.json'), 'utf8'))
@@ -46,10 +46,11 @@ if (mode === 'summary') {
   }
   const row = async (label, version, outcome, dir) => {
     if (!version) return
-    const result = outcome === 'success' ? 'passed' : outcome === 'failure' ? `FAILED (${await failed(dir)})` : 'not run (not newer than the pinned version)'
+    const result = outcome === 'success' ? 'passed' : outcome === 'failure' ? `FAILED (${await failed(dir)})` : outcome === 'skipped' && NEWER === 'false' ? 'not run (not newer than the pinned version)' : `not run (${outcome || 'an earlier step failed'})`
     console.log(`- ${label} \`${version}\`: ${result}`)
   }
   console.log(`### Follow DSH\n\nPinned: \`${DSH_VERSION}\`${TAGS ? `. Tags: ${TAGS}` : ''}\n`)
+  if (!VERSION) console.log('- no version picked: the step that reads the npm tags did not finish')
   await row('checked', VERSION, CHECK, 'channel-out')
   await row('preview (recorded only)', PREVIEW, PREVIEW_CHECK, 'preview-out')
   process.exit(0)
