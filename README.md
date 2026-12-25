@@ -24,6 +24,10 @@ The compatibility runtime may remain an implementation detail. Users should keep
 
 ## 状态 / Status
 
+**0.5.0**（开发中）：拓展点 `plugin-indexes`，别的插件可以往 DSH「发现」页登记插件目录；附一份挑好的目录和用它的拓展。
+
+**0.5.0** (in development): the `plugin-indexes` extension point lets add-ons register catalogs for DSH's Discover page; a reviewed catalog and the add-on that uses it live in this repository.
+
 **0.4.0**（开发中）：钉死 DSH `0.3.0-rc.4`、Node `v24.22.3`、pnpm `11.28.6`。DSH 0.3 会拒绝没声明支持它的插件，旧插件要先更新。
 
 **0.4.0** (in development): pins DSH `0.3.0-rc.4` and Node `v24.22.3`. DSH 0.3 refuses plugins that do not declare support for it; update older plugins first.
@@ -67,6 +71,39 @@ DSH 插件是**不在沙箱里**的本机代码，权限和你的账户一样。
 - **只听本机**：DSH 只监听 `127.0.0.1` 随机端口。桥的路由不走 DSH 网页的登录，每个请求都核对每次启动新生成的密钥；别的网页来的请求 DSH 按来源拒掉。
 - **工具每次都问**：Tangu 侧声明 `approval: 'always'`；你批了，桥才替这一次调用回答 DSH 侧的审批。
 
+## DSH 插件目录与拓展点 / Plugin catalog and extension point
+
+DSH 工作台插件页的「发现」读的是「目录」（DSH 叫插件索引）：一个网址，指向一份 JSON。DSH 自己不带目录。这个仓库里有两样东西：
+
+- **一份挑好的目录**（`market/`）：[LIST.md](market/LIST.md) 写着每个插件能做什么、为什么收，没收的也写明原因。
+- **一个拓展**（`addons/dsh-catalog/`，叠在 DSH2Forsion 上）：装上并重启 DSH 后，「发现」里直接有这份目录。装插件的还是 DSH，照旧先过装前体检。
+
+**往目录里加一个插件**：在 `market/picks.json` 的 `picks` 里加一条（npm 包名、显示名、分类、中英文各一句「能做什么」、一句「为什么收」），开 PR。`market` 工作流会在一次性机器上体检它，结果在那次运行的摘要和 `market-catalog` 构件里；把构件里的 `state.json`、`index.json`、`LIST.md` 放进 `market/` 一起提交，或者合并后等每周那次运行开 PR 更新。版本号、校验值、许可只从 npm 读，手写了也不算。
+
+**收下的条件**（`market/lib.mjs`）：
+- 是 DSH 插件（`package.json` 有 `dsh`），声明的版本范围容得下钉死的 DSH；没声明的看实跑。
+- 许可证是常见的开源许可；没被作者标成弃用；npm 给了校验值。
+- 那一版发布满 3 天。目录写死这个版本。
+- 装前体检全过：DSH 起得来，插件每一部分都启动了，DSH 自带的工具一个没少，DSH 的网页打得开。
+
+**怎么更新**：`.github/workflows/market.yml` 每周跑一遍，只体检有新版本的，有变化就推 `market/update` 分支并开 PR，合并后用户才看得到。新版本没过体检、npm 读不到、体检中断时，这个插件保持上一次收下的版本；来源读不全，或一次少掉三成以上，整份不写。已经装了的插件由 DSH 自己提示更新。
+
+改了 `picks.json` 里的文案或分类：`node market/build.mjs render` 重写目录和清单，`npm run check` 会核它们对得上。
+
+**拓展点 `plugin-indexes`**：别的拓展也能登记自己的目录。清单里写 `"extends": "dsh2forsion"`，代码里：
+
+```js
+ctx.base.point('plugin-indexes').add({ id: 'my-catalog', value: { url: 'https://example.com/index.json' } })
+```
+
+- 只收 `https://` 的地址（本机地址可以用 `http://`，给测试用）。DSH 不跟跳转，网址要直接给出 JSON。
+- 登记和撤销在下次启动 DSH 时生效，Harness 卡上会提示「重启 DSH」；有对话在跑时不会自己重启。
+- 停用或卸载拓展，只撤它自己加的那条。用户自己加过的同一个网址不动。
+- 头一次登记时替用户打开「发现」页；用户关掉以后不再替他打开。
+- 要 Forsion 2.15.3 以上，并且打开了插件拓展点（`pluginAddonPointsEnabled`）。
+
+An add-on in `addons/dsh-catalog/` puts a reviewed catalog into Discover on DSH's plugin page. To propose a plugin, add an entry to `market/picks.json` and open a pull request; the `market` workflow installs and starts it on a throwaway machine, and version, checksum and license come from npm only. The job runs weekly and opens a pull request; nothing reaches users before it is merged. A plugin that cannot be read or measured keeps its last accepted version, and a catalog that would lose more than 30% is not written. Other add-ons can register their own catalog through the `plugin-indexes` extension point shown above; it takes effect when DSH restarts, turning the add-on off withdraws only its own entry, and a Discover page the user switched off stays off.
+
 ## 开发 / Development
 
 社区常用插件的真实发布检查流程、固定版本和复跑命令见 [SCENARIOS.md](SCENARIOS.md)。内部桥 `0.1.4` 为外部工具调用建立 DSH 执行轮次，并正确接管已获 Tangu 批准的单次审批，修复 Skills Manager 创建技能失败及等待网页审批的问题。
@@ -79,6 +116,7 @@ npm run build        # 产出 plugin/（提交进仓库，CI 会重建并要求 
 npm run check        # 单测 + 渲染半身（happy-dom）+ 包结构，几秒
 DSH2FORSION_ROOT=<已装好运行时的根目录> npm run test:fusion    # 真 DSH 融合端到端（常驻进程、ACP、工作台、装前体检，装 dsh-genui@0.3.7），约 40 秒
 DSH2FORSION_ROOT=<同上> npm run test:bridge                     # 桥在 DSH 里读和调的那几样：工具表、提示词分节、执行、技能、外观，约 15 秒
+DSH2FORSION_ROOT=<同上> npm run test:indexes                    # 拓展登记的目录：登记、撤销、用户自己加的和关掉的都留着，约 1 分钟
 DSH2FORSION_ROOT=<同上> npm run test:approvals                  # 两边的审批，装 dsh-skills-manager@1.5.25，几分钟
 DSH2FORSION_FRESH=1 npm run test:fusion                          # 连运行时下载一起
 DSH2FORSION_MANIFEST=<runtime-manifest.json> npm run test:fusion # 换一版 DSH 跑（运行时要先装在根目录的 runtime/<版本>/）；上面几条都认
@@ -108,6 +146,8 @@ Follow-version channel: daily, npm `latest` is locked from the official registry
 | `src/dsh-bridge/` | 装进融合组合的 DSH 插件：装插件闸、融合自检、工具表与执行、提示词分节、外观同步；`trial-net-hook.mjs` 是体检时量外连的钩子；`client.js` 是网页端唯一的小模块，只做工作台落点（不往 DSH 界面里加东西） |
 | `src/renderer/main.js` | 界面半身（Forsion 插件的 setup 体）：DSH 工作台、Harness 卡上的行、对话右键菜单、体检报告、运行时设置页、命令，中英双语 |
 | `src/static/` | `manifest.json`、图标、引擎插件清单 |
+| `market/` | DSH 插件目录：候选与文案（`picks.json`）、收录规则、生成脚本、上次体检的结果和生成出来的目录。不随插件发布 |
+| `addons/dsh-catalog/` | 登记这份目录的拓展，单独打包 |
 | `compat/` | 随版本发的兼容数据：内置工具 / 提示词基线（`npm run gen:baseline`）与矩阵评级（`npm run gen:known`） |
 | `tests/` | 上面那几条检查与夹具插件 |
 | `spike/m0/` | M0 可行性仪器与原始结果 |
