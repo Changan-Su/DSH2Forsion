@@ -54,12 +54,24 @@ export function pickVersion(packument, dsh, now) {
     author: typeof m.author === 'string' ? m.author.replace(/\s*[<(].*$/, '') : m.author?.name ?? null }
 }
 
+/** 装不上是不是因为它依赖的某个包在 npm 上没有（pnpm 报 404，或列出别的版本说没有合适的）。返回那个包名，不是这种情况返回空串。 */
+export function missingOnNpm(text) {
+  const notFound = /ERR_PNPM_FETCH_404\D*GET https:\/\/registry\.npmjs\.org\/([^\s:]+): Not Found/.exec(text)
+  if (notFound) return decodeURIComponent(notFound[1])
+  return /The latest release of (@?[\w./-]+) is "/.exec(text)?.[1] ?? ''
+}
+
 /**
  * 体检报告算不算过。`page`：装上以后 DSH 的网页打不打得开（装前体检只看得到宿主那一侧）。
  * certain=false：这次没测成（装不下来多半是网络），不能当成「这个插件不行」。
  */
 export function judge(report, page) {
-  if (!report || report.verdict === 'failed') return { ok: false, certain: false, reason: `没装上：${(report?.reasons ?? ['没有报告']).join(' ').replace(/\s+/g, ' ').slice(0, 200)}` }
+  if (!report || report.verdict === 'failed') {
+    const text = (report?.reasons ?? ['没有报告']).join(' ').replace(/\s+/g, ' ')
+    const gone = missingOnNpm(text)
+    if (gone) return { ok: false, certain: true, reason: `装不上：它依赖的 \`${gone}\` 在 npm 上没有能用的版本` }
+    return { ok: false, certain: false, reason: `没装上：${text.slice(0, 200)}` }
+  }
   if (report.verdict === 'version-refused') return { ok: false, certain: true, reason: '这一版 DSH 拒绝安装（版本不支持）' }
   if (!report.measured?.before) return { ok: false, certain: false, reason: '装之前那次 DSH 就没起来' }
   if (report.verdict === 'blocked') return { ok: false, certain: true, reason: `装上后 DSH 起不来：${report.reasons.join(' ').slice(0, 200)}` }
@@ -177,6 +189,6 @@ export function renderList(picks, state) {
     for (const p of missed) { const l = records[p.name]?.left; lines.push(`| \`${p.name}\` | ${l?.version ? `\`${l.version}\`` : ''} | ${cell(l?.reason ?? '还没体检')} |`) }
     lines.push('')
   }
-  lines.push('下面这些没有送去体检：', '', '| 插件 | 为什么 |', '|---|---|', ...picks.left.map(l => `| ${cell(l.names)} | ${cell(l.why)} |`), '')
+  lines.push('下面这些也不收：', '', '| 插件 | 为什么 |', '|---|---|', ...picks.left.map(l => `| ${cell(l.names)} | ${cell(l.why)} |`), '')
   return lines.join('\n')
 }

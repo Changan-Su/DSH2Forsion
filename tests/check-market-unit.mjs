@@ -37,6 +37,13 @@ await it('verdict: not measured is not the same as not working', () => {
   for (const [r, p] of certain) assert.deepEqual([judge(r, p).ok, judge(r, p).certain], [false, true], JSON.stringify(r))
   const unsure = [[null, null], [{ verdict: 'failed', reasons: ['ETIMEDOUT'] }, null], [report({ measured: { before: false } }), null], [report({ builds: null }), { state: 'ok' }], [report(), { state: 'unknown' }], [report(), null]]
   for (const [r, p] of unsure) assert.deepEqual([judge(r, p).ok, judge(r, p).certain], [false, false], JSON.stringify(r))
+  // 依赖在 npm 上没有：不是网络问题，再试也装不上
+  const failed = text => judge(report({ verdict: 'failed', reasons: [text] }), { state: 'ok' })
+  for (const [text, name] of [
+    ['Progress: resolved 1 [ERR_PNPM_FETCH_404] GET https://registry.npmjs.org/@deepseek-ai%2Fdsh-type-meta: Not Found - 404', '@deepseek-ai/dsh-type-meta'],
+    ['[ERR_PNPM_NO_MATCHING_VERSION] … The latest release of @deepseek-ai/dsh-llm is "0.0.1-rc.1". Other releases are: * next: 0.3.0-rc.5', '@deepseek-ai/dsh-llm'],
+  ]) assert.deepEqual(failed(text), { ok: false, certain: true, reason: `装不上：它依赖的 \`${name}\` 在 npm 上没有能用的版本` })
+  assert.equal(failed('ERR_PNPM_META_FETCH_FAIL: request to https://registry.npmjs.org/dsh-genui failed, reason: socket hang up').certain, false)
 })
 await it('merge: keeps the last accepted version when a source is unreadable, a trial was not measured, or a newer version fails', () => {
   const old = { accepted: { version: '1.0.0', dsh: DSH }, left: null }
