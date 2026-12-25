@@ -144,7 +144,7 @@
 | dsh-motion | 体检过了，没收：做动画已经有 DrawAI |
 | dsh-redline | 体检过了，没收：对着网页改样式已经有 Design Studio |
 | dsh-zhuoer-theme | 体检过了，没收：配色已经有两套 |
-| dsh-multiview | 体检过了，没收：摆放和切换会话已经有 Talk Map 和 Arrowkey Nav |
+| dsh-multiview | 体检过了，没收：摆放和切换会话已经有 Talk Map 和 Arrow-key Nav |
 | @aiwayds/dsh-subagent-registry、dsh-consult-advisor | 体检过了，没收：多 Agent 分工已经有好几个 |
 | dsh-tiddlywiki、dsh-learning-coach、@oakzhong/dsh-redis-client | 体检过了，第一批先不收：用得上的人比较窄 |
-| dsh-markdown-studio、dsh-podwave | 体检过了，第一批先不收：累计下载不到 1000 |
+| dsh-markdown-studio、dsh-podwave | 体检过了，第一批先不收：一周下载不到 1000 次 |

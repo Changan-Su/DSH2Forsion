@@ -316,9 +316,9 @@
     { "names": "dsh-motion", "why": "体检过了，没收：做动画已经有 DrawAI" },
     { "names": "dsh-redline", "why": "体检过了，没收：对着网页改样式已经有 Design Studio" },
     { "names": "dsh-zhuoer-theme", "why": "体检过了，没收：配色已经有两套" },
-    { "names": "dsh-multiview", "why": "体检过了，没收：摆放和切换会话已经有 Talk Map 和 Arrowkey Nav" },
+    { "names": "dsh-multiview", "why": "体检过了，没收：摆放和切换会话已经有 Talk Map 和 Arrow-key Nav" },
     { "names": "@aiwayds/dsh-subagent-registry、dsh-consult-advisor", "why": "体检过了，没收：多 Agent 分工已经有好几个" },
     { "names": "dsh-tiddlywiki、dsh-learning-coach、@oakzhong/dsh-redis-client", "why": "体检过了，第一批先不收：用得上的人比较窄" },
-    { "names": "dsh-markdown-studio、dsh-podwave", "why": "体检过了，第一批先不收：累计下载不到 1000" }
+    { "names": "dsh-markdown-studio、dsh-podwave", "why": "体检过了，第一批先不收：一周下载不到 1000 次" }
   ]
 }
