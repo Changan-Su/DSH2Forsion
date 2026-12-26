@@ -7,7 +7,8 @@ import { join } from 'node:path'
 import { ensureFusedProfile, fusionPatch, ForeignProfileError } from '../src/engine/fusion.mjs'
 import { redact, Sidecar } from '../src/engine/sidecar.mjs'
 import { PluginManager } from '../src/engine/plugins.mjs'
-import { activeVersion, compareVersions, previousVersion, setActiveVersion, validateManifest, verifiedVersions } from '../src/engine/channel.mjs'
+import semver from 'semver'
+import { activeVersion, channelStep, compareVersions, previousVersion, setActiveVersion, validateManifest, verifiedVersions } from '../src/engine/channel.mjs'
 import { DSH_VERSION, FUSION_MARKER, NODE_VERSION, PNPM_VERSION } from '../src/engine/constants.mjs'
 import { layout, resolveDshHome } from '../src/engine/layout.mjs'
 import { executeTool, installGate, promptSections } from '../src/dsh-bridge/index.js'
@@ -79,6 +80,8 @@ try {
     assert.ok(compareVersions('0.2.2-rc.3', '0.2.2') < 0)
     assert.ok(compareVersions('0.2.3-alpha.1', '0.2.2') > 0)
     assert.equal(compareVersions('0.2.2-rc.3', '0.2.2-rc.3'), 0)
+    const order = ['0.2.2-rc.3', '0.2.2', '0.3.0-alpha.1', '0.3.0-rc.4', '0.3.0-rc.5', '0.3.0-rc.4-hotfix', '0.3.0']
+    for (const a of order) for (const b of order) assert.equal(Math.sign(compareVersions(a, b)), semver.compare(a, b), `${a} vs ${b}`)
   })
 
   const manifest = (over = {}) => {
@@ -86,6 +89,15 @@ try {
     const lock = '{"lockfileVersion":3}'
     return { schema: 1, dsh: '9.9.9', node: NODE_VERSION, pnpm: PNPM_VERSION, plugin: { min: '0.2.0' }, files: { packageJson, lock }, sha256: { packageJson: sha(packageJson), lock: sha(lock) }, selfCheck: { ok: true }, ...over }
   }
+  await it('update channel: a newer version is installed only while Follow is chosen; pinned just hears about it', () => {
+    const on = { published: true, manifest: { dsh: '0.3.1' } }
+    assert.equal(channelStep({ published: false }, '0.3.0', 'follow'), 'none')
+    assert.equal(channelStep(on, '0.3.1', 'follow'), 'current')
+    assert.equal(channelStep(on, '0.4.0', 'follow'), 'current')
+    assert.equal(channelStep(on, '0.3.0', 'follow'), 'install')
+    assert.equal(channelStep(on, '0.3.0', 'pinned'), 'available')
+  })
+
   await it('runtime manifest: accepted only with matching checksums, Node / pnpm, plugin version and a passed self-check', () => {
     assert.equal(validateManifest(manifest()).dsh, '9.9.9')
     assert.throws(() => validateManifest({ ...manifest(), sha256: { ...manifest().sha256, lock: 'x' } }), /checksum/)

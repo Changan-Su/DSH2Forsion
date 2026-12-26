@@ -81,7 +81,8 @@ const STRINGS = {
     stateIncompatible: 'DSH {dsh} · 和插件对不上',
     channelPinned: '固定（插件验过的 {dsh}）',
     channelFollow: '跟版（每天自检过的新版）',
-    channelUnpublished: '跟版通道还没开放，先停在 {dsh}。',
+    channelUnpublished: '跟版通道上现在取不到清单，先停在 {dsh}。',
+    channelNewer: '有自检过的新版 {dsh}，选「跟版」就会装上。',
     channelLatest: '通道上最新的是 {dsh}。',
     pluginsCount: '{n} 个',
     pluginsNone: '还没装',
@@ -207,7 +208,8 @@ const STRINGS = {
     stateIncompatible: 'DSH {dsh} · does not match the plugin',
     channelPinned: 'Pinned (checked {dsh})',
     channelFollow: 'Follow (newer versions checked daily)',
-    channelUnpublished: 'The follow channel is not open yet; staying on {dsh}.',
+    channelUnpublished: 'Nothing is on the follow channel right now; staying on {dsh}.',
+    channelNewer: 'DSH {dsh} has passed the daily check. Choose Follow to install it.',
     channelLatest: 'The newest on the channel is {dsh}.',
     pluginsCount: '{n}',
     pluginsNone: 'None yet',
@@ -690,7 +692,7 @@ async function harnessRows() {
     },
     hint: s.settings?.updateChannel === 'follow'
       ? (s.channel?.published === false ? both('channelUnpublished', { dsh: s.dshVersion }) : s.channel?.latest ? both('channelLatest', { dsh: s.channel.latest }) : undefined)
-      : undefined,
+      : s.channel?.newer ? both('channelNewer', { dsh: s.channel.latest }) : undefined,
   }
   const pluginsRow = {
     id: 'dsh-plugins', label: both('rowPlugins'), text: plugins === null ? both('pluginsReading') : plugins.length ? both('pluginsCount', { n: plugins.length }) : both('pluginsNone'),
@@ -965,6 +967,7 @@ function managePanel(el) {
       h('h3', {}, t('sectionRuntime')),
       h('p', {}, t(key, { dsh: s.dshVersion }) + (s.sidecar?.error ? ` · ${s.sidecar.error}` : '')),
       h('p', { class: 'd2f-muted' }, t('versionsLine', { dsh: s.dshVersion, pinned: s.pinnedVersion, installed: (s.runtime?.installedVersions ?? []).join(', ') || '—' })),
+      s.channel?.newer && s.channel.setting !== 'follow' ? h('p', {}, t('channelNewer', { dsh: s.channel.latest })) : null,
       h('p', { class: 'd2f-muted' }, t('homeLine', { home: s.fusion?.home ?? '', profile: s.fusion?.profile ?? '' })),
       s.fusion?.incompatible ? h('p', { class: 'd2f-error' }, t('incompatibleBody', { dsh: s.fusion.incompatible.dshVersion, reason: s.fusion.incompatible.reason })) : null,
       s.fusion?.profileError ? h('p', { class: 'd2f-error' }, t('foreignProfile')) : null,

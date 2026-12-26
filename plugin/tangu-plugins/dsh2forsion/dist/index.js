@@ -67,8 +67,12 @@ var PLUGIN_VERSION = "0.5.0";
 var VERSION_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 var sha256 = (text) => createHash("sha256").update(text).digest("hex");
 function compareVersions(a, b) {
-  const [ma, pa = ""] = String(a).split("-", 2);
-  const [mb, pb = ""] = String(b).split("-", 2);
+  const cut = (v) => {
+    const s = String(v), i = s.indexOf("-");
+    return i < 0 ? [s, ""] : [s.slice(0, i), s.slice(i + 1)];
+  };
+  const [ma, pa] = cut(a);
+  const [mb, pb] = cut(b);
   const na = ma.split(".").map(Number), nb = mb.split(".").map(Number);
   for (let i = 0; i < 3; i++) if ((na[i] ?? 0) !== (nb[i] ?? 0)) return (na[i] ?? 0) - (nb[i] ?? 0);
   if (pa === pb) return 0;
@@ -96,6 +100,11 @@ function validateManifest(m, { pluginVersion = PLUGIN_VERSION } = {}) {
   if (m.plugin?.min && compareVersions(pluginVersion, m.plugin.min) < 0) throw new Error(`DSH ${m.dsh} needs DSH2Forsion ${m.plugin.min} or newer`);
   if (m.selfCheck?.ok !== true) throw new Error(`DSH ${m.dsh} did not pass the fusion self-check`);
   return m;
+}
+function channelStep({ published, manifest }, active, setting) {
+  if (!published) return "none";
+  if (compareVersions(manifest.dsh, active) <= 0) return "current";
+  return setting === "follow" ? "install" : "available";
 }
 var channelDir = (root) => join(root, "channel");
 var activeFile = (root) => join(root, "active-runtime.json");
@@ -1999,17 +2008,26 @@ function createPlugin() {
           channel.published = r.published;
           channel.latest = r.manifest?.dsh ?? null;
           channel.error = null;
-          if (!r.published) {
-            jlog("update channel: nothing published yet");
+          const step = channelStep(r, paths.dshVersion, settings().updateChannel);
+          if (step === "none") {
+            jlog("update channel: no manifest on the channel");
             return;
           }
-          if (compareVersions(r.manifest.dsh, paths.dshVersion) <= 0) {
+          if (step === "current") {
             jlog(`update channel: DSH ${paths.dshVersion} is current`);
+            return;
+          }
+          if (step === "available") {
+            jlog(`update channel: DSH ${r.manifest.dsh} is available; choose Follow to install it`);
             return;
           }
           const next = layout(root, process.platform, { dshHome, dshVersion: r.manifest.dsh });
           jlog(`update channel: installing DSH ${r.manifest.dsh}`);
           await installRuntime(next, { source: settings().downloadSource, log: jlog, files: r.manifest.files });
+          if (settings().updateChannel !== "follow") {
+            jlog(`update channel: DSH ${r.manifest.dsh} is installed but not used; the update channel was set back to pinned`);
+            return;
+          }
           await switchRuntime(r.manifest.dsh);
         } catch (error) {
           channel.error = String(error.message ?? error);
@@ -2116,7 +2134,7 @@ function createPlugin() {
         nodeVersion: NODE_VERSION,
         runtime: { installed: runtimeInstalled(paths), root: paths.root, installedVersions: await installedVersions(root), verifiedVersions: verifiedVersions(root), previous: await previousVersion(root, paths.dshVersion) },
         fusion: { home: dshHome, profile: PROFILE, profileError, incompatible, resident: typeof ctx.registerResidentEngine === "function", hold: typeof ctx.sdk.engines?.hold === "function", events: sessionEvents.slice(-10) },
-        channel: { ...channel, setting: settings().updateChannel },
+        channel: { ...channel, setting: settings().updateChannel, newer: Boolean(channel.latest) && compareVersions(channel.latest, paths.dshVersion) > 0 },
         job: { name: job.name, running: job.running, error: job.error, lines: job.lines.slice(-12) },
         sidecar: sidecar.snapshot(),
         tools: tools.schemas.map((t) => t.name),

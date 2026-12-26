@@ -25,7 +25,7 @@ The goal is native use of DSH agent capabilities in Tangu and WebUI contribution
 | 插件安装 | 插件页 → `pluginManager.installBundle` | 桥包住它（只拦插件页发起的安装，不拦升级时的装回）；引擎半身装前 / 装后各试启动一次，报告工具、提示词字数、没启动的部分、实测外连主机；用户放行才装；能热加载的装上就生效（genui 实测），DSH 回 `restart-required` 的（skills-manager 1.4.6 实测）要在 Harness 卡上「重启 DSH」 | ✅ |
 | 「发现」页的插件目录 | `pluginMarket.listIndexes` / `setIndexes`（整张名单一起换）；开关是组件包 `dsh-experimental-plugin-market-bundle` | 拓展经 `plugin-indexes` 登记网址，由桥并进名单（「发现」页开着当场并，没开就等下次启动 DSH）；账本记着哪条是自己加的，撤也只撤这条；用户自己加的、关掉的都不动 | ✅ |
 | DSH 自己的审批 | `approval/request` 链（网页界面、对话入口各挂一环，网页那环接走就不往下传） | 按这一轮是谁发的分：**Forsion 发的轮**（插件在 ACP 管道上看到 `session/prompt`，送进 DSH 之前先告诉桥），桥在链最前面直接交给对话入口那环 → Forsion 的审批卡，批准 / 拒绝回 DSH；**工作台发的轮**（这一轮第一条消息带网页的 `rpcId`）照旧留在工作台。启动时自检桥依赖的内部结构（见下），对不上就整体退回：审批全留在工作台，Forsion 那一轮的审批托盘里出「DSH 在工作台里等你批准」+「打开工作台」（靠会话落盘的 `approval/asked` / `approval/decided` 发现，不靠那条链），原因写进日志和 `GET /forsion-bridge/approvals`。这场在工作台里已有待批的、Forsion 再发一句（DSH 把它排在后面）时，同一句提示再给 Forsion 一次。子代理的审批在工作台，提示挂到根会话上 | ✅（宿主 #697） |
-| 版本 | `@deepseek-ai/dsh` 的发布标签 | 跟版通道：CI 自检、带校验值的清单（发布先关）；客户端只装验过的，旧版留着、可退回 | ✅（发布未开） |
+| 版本 | `@deepseek-ai/dsh` 的发布标签 | 跟版通道：CI 自检、带校验值的清单；客户端只装验过的，旧版留着、可退回 | ✅ |
 | 主题、语言 | `ui-theme` / `locale` 设置 | 跟着 Forsion（桥写进 DSH 设置） | ✅ |
 | 已停 | — | DSH Space、三个打补丁的面板、DSH 模型来源；DSH 插件工具进 Tangu 缺省关 | 停 |
 

@@ -20,33 +20,35 @@ The compatibility runtime may remain an implementation detail. Users should keep
 | DSH 插件的工具进 Tangu | 缺省关（升版最容易断的一块）；要用 DSH 插件做的事交给 DSH 这个 Agent |
 | 已停 | DSH Space、三个打补丁的面板（TaskBoard / Skills Manager / Git Graph）、DSH 模型进 Tangu 模型列表 |
 
-逐项对照见 [MAPPING.md](MAPPING.md)，兼容数据见 [COMPATIBILITY.md](COMPATIBILITY.md)。
+逐项对照见 [MAPPING.md](https://github.com/Changan-Su/DSH2Forsion/blob/main/MAPPING.md)，兼容数据见 [COMPATIBILITY.md](https://github.com/Changan-Su/DSH2Forsion/blob/main/COMPATIBILITY.md)。
 
 ## 状态 / Status
 
-**0.5.0**（开发中）：拓展点 `plugin-indexes`，别的插件可以往 DSH「发现」页登记插件目录；附一份挑好的目录和用它的拓展。
+**0.5.0**（2026-12-26，第一个发布到 npm 和商店的版本）：拓展点 `plugin-indexes`，别的插件可以往 DSH「发现」页登记插件目录；附一份挑好的目录和用它的拓展。
 
-**0.5.0** (in development): the `plugin-indexes` extension point lets add-ons register catalogs for DSH's Discover page; a reviewed catalog and the add-on that uses it live in this repository.
+**0.5.0** (2026-12-26, the first version on npm and in the Store): the `plugin-indexes` extension point lets add-ons register catalogs for DSH's Discover page; a reviewed catalog and the add-on that uses it live in this repository.
 
-**0.4.0**（开发中）：钉死 DSH `0.3.0-rc.4`、Node `v24.22.3`、pnpm `11.28.6`。DSH 0.3 会拒绝没声明支持它的插件，旧插件要先更新。
+**0.4.0**：钉死 DSH `0.3.0-rc.4`、Node `v24.22.3`、pnpm `11.28.6`。DSH 0.3 会拒绝没声明支持它的插件，旧插件要先更新。
 
-**0.4.0** (in development): pins DSH `0.3.0-rc.4` and Node `v24.22.3`. DSH 0.3 refuses plugins that do not declare support for it; update older plugins first.
+**0.4.0**: pins DSH `0.3.0-rc.4` and Node `v24.22.3`. DSH 0.3 refuses plugins that do not declare support for it; update older plugins first.
 
-**0.3.0**（开发中）：第 2 档，右栏页与截图类工具，需要 Changan-Su/Forsion#722（未发布）；旧宿主上没有右栏页，别的同 0.2.0。
+**0.3.0**：第 2 档，右栏页与截图类工具，需要 Forsion 2.14.2 以上；旧宿主上没有右栏页，别的同 0.2.0。
 
-**0.3.0** (in development): tier 2, the right sidebar page and screenshot tools; needs Changan-Su/Forsion#722 (unreleased). Older hosts have no right sidebar page; everything else is as in 0.2.0.
+**0.3.0**: tier 2, the right sidebar page and screenshot tools; needs Forsion 2.14.2 or later. Older hosts have no right sidebar page; everything else is as in 0.2.0.
 
-**0.2.0**（开发中）：钉死 DSH `0.2.2-rc.3`、Node `v24.22.0`、pnpm `11.28.6`。需要包含 Genesis 常驻引擎、受控网页容器与 Harness 行接缝的宿主（Changan-Su/Forsion#697，未发布）；旧宿主上工作台打不开、提示更新 Forsion（不退回裸 `<webview>`：那会进内置浏览器的分区、还能跳出本机），Harness 行和右键菜单没有，DSH 的对话仍每轮起一个 DSH，运行时设置页会照实写明。
+**0.2.0**：钉死 DSH `0.2.2-rc.3`、Node `v24.22.0`、pnpm `11.28.6`。需要 Forsion 2.14.2 以上（常驻引擎、受控网页容器与 Harness 行）；旧宿主上工作台打不开、提示更新 Forsion（不退回裸 `<webview>`：那会进内置浏览器的分区、还能跳出本机），Harness 行和右键菜单没有，DSH 的对话仍每轮起一个 DSH，运行时设置页会照实写明。
 
-**0.2.0** (in development): pins DSH `0.2.2-rc.3`. Needs a host with the resident-engine, controlled web surface and Harness-row seams (Changan-Su/Forsion#697, unreleased). On older hosts the workbench does not open and asks to update Forsion (no fallback to a plain `<webview>`), there are no Harness rows or right-click item, and DSH chats still start DSH per turn; the runtime page says so.
+**0.2.0**: pins DSH `0.2.2-rc.3`. Needs Forsion 2.14.2 or later for the resident engine, the controlled web surface and the Harness rows. On older hosts the workbench does not open and asks to update Forsion (no fallback to a plain `<webview>`), there are no Harness rows or right-click item, and DSH chats still start DSH per turn; the runtime page says so.
 
 **v0.1.0**（2026-10-18）：钉死 DSH `0.2.1-rc.2`；隔离的 DSH 目录、DSH Space、Tangu 工具桥、三个打补丁的原生面板。见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 安装 / Install
 
-把本仓 `plugin/` 文件夹的内容放进 Forsion 的插件目录 `plugins/dsh2forsion/`（安装版是 `~/.forsion/plugins/`），重启 Forsion。只支持桌面（macOS、Windows、Linux，x64 / arm64）。
+在 Forsion 的商店里搜「DSH2Forsion」，点「安装」，重启 Forsion。只支持桌面（macOS、Windows、Linux，x64 / arm64）。
 
-Copy the contents of `plugin/` into Forsion's `plugins/dsh2forsion/` folder and restart Forsion. Desktop only.
+也可以手动装：把 npm 包 `dsh2forsion`（或本仓）里 `plugin/` 文件夹的内容放进 Forsion 的插件目录 `plugins/dsh2forsion/`（安装版是 `~/.forsion/plugins/`），重启 Forsion。
+
+Search for DSH2Forsion in the Forsion Store, install it and restart Forsion. Desktop only. To install by hand, copy the contents of `plugin/` from the npm package `dsh2forsion` (or this repository) into Forsion's `plugins/dsh2forsion/` folder.
 
 装好后：
 
@@ -75,7 +77,7 @@ DSH 插件是**不在沙箱里**的本机代码，权限和你的账户一样。
 
 DSH 工作台插件页的「发现」读的是「目录」（DSH 叫插件索引）：一个网址，指向一份 JSON。DSH 自己不带目录。这个仓库里有两样东西：
 
-- **一份挑好的目录**（`market/`）：[LIST.md](market/LIST.md) 写着每个插件能做什么、为什么收，没收的也写明原因。
+- **一份挑好的目录**（`market/`）：[LIST.md](https://github.com/Changan-Su/DSH2Forsion/blob/main/market/LIST.md) 写着每个插件能做什么、为什么收，没收的也写明原因。
 - **一个拓展**（`addons/dsh-catalog/`，叠在 DSH2Forsion 上）：装上并重启 DSH 后，「发现」里直接有这份目录。装插件的还是 DSH，照旧先过装前体检。
 
 **往目录里加一个插件**：在 `market/picks.json` 的 `picks` 里加一条（npm 包名、显示名、分类、中英文各一句「能做什么」、一句「为什么收」），跑一次 `node market/build.mjs render`（清单里先记成「还没体检」），开 PR。`market` 工作流会在一次性机器上体检它，结果在那次运行的摘要和 `market-catalog` 构件里；把构件里的 `state.json`、`index.json`、`LIST.md` 放进 `market/` 一起提交，或者合并后等每周那次运行开 PR 更新。版本号、校验值、许可只从 npm 读，手写的和 npm 对不上，工作流就红。
@@ -92,7 +94,7 @@ DSH 工作台插件页的「发现」读的是「目录」（DSH 叫插件索引
 
 改了 `picks.json` 里的文案或分类：`node market/build.mjs render` 重写目录和清单，`npm run check` 会核它们对得上。
 
-**拓展点 `plugin-indexes`**：别的拓展也能登记自己的目录。清单里写 `"extends": { "id": "dsh2forsion", "uses": { "points": ["plugin-indexes"] } }`，代码里：
+**拓展点 `plugin-indexes`**：别的拓展也能登记自己的目录。清单里写 `"apiVersion": 2`、`"minAppVersion": "2.15.4"` 和 `"extends": { "id": "dsh2forsion", "uses": { "points": ["plugin-indexes"] } }`，代码里：
 
 ```js
 ctx.base.point('plugin-indexes').add({ id: 'my-catalog', value: { url: 'https://example.com/index.json' } })
@@ -102,15 +104,15 @@ ctx.base.point('plugin-indexes').add({ id: 'my-catalog', value: { url: 'https://
 - 「发现」页还没打开过时，登记以后要重启 DSH 才看得到，Harness 卡上会提示。DSH2Forsion 不会自己重启它。「发现」页开着时，登记和撤销当场生效。
 - 停用或卸载拓展，只撤它自己加的那条。用户自己加过的同一个网址不动。
 - 头一次登记时替用户打开「发现」页；用户关掉以后不再替他打开。用户在 DSH 里删掉的地址，也不再加回去。
-- 要 Forsion 2.15.3 以上，并且打开了插件拓展点（`pluginAddonPointsEnabled`）。
+- 要 Forsion 2.15.4 以上，并且插件拓展点（`pluginAddonPointsEnabled`）开着。2.15.15 及更早的版本缺省关着，设置里没有入口。
 
-An add-on in `addons/dsh-catalog/` puts a reviewed catalog into Discover on DSH's plugin page. To propose a plugin, add an entry to `market/picks.json`, run `node market/build.mjs render` and open a pull request; the `market` workflow installs and starts it on a throwaway machine, and version, checksum and license come from npm only. The job runs weekly and opens a pull request; nothing reaches users before it is merged. A plugin that cannot be read or measured keeps its last accepted version, and a catalog that would lose more than 30% is not written. Other add-ons can register their own catalog through the `plugin-indexes` extension point shown above; the first registration needs a DSH restart to show Discover (the Harness card says so, DSH2Forsion never restarts it by itself), later ones apply at once. Turning the add-on off withdraws only its own entry, and a Discover page the user switched off stays off.
+An add-on in `addons/dsh-catalog/` puts a reviewed catalog into Discover on DSH's plugin page. To propose a plugin, add an entry to `market/picks.json`, run `node market/build.mjs render` and open a pull request; the `market` workflow installs and starts it on a throwaway machine, and version, checksum and license come from npm only. The job runs weekly and opens a pull request; nothing reaches users before it is merged. A plugin that cannot be read or measured keeps its last accepted version, and a catalog that would lose more than 30% is not written. Other add-ons can register their own catalog through the `plugin-indexes` extension point shown above, on Forsion 2.15.4 or later with plugin extension points (`pluginAddonPointsEnabled`) on; they are off by default up to 2.15.15; the first registration needs a DSH restart to show Discover (the Harness card says so, DSH2Forsion never restarts it by itself), later ones apply at once. Turning the add-on off withdraws only its own entry, and a Discover page the user switched off stays off.
 
 ## 开发 / Development
 
-社区常用插件的真实发布检查流程、固定版本和复跑命令见 [SCENARIOS.md](SCENARIOS.md)。内部桥 `0.1.4` 为外部工具调用建立 DSH 执行轮次，并正确接管已获 Tangu 批准的单次审批，修复 Skills Manager 创建技能失败及等待网页审批的问题。
+社区常用插件的真实发布检查流程、固定版本和复跑命令见 [SCENARIOS.md](https://github.com/Changan-Su/DSH2Forsion/blob/main/SCENARIOS.md)。内部桥 `0.1.4` 为外部工具调用建立 DSH 执行轮次，并正确接管已获 Tangu 批准的单次审批，修复 Skills Manager 创建技能失败及等待网页审批的问题。
 
-See [SCENARIOS.md](SCENARIOS.md) for real community-plugin workflows and reproducible commands. Internal bridge `0.1.4` supplies audited DSH turns and handles the matching Tangu-approved request before the web approval listener, fixing skill creation errors and approval stalls.
+See [SCENARIOS.md](https://github.com/Changan-Su/DSH2Forsion/blob/main/SCENARIOS.md) for real community-plugin workflows and reproducible commands. Internal bridge `0.1.4` supplies audited DSH turns and handles the matching Tangu-approved request before the web approval listener, fixing skill creation errors and approval stalls.
 
 ```sh
 npm ci
@@ -138,9 +140,9 @@ The v0.1 suites (`tests/tangu/`, `tests/gui/*`, `test:live`) still exercise remo
 
 CI（`.github/workflows/ci.yml`）每个 PR 与 main 推送跑构建、检查和 Linux 上的完整下载端到端；手动触发时 macOS、Windows 一起跑。
 
-跟版通道（`.github/workflows/follow-dsh.yml`）：每天看 `@deepseek-ai/dsh` 的 `latest`，比随包钉死的新就从官方源生成运行时锁、全新装一遍、起融合组合自检（桥、装插件闸、基础工具、ACP 建会话、网页界面认得那场会话），写出带 sha256 的 `runtime-manifest.json`；自检不过，这次运行就算失败。`next` / `alpha` 里更新的版本也自检一遍，结果只写进运行摘要，不过不算失败。清单先只留作这次运行的构件；**发布到通道（Release `dsh-channel`）那一步写好了但关着**，要维护者同意再打开。改到流程或自检脚本的 PR 也跑一次（用随包那一版）。
+跟版通道（`.github/workflows/follow-dsh.yml`）：每天看 `@deepseek-ai/dsh` 的 `latest`，比随包钉死的新就从官方源生成运行时锁、全新装一遍、起融合组合自检（桥、装插件闸、基础工具、ACP 建会话、网页界面认得那场会话），写出带 sha256 的 `runtime-manifest.json`；自检不过，这次运行就算失败。`next` / `alpha` / `beta` 里最新的一版也自检一遍，结果只写进运行摘要，不过不算失败。自检过的 `latest` 由另一个任务核对校验值后发到通道（Release `dsh-channel`）；PR、手动指定的版本和别的分支只留构件，不发。改到流程或自检脚本的 PR 也跑一次（用随包那一版）。
 
-Follow-version channel: daily, npm `latest` is locked from the official registry, installed fresh and self-checked in the fused profile; the checksummed `runtime-manifest.json` is kept as an artifact. Newer `next` / `alpha` versions are checked too, recorded in the run summary only. **Publishing to the channel is written but switched off** until the maintainer agrees.
+Follow-version channel: every day, when npm `latest` is newer than the bundled DSH, it is locked from the official registry, installed fresh and self-checked in the fused profile; the checksummed `runtime-manifest.json` is kept as an artifact. The newest preview among `next` / `alpha` / `beta` is checked too, recorded in the run summary only. A passing `latest` is published to the `dsh-channel` release by a separate job that only verifies the checksum and uploads. Pull requests, manually chosen versions and other branches never publish.
 
 | 目录 | 内容 |
 |---|---|
