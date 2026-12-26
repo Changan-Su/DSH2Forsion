@@ -1,8 +1,8 @@
 // DSH2Forsion engine half (built from src/engine by build.mjs; do not edit)
 
 // src/engine/index.mjs
-import { existsSync as existsSync6, readFileSync as readFileSync4 } from "node:fs";
-import { join as join8 } from "node:path";
+import { existsSync as existsSync7, readFileSync as readFileSync4 } from "node:fs";
+import { join as join9 } from "node:path";
 
 // src/engine/constants.mjs
 var DSH_VERSION = "0.3.0-rc.4";
@@ -55,6 +55,7 @@ var NPM_REGISTRIES = {
 };
 var READY_TIMEOUT_MS = 9e4;
 var PROMPT_SECTION_CAP = 4e3;
+var MARKET_BUNDLE = "@deepseek-ai/dsh-experimental-plugin-market-bundle";
 
 // src/engine/channel.mjs
 import { createHash } from "node:crypto";
@@ -62,7 +63,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 var CHANNEL_URL = "https://github.com/Changan-Su/DSH2Forsion/releases/download/dsh-channel/runtime-manifest.json";
-var PLUGIN_VERSION = "0.4.0";
+var PLUGIN_VERSION = "0.5.0";
 var VERSION_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 var sha256 = (text) => createHash("sha256").update(text).digest("hex");
 function compareVersions(a, b) {
@@ -237,9 +238,261 @@ async function ensureFusedProfile(paths, { log = () => {
   return { created, path: dir };
 }
 
+// src/engine/indexes.mjs
+import { existsSync as existsSync3 } from "node:fs";
+import { open, readFile as readFile3, rename } from "node:fs/promises";
+import { join as join3 } from "node:path";
+var LEDGER_FILE = ".dsh2forsion-indexes.json";
+var MAX_ITEMS = 32;
+var MAX_PAST = 64;
+var LIVE_WAIT_MS = 1e4;
+var STATES = ["pending", "adding", "added", "present", "removed"];
+var emptyLedger = () => ({ version: 1, entries: {}, withdraw: [], past: [], discover: { seenOn: false, turnedOff: false } });
+function indexUrl(value) {
+  if (typeof value !== "string" || value.length > 2048) return null;
+  try {
+    const u = new URL(value);
+    const local = u.protocol === "http:" && ["127.0.0.1", "localhost", "[::1]"].includes(u.hostname);
+    return (u.protocol === "https:" || local) && u.href === value && !u.username && !u.password && !u.hash ? value : null;
+  } catch {
+    return null;
+  }
+}
+var label = (value) => String(value ?? "?").replace(/[\x00-\x1f\x7f]/g, " ").slice(0, 64);
+function readItems(items) {
+  if (!Array.isArray(items)) throw new Error("items must be an array");
+  const out = /* @__PURE__ */ new Map(), rejected = [];
+  for (const item of items.slice(0, MAX_ITEMS)) {
+    const url = indexUrl(item?.value?.url);
+    if (typeof item?.addonId !== "string" || !item.addonId || typeof item.id !== "string" || !item.id || !url) {
+      rejected.push(`${label(item?.addonId)}/${label(item?.id)}: needs an id and a plain https address (http only on this computer)`);
+      continue;
+    }
+    out.set(`${item.addonId}/${item.id}`, url);
+  }
+  if (items.length > MAX_ITEMS) rejected.push(`only the first ${MAX_ITEMS} entries are used`);
+  return { items: out, rejected };
+}
+function drop(ledger, key) {
+  const { url, state } = ledger.entries[key];
+  delete ledger.entries[key];
+  if (state !== "added" && state !== "adding") return;
+  const heir = Object.values(ledger.entries).find((e) => e.url === url && e.state !== "removed");
+  if (heir) heir.state = state;
+  else if (!ledger.withdraw.includes(url)) ledger.withdraw.push(url);
+}
+function applyItems(before, items, complete) {
+  const ledger = structuredClone(before);
+  for (const [key, url] of items) {
+    const old = ledger.entries[key];
+    if (old?.url === url) continue;
+    if (old) drop(ledger, key);
+    const back = ledger.withdraw.includes(url);
+    if (back) ledger.withdraw = ledger.withdraw.filter((u) => u !== url);
+    ledger.entries[key] = { url, state: back ? "adding" : "pending" };
+  }
+  if (complete) {
+    for (const key of Object.keys(ledger.entries)) if (!items.has(key)) drop(ledger, key);
+  }
+  return ledger;
+}
+function planChanges(before, current) {
+  const ledger = structuredClone(before), here = new Set(current), add = [];
+  for (const e of Object.values(ledger.entries)) {
+    if (here.has(e.url)) {
+      if (e.state === "adding") e.state = "added";
+      else if (e.state === "pending" || e.state === "removed") e.state = "present";
+    } else if (e.state === "added") e.state = "removed";
+    else if (e.state === "pending" || e.state === "adding") {
+      e.state = "adding";
+      if (!add.includes(e.url)) add.push(e.url);
+    }
+  }
+  const remove = ledger.withdraw.filter((u) => here.has(u));
+  ledger.past = ledger.past.filter((u) => !here.has(u) || ledger.withdraw.includes(u));
+  return { ledger, add, remove };
+}
+function settleChanges(before) {
+  const ledger = structuredClone(before);
+  for (const e of Object.values(ledger.entries)) if (e.state === "adding") e.state = "added";
+  ledger.past = [...ledger.past.filter((u) => !ledger.withdraw.includes(u)), ...ledger.withdraw].slice(-MAX_PAST);
+  ledger.withdraw = [];
+  return ledger;
+}
+function restored(before) {
+  const ledger = structuredClone(before);
+  for (const e of Object.values(ledger.entries)) if (e.state === "added") e.state = "adding";
+  const wanted = new Set(Object.values(ledger.entries).map((e) => e.url));
+  ledger.withdraw = [.../* @__PURE__ */ new Set([...ledger.withdraw, ...ledger.past])].filter((u) => !wanted.has(u));
+  ledger.past = [];
+  if (!ledger.discover.turnedOff) ledger.discover.seenOn = false;
+  return ledger;
+}
+function planDiscover(before, on) {
+  const ledger = structuredClone(before), d = ledger.discover;
+  if (on) {
+    d.seenOn = true;
+    d.turnedOff = false;
+  } else if (d.seenOn) d.turnedOff = true;
+  const wanted = Object.values(ledger.entries).some((e) => e.state !== "removed");
+  return { ledger, enable: !on && !d.turnedOff && wanted };
+}
+var isUrls = (list) => Array.isArray(list) && list.every((u) => indexUrl(u) !== null);
+var isLedger = (l) => l?.version === 1 && l.entries !== null && typeof l.entries === "object" && !Array.isArray(l.entries) && isUrls(l.withdraw) && isUrls(l.past) && typeof l.discover?.seenOn === "boolean" && typeof l.discover.turnedOff === "boolean" && Object.values(l.entries).every((e) => indexUrl(e?.url) !== null && STATES.includes(e.state));
+async function replaceFile(file, text) {
+  const handle = await open(`${file}.tmp`, "w");
+  try {
+    await handle.writeFile(text);
+    await handle.sync();
+  } finally {
+    await handle.close();
+  }
+  await rename(`${file}.tmp`, file);
+}
+var PluginIndexes = class {
+  /** @param {any} paths @param {{ sidecar: any, log: (line: string) => void }} deps */
+  constructor(paths, { sidecar, log }) {
+    Object.assign(this, { paths, sidecar, log, queue: Promise.resolve(), error: null, rejected: [], ledger: emptyLedger(), live: null, wanted: null, expected: false });
+  }
+  /** 一次只做一件：界面报名单和 DSH 起停会同时来。 */
+  exclusive(fn) {
+    const job = this.queue.then(fn);
+    this.queue = job.catch(() => {
+    });
+    return job;
+  }
+  file() {
+    return join3(this.paths.profileDir, LEDGER_FILE);
+  }
+  owned() {
+    return existsSync3(join3(this.paths.profileDir, FUSION_MARKER));
+  }
+  async load() {
+    let text;
+    try {
+      text = await readFile3(this.file(), "utf8");
+    } catch (error) {
+      if (error?.code === "ENOENT") return emptyLedger();
+      throw error;
+    }
+    const ledger = JSON.parse(text);
+    if (!isLedger(ledger)) throw new Error(`${LEDGER_FILE} is not in a format this version knows`);
+    return ledger;
+  }
+  async save(ledger) {
+    await replaceFile(this.file(), JSON.stringify(ledger, null, 2) + "\n");
+    this.ledger = ledger;
+  }
+  /** 读出账本来做一件事；读不懂就什么都不做，把原因留在 error 里。 */
+  async withLedger(fn) {
+    let ledger;
+    try {
+      ledger = await this.load();
+    } catch (error) {
+      this.error = `cannot read ${this.file()}: ${error.message}`;
+      this.ledger = emptyLedger();
+      this.log(`plugin indexes: ${this.error}`);
+      return null;
+    }
+    this.error = null;
+    this.ledger = ledger;
+    return fn(ledger);
+  }
+  /** 界面半身报来的整份名单。组合还没建好（没装运行时）就先记在内存里，起 DSH 之前再写。 */
+  sync(items, complete) {
+    const read = readItems(items);
+    this.rejected = read.rejected;
+    for (const line of read.rejected) this.log(`plugin indexes: skipped ${line}`);
+    this.wanted = { items: read.items, complete: complete === true && items.length <= MAX_ITEMS };
+    return this.exclusive(async () => {
+      if (this.owned()) await this.withLedger(async (before) => {
+        const next = applyItems(before, this.wanted.items, this.wanted.complete);
+        if (JSON.stringify(next) !== JSON.stringify(before)) await this.save(next);
+        if (this.sidecar.state === "running") await this.reconcile(next);
+      });
+      return this.status();
+    });
+  }
+  /** 起 DSH 之前（组合已经建好）：该打开「发现」页就写进本插件自己那份组合。 */
+  beforeStart() {
+    return this.exclusive(() => this.withLedger(async (before) => {
+      this.live = null;
+      const merged = this.wanted ? applyItems(before, this.wanted.items, this.wanted.complete) : before;
+      const pkgFile = join3(this.paths.profileDir, "package.json");
+      const pkg = JSON.parse(await readFile3(pkgFile, "utf8"));
+      const bundles = pkg?.dsh?.profile?.bundles;
+      this.expected = false;
+      if (!Array.isArray(bundles)) return;
+      const { ledger, enable } = planDiscover(merged, bundles.includes(MARKET_BUNDLE));
+      if (enable && existsSync3(join3(this.paths.runtimeDir, "node_modules", MARKET_BUNDLE, "package.json"))) {
+        pkg.dsh.profile.bundles = [...bundles, MARKET_BUNDLE];
+        await replaceFile(pkgFile, JSON.stringify(pkg, null, 2) + "\n");
+        ledger.discover.seenOn = true;
+        this.log("plugin indexes: turned on the Discover tab in the forsion profile");
+      }
+      this.expected = pkg.dsh.profile.bundles.includes(MARKET_BUNDLE);
+      if (JSON.stringify(ledger) !== JSON.stringify(before)) await this.save(ledger);
+    }));
+  }
+  /** DSH 起好、自检过了：把地址对上。「发现」页开着时，那个服务可能比网页晚一点挂上，等一会儿。 */
+  afterStart() {
+    return this.exclusive(() => this.withLedger((ledger) => this.reconcile(ledger, this.expected ? LIVE_WAIT_MS : 0)));
+  }
+  /** 组合要从快照还原之前：「发现」页此刻要是被用户关了，先记下来，还原以后就看不出来了。 */
+  beforeRestore() {
+    return this.exclusive(async () => {
+      if (!this.owned()) return;
+      const bundles = JSON.parse(await readFile3(join3(this.paths.profileDir, "package.json"), "utf8"))?.dsh?.profile?.bundles;
+      if (Array.isArray(bundles)) await this.withLedger((ledger) => this.save(planDiscover(ledger, bundles.includes(MARKET_BUNDLE)).ledger));
+    });
+  }
+  /** 组合从快照还原之后、重启 DSH 之前。 */
+  afterRestore() {
+    return this.exclusive(async () => {
+      if (this.owned()) await this.withLedger((ledger) => this.save(restored(ledger)));
+    });
+  }
+  async reconcile(before, waitMs = 0) {
+    if (!Object.keys(before.entries).length && !before.withdraw.length && !before.past.length) return;
+    for (const end = Date.now() + waitMs; ; ) {
+      this.live = await this.sidecar.bridge("/indexes");
+      if (this.live.available || Date.now() >= end || this.sidecar.state !== "running") break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    if (!this.live.available) return;
+    const { ledger, add, remove } = planChanges(before, this.live.urls);
+    await this.save(ledger);
+    if (add.length || remove.length) {
+      this.live = await this.sidecar.bridge("/indexes", { method: "POST", body: JSON.stringify({ add, remove }) });
+      if (!this.live.available) return;
+      this.log(`plugin indexes: added ${add.length}, removed ${remove.length}`);
+    }
+    await this.save(settleChanges(ledger));
+  }
+  /**
+   * 给界面看的状态（不排队、不读盘：Harness 卡取行限时几秒，这里可能正等着 DSH）。
+   * needsRestart：登记了目录、「发现」页要重启 DSH 才出来；discoverOff：用户关了「发现」页，目录登记着但看不到。
+   */
+  status() {
+    const { entries, discover } = this.ledger;
+    const states = Object.values(entries).map((e) => e.state);
+    const wanted = states.some((s) => s !== "removed");
+    const unavailable = this.sidecar.state === "running" && this.live?.available === false;
+    const off = discover.turnedOff || discover.seenOn && unavailable;
+    return {
+      count: states.filter((s) => s === "added" || s === "present").length,
+      removedByUser: states.filter((s) => s === "removed").length,
+      needsRestart: wanted && unavailable && !off,
+      discoverOff: wanted && off,
+      rejected: this.rejected,
+      error: this.error
+    };
+  }
+};
+
 // src/engine/layout.mjs
 import { homedir } from "node:os";
-import { join as join3 } from "node:path";
+import { join as join4 } from "node:path";
 function nodePlatform(platform = process.platform, arch = process.arch) {
   const a = arch === "arm64" ? "arm64" : arch === "x64" ? "x64" : null;
   if (!a) return null;
@@ -252,44 +505,44 @@ function resolveDshHome(env = process.env) {
   const own = typeof env.DSH_HOME === "string" ? env.DSH_HOME.trim() : "";
   if (own) return own;
   const home = typeof env.HOME === "string" && env.HOME.trim() || typeof env.USERPROFILE === "string" && env.USERPROFILE.trim() || homedir();
-  return join3(home, ".dsh");
+  return join4(home, ".dsh");
 }
-function layout(root, platform = process.platform, { dshHome = join3(root, "home"), dshVersion = DSH_VERSION } = {}) {
+function layout(root, platform = process.platform, { dshHome = join4(root, "home"), dshVersion = DSH_VERSION } = {}) {
   const win = platform === "win32";
-  const nodeDir = join3(root, "node", NODE_VERSION);
-  const runtimeDir = join3(root, "runtime", dshVersion);
+  const nodeDir = join4(root, "node", NODE_VERSION);
+  const runtimeDir = join4(root, "runtime", dshVersion);
   const home = dshHome;
   return {
     root,
     dshVersion,
     nodeDir,
-    nodeBin: win ? join3(nodeDir, "node.exe") : join3(nodeDir, "bin", "node"),
-    nodeBinDir: win ? nodeDir : join3(nodeDir, "bin"),
+    nodeBin: win ? join4(nodeDir, "node.exe") : join4(nodeDir, "bin", "node"),
+    nodeBinDir: win ? nodeDir : join4(nodeDir, "bin"),
     // Locked pnpm wins over a leftover global copy; old v0.1 installations still fall back to it.
-    runtimePath: [join3(runtimeDir, "node_modules", ".bin"), win ? nodeDir : join3(nodeDir, "bin")].join(win ? ";" : ":"),
-    npmCli: win ? join3(nodeDir, "node_modules", "npm", "bin", "npm-cli.js") : join3(nodeDir, "lib", "node_modules", "npm", "bin", "npm-cli.js"),
-    pnpmBin: join3(runtimeDir, "node_modules", ".bin", win ? "pnpm.cmd" : "pnpm"),
-    legacyPnpmBin: win ? join3(nodeDir, "pnpm.cmd") : join3(nodeDir, "bin", "pnpm"),
+    runtimePath: [join4(runtimeDir, "node_modules", ".bin"), win ? nodeDir : join4(nodeDir, "bin")].join(win ? ";" : ":"),
+    npmCli: win ? join4(nodeDir, "node_modules", "npm", "bin", "npm-cli.js") : join4(nodeDir, "lib", "node_modules", "npm", "bin", "npm-cli.js"),
+    pnpmBin: join4(runtimeDir, "node_modules", ".bin", win ? "pnpm.cmd" : "pnpm"),
+    legacyPnpmBin: win ? join4(nodeDir, "pnpm.cmd") : join4(nodeDir, "bin", "pnpm"),
     runtimeDir,
-    dshBin: join3(runtimeDir, "node_modules", "@deepseek-ai", "dsh", "lib", "bin.js"),
+    dshBin: join4(runtimeDir, "node_modules", "@deepseek-ai", "dsh", "lib", "bin.js"),
     home,
-    profileDir: join3(home, "profiles", PROFILE),
-    trialHome: join3(root, "trial"),
-    backups: join3(root, "backups"),
-    cache: join3(root, "cache"),
-    runtimeMarker: join3(runtimeDir, ".dsh2forsion-ready")
+    profileDir: join4(home, "profiles", PROFILE),
+    trialHome: join4(root, "trial"),
+    backups: join4(root, "backups"),
+    cache: join4(root, "cache"),
+    runtimeMarker: join4(runtimeDir, ".dsh2forsion-ready")
   };
 }
 
 // src/engine/plugins.mjs
-import { existsSync as existsSync4 } from "node:fs";
-import { cp as cp2, mkdir as mkdir4, readFile as readFile4, readdir as readdir3, rm as rm2, writeFile as writeFile4 } from "node:fs/promises";
-import { join as join6 } from "node:path";
+import { existsSync as existsSync5 } from "node:fs";
+import { cp as cp2, mkdir as mkdir4, readFile as readFile5, readdir as readdir3, rm as rm2, writeFile as writeFile4 } from "node:fs/promises";
+import { join as join7 } from "node:path";
 
 // src/engine/profile.mjs
-import { existsSync as existsSync3, readFileSync as readFileSync2 } from "node:fs";
-import { cp, mkdir as mkdir3, readdir as readdir2, readFile as readFile3, rm, stat, writeFile as writeFile3 } from "node:fs/promises";
-import { isAbsolute, join as join4, relative, resolve } from "node:path";
+import { existsSync as existsSync4, readFileSync as readFileSync2 } from "node:fs";
+import { cp, mkdir as mkdir3, readdir as readdir2, readFile as readFile4, rm, stat, writeFile as writeFile3 } from "node:fs/promises";
+import { isAbsolute, join as join5, relative, resolve } from "node:path";
 
 // src/engine/env.mjs
 var EXACT = /* @__PURE__ */ new Set([
@@ -416,16 +669,16 @@ function tail(text, n = 20) {
 function dsh(paths, home, args, { log, signal, timeoutMs = 9e5 } = {}) {
   const env = childEnv(process.env, {
     binDir: paths.runtimePath,
-    extra: { DSH_HOME: home, npm_config_store_dir: join4(paths.cache, "pnpm-store"), npm_config_update_notifier: "false" }
+    extra: { DSH_HOME: home, npm_config_store_dir: join5(paths.cache, "pnpm-store"), npm_config_update_notifier: "false" }
   });
   return run(paths.nodeBin, [paths.dshBin, ...args], { cwd: home, env, timeoutMs, onLine: log, signal });
 }
 function profileDir(home) {
-  return join4(home, "profiles", PROFILE);
+  return join5(home, "profiles", PROFILE);
 }
 function installedVersion(home, name) {
   try {
-    return JSON.parse(readFileSync2(join4(profileDir(home), "node_modules", ...name.split("/"), "package.json"), "utf8")).version;
+    return JSON.parse(readFileSync2(join5(profileDir(home), "node_modules", ...name.split("/"), "package.json"), "utf8")).version;
   } catch {
     return null;
   }
@@ -433,26 +686,26 @@ function installedVersion(home, name) {
 async function bridgeFilesMatch(source, installed) {
   for (const entry of await readdir2(source, { withFileTypes: true })) {
     if (entry.name === "node_modules") continue;
-    const from = join4(source, entry.name), to = join4(installed, entry.name);
+    const from = join5(source, entry.name), to = join5(installed, entry.name);
     if (entry.isDirectory()) {
       if (!await bridgeFilesMatch(from, to)) return false;
     } else if (entry.isFile()) {
       let actual;
       try {
-        actual = await readFile3(to);
+        actual = await readFile4(to);
       } catch (error) {
         if (error.code === "ENOENT") return false;
         throw error;
       }
-      if (!(await readFile3(from)).equals(actual)) return false;
+      if (!(await readFile4(from)).equals(actual)) return false;
     }
   }
   return true;
 }
 async function ensureBridge(paths, home, bridgeDir, opts = {}) {
-  const want = JSON.parse(await readFile3(join4(bridgeDir, "package.json"), "utf8")).version;
+  const want = JSON.parse(await readFile4(join5(bridgeDir, "package.json"), "utf8")).version;
   const have = installedVersion(home, BRIDGE_PACKAGE);
-  const installed = join4(profileDir(home), "node_modules", BRIDGE_PACKAGE);
+  const installed = join5(profileDir(home), "node_modules", BRIDGE_PACKAGE);
   if (have === want && await bridgeFilesMatch(bridgeDir, installed)) return false;
   if (have) await dsh(paths, home, ["plugin", "--profile", PROFILE, "remove", BRIDGE_PACKAGE], opts);
   const r = await dsh(paths, home, ["plugin", "--profile", PROFILE, "add", "--ignore-scripts", `file:${bridgeDir}`], opts);
@@ -462,14 +715,14 @@ async function ensureBridge(paths, home, bridgeDir, opts = {}) {
 }
 async function userPlugins(home) {
   try {
-    const pkg = JSON.parse(await readFile3(join4(profileDir(home), "package.json"), "utf8"));
+    const pkg = JSON.parse(await readFile4(join5(profileDir(home), "package.json"), "utf8"));
     return Object.entries(pkg.dependencies ?? {}).filter(([name]) => name !== BRIDGE_PACKAGE).map(([name, spec]) => ({ name, spec, version: installedVersion(home, name) }));
   } catch {
     return [];
   }
 }
 async function shadowedCorePackages(paths, home) {
-  const scope = join4(profileDir(home), "node_modules", "@deepseek-ai");
+  const scope = join5(profileDir(home), "node_modules", "@deepseek-ai");
   let names = [];
   try {
     names = await readdir2(scope);
@@ -480,13 +733,13 @@ async function shadowedCorePackages(paths, home) {
   for (const n of names) {
     let v;
     try {
-      v = JSON.parse(await readFile3(join4(scope, n, "package.json"), "utf8")).version;
+      v = JSON.parse(await readFile4(join5(scope, n, "package.json"), "utf8")).version;
     } catch {
       continue;
     }
     let runtimeV = null;
     try {
-      runtimeV = JSON.parse(await readFile3(join4(paths.runtimeDir, "node_modules", "@deepseek-ai", n, "package.json"), "utf8")).version;
+      runtimeV = JSON.parse(await readFile4(join5(paths.runtimeDir, "node_modules", "@deepseek-ai", n, "package.json"), "utf8")).version;
     } catch {
     }
     if (runtimeV && runtimeV !== v) out.push({ name: `@deepseek-ai/${n}`, version: v, runtime: runtimeV });
@@ -498,9 +751,9 @@ var PROFILE_FILES = ["package.json", "cordis.patch.yml", "cordis.yml", "pnpm-wor
 async function copyProfileFiles(fromDir, toDir) {
   await mkdir3(toDir, { recursive: true });
   for (const f of PROFILE_FILES) {
-    const src = join4(fromDir, f);
-    if (existsSync3(src)) await cp(src, join4(toDir, f));
-    else await rm(join4(toDir, f), { force: true });
+    const src = join5(fromDir, f);
+    if (existsSync4(src)) await cp(src, join5(toDir, f));
+    else await rm(join5(toDir, f), { force: true });
   }
 }
 function relocateLock(text, fromDir, toDir) {
@@ -513,8 +766,8 @@ function relocateLock(text, fromDir, toDir) {
 }
 async function copyProfileTo(fromHome, toHome) {
   await copyProfileFiles(profileDir(fromHome), profileDir(toHome));
-  const lock = join4(profileDir(toHome), "pnpm-lock.yaml");
-  if (existsSync3(lock)) await writeFile3(lock, relocateLock(await readFile3(lock, "utf8"), profileDir(fromHome), profileDir(toHome)));
+  const lock = join5(profileDir(toHome), "pnpm-lock.yaml");
+  if (existsSync4(lock)) await writeFile3(lock, relocateLock(await readFile4(lock, "utf8"), profileDir(fromHome), profileDir(toHome)));
 }
 async function newestBackup(backupsDir) {
   let entries = [];
@@ -527,12 +780,12 @@ async function newestBackup(backupsDir) {
   for (const e of entries) {
     if (e === LAST_GOOD || e.startsWith("undone-")) continue;
     try {
-      if ((await stat(join4(backupsDir, e))).isDirectory()) dirs.push(e);
+      if ((await stat(join5(backupsDir, e))).isDirectory()) dirs.push(e);
     } catch {
     }
   }
   dirs.sort();
-  return dirs.length ? join4(backupsDir, dirs[dirs.length - 1]) : null;
+  return dirs.length ? join5(backupsDir, dirs[dirs.length - 1]) : null;
 }
 
 // src/engine/sidecar.mjs
@@ -541,7 +794,7 @@ import { StringDecoder } from "node:string_decoder";
 import { randomBytes } from "node:crypto";
 import { PassThrough, Writable } from "node:stream";
 import { pathToFileURL } from "node:url";
-import { join as join5 } from "node:path";
+import { join as join6 } from "node:path";
 var READY = /dsh web: (http:\/\/127\.0\.0\.1:\d+)\/\?token=(\S+)/;
 var LOG_LIMIT = 400;
 var BRIDGE_TIMEOUT_MS = 15e3;
@@ -555,11 +808,11 @@ var Sidecar = class {
    * @param {{ home?: string, onState?: (s: any) => void, label?: string, cwd?: string, preload?: string, extraEnv?: Record<string,string> }} [opts]
    */
   constructor(paths, { home = paths.home, onState = () => {
-  }, label = "main", cwd, preload, extraEnv } = {}) {
+  }, label: label2 = "main", cwd, preload, extraEnv } = {}) {
     this.paths = paths;
     this.home = home;
     this.onState = onState;
-    this.label = label;
+    this.label = label2;
     this.cwd = cwd ?? home;
     this.preload = preload;
     this.extraEnv = extraEnv ?? {};
@@ -613,7 +866,7 @@ var Sidecar = class {
       const t0 = Date.now();
       const env = childEnv(process.env, {
         binDir: this.paths.runtimePath,
-        extra: { DSH_HOME: this.home, DSH2FORSION_SECRET: this.secret, DSH2FORSION_PARENT_PID: String(process.pid), DSH2FORSION_STDIO_NOTICES: "1", npm_config_store_dir: join5(this.paths.cache, "pnpm-store"), npm_config_update_notifier: "false", ...this.extraEnv }
+        extra: { DSH_HOME: this.home, DSH2FORSION_SECRET: this.secret, DSH2FORSION_PARENT_PID: String(process.pid), DSH2FORSION_STDIO_NOTICES: "1", npm_config_store_dir: join6(this.paths.cache, "pnpm-store"), npm_config_update_notifier: "false", ...this.extraEnv }
       });
       const args = [...this.preload ? ["--import", pathToFileURL(this.preload).href] : [], this.paths.dshBin, "--profile", PROFILE];
       let child;
@@ -882,13 +1135,13 @@ async function pruneUndone(backupsDir) {
   } catch {
     return;
   }
-  for (const e of entries.slice(0, Math.max(0, entries.length - UNDONE_KEEP))) await rm2(join6(backupsDir, e), { recursive: true, force: true });
+  for (const e of entries.slice(0, Math.max(0, entries.length - UNDONE_KEEP))) await rm2(join7(backupsDir, e), { recursive: true, force: true });
 }
 async function specName(spec) {
   if (typeof spec !== "string" || !spec.trim()) throw new Error("empty plugin spec");
   const s = spec.trim();
   if (s.startsWith("file:")) {
-    const pkg = JSON.parse(await readFile4(join6(s.slice(5), "package.json"), "utf8"));
+    const pkg = JSON.parse(await readFile5(join7(s.slice(5), "package.json"), "utf8"));
     return pkg.name;
   }
   const at = s.lastIndexOf("@");
@@ -923,7 +1176,7 @@ function judgeStart({ ready, lines, shadowed, pluginName }) {
 async function pendingBuilds(home) {
   let text;
   try {
-    text = await readFile4(join6(profileDir(home), "node_modules", ".modules.yaml"), "utf8");
+    text = await readFile5(join7(profileDir(home), "node_modules", ".modules.yaml"), "utf8");
   } catch (error) {
     return error?.code === "ENOENT" ? [] : null;
   }
@@ -994,14 +1247,14 @@ var PluginManager = class {
   }
   /** 改真实组合之前核对：组合是本插件建的（有标记文件）。用户自己建的同名组合一个字都不动。 */
   owned() {
-    return existsSync4(join6(profileDir(this.paths.home), FUSION_MARKER));
+    return existsSync5(join7(profileDir(this.paths.home), FUSION_MARKER));
   }
   /** 插件操作一次只做一件。停用以后不再接新活。 */
-  exclusive(label, fn) {
+  exclusive(label2, fn) {
     if (this.disposed) return Promise.reject(new Error("DSH2Forsion is being turned off"));
     const job = this.queue.then(async () => {
       if (this.disposed) throw new Error("DSH2Forsion is being turned off");
-      this.busy = label;
+      this.busy = label2;
       try {
         return await fn();
       } finally {
@@ -1060,7 +1313,7 @@ var PluginManager = class {
     const trial = this.paths.trialHome;
     await rm2(trial, { recursive: true, force: true });
     await copyProfileTo(this.paths.home, trial);
-    if (existsSync4(join6(this.paths.home, "cordis.patch.yml"))) await cp2(join6(this.paths.home, "cordis.patch.yml"), join6(trial, "cordis.patch.yml"));
+    if (existsSync5(join7(this.paths.home, "cordis.patch.yml"))) await cp2(join7(this.paths.home, "cordis.patch.yml"), join7(trial, "cordis.patch.yml"));
     const sync = await dsh(this.paths, trial, ["plugin", "--profile", PROFILE, "install", "--ignore-scripts"], { log });
     if (this.disposed) {
       await rm2(trial, { recursive: true, force: true });
@@ -1093,7 +1346,7 @@ var PluginManager = class {
     if (buildsBefore !== null && buildsAfter !== null) {
       let decisions = /* @__PURE__ */ new Map();
       try {
-        decisions = allowBuildsDecisions(await readFile4(join6(profileDir(trial), "pnpm-workspace.yaml"), "utf8"));
+        decisions = allowBuildsDecisions(await readFile5(join7(profileDir(trial), "pnpm-workspace.yaml"), "utf8"));
       } catch (error) {
         if (error?.code !== "ENOENT") decisions = null;
       }
@@ -1126,11 +1379,11 @@ var PluginManager = class {
     return report;
   }
   /** 在体检目录里起一次组合，量工具、提示词分节和外连主机；起不来也返回（ready=false）。 */
-  async measure(trial, label) {
+  async measure(trial, label2) {
     if (this.disposed) return { ready: false, tools: [], sections: [], lines: [], hosts: [], deps: [] };
-    const netFile = join6(trial, `net-${label}.txt`);
+    const netFile = join7(trial, `net-${label2}.txt`);
     await writeFile4(netFile, "");
-    const probe = new Sidecar(this.paths, { home: trial, label: `trial-${label}`, cwd: trial, preload: this.deps.netHook, extraEnv: { DSH2FORSION_TRIAL_NET: netFile } });
+    const probe = new Sidecar(this.paths, { home: trial, label: `trial-${label2}`, cwd: trial, preload: this.deps.netHook, extraEnv: { DSH2FORSION_TRIAL_NET: netFile } });
     this.probe = probe;
     let ready = false, tools = [], sections = [];
     try {
@@ -1148,7 +1401,7 @@ var PluginManager = class {
     this.probe = null;
     let hosts = [];
     try {
-      hosts = (await readFile4(netFile, "utf8")).split("\n").map((l) => l.trim()).filter(Boolean);
+      hosts = (await readFile5(netFile, "utf8")).split("\n").map((l) => l.trim()).filter(Boolean);
     } catch {
       hosts = [];
     }
@@ -1188,16 +1441,16 @@ var PluginManager = class {
   }
   /** sidecar 成功启动后调用：记下这份能启动的 profile。 */
   async saveLastGood() {
-    const dir = join6(this.paths.backups, LAST_GOOD);
-    await copyProfileFiles(profileDir(this.paths.home), join6(dir, "profile"));
-    await writeFile4(join6(dir, "label.txt"), `last good start ${(/* @__PURE__ */ new Date()).toISOString()}
+    const dir = join7(this.paths.backups, LAST_GOOD);
+    await copyProfileFiles(profileDir(this.paths.home), join7(dir, "profile"));
+    await writeFile4(join7(dir, "label.txt"), `last good start ${(/* @__PURE__ */ new Date()).toISOString()}
 `);
-    await writeFile4(join6(dir, HOME_FILE), this.paths.home);
+    await writeFile4(join7(dir, HOME_FILE), this.paths.home);
   }
   /** 快照只还原回建它的那份 DSH 目录（换过 DSH_HOME、或 v0.1 私有目录留下的快照都不认）。 */
   async sameHome(dir) {
     try {
-      return await readFile4(join6(dir, HOME_FILE), "utf8") === this.paths.home;
+      return await readFile5(join7(dir, HOME_FILE), "utf8") === this.paths.home;
     } catch {
       return false;
     }
@@ -1205,22 +1458,22 @@ var PluginManager = class {
   restoreLastGood() {
     return this.exclusive("restore last good", async () => {
       if (!this.owned()) return { status: "failed", message: NOT_OURS };
-      const dir = join6(this.paths.backups, LAST_GOOD);
-      if (!existsSync4(join6(dir, "profile", "package.json")) || !await this.sameHome(dir)) return { status: "nothing-to-restore" };
+      const dir = join7(this.paths.backups, LAST_GOOD);
+      if (!existsSync5(join7(dir, "profile", "package.json")) || !await this.sameHome(dir)) return { status: "nothing-to-restore" };
       await this.snapshot("before restoring last good");
       await this.restore(dir);
       await this.deps.restart();
       return { status: "restored" };
     });
   }
-  async snapshot(label, prefix = "") {
+  async snapshot(label2, prefix = "") {
     const stamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-");
-    const dir = join6(this.paths.backups, `${prefix}${stamp}`);
+    const dir = join7(this.paths.backups, `${prefix}${stamp}`);
     await mkdir4(dir, { recursive: true });
-    await copyProfileFiles(profileDir(this.paths.home), join6(dir, "profile"));
-    await writeFile4(join6(dir, "label.txt"), `${label}
+    await copyProfileFiles(profileDir(this.paths.home), join7(dir, "profile"));
+    await writeFile4(join7(dir, "label.txt"), `${label2}
 `);
-    await writeFile4(join6(dir, HOME_FILE), this.paths.home);
+    await writeFile4(join7(dir, HOME_FILE), this.paths.home);
     return dir;
   }
   async restore(dir) {
@@ -1228,7 +1481,9 @@ var PluginManager = class {
       this.deps.log("restore refused: profile not ours or snapshot from another DSH folder");
       return false;
     }
-    await copyProfileFiles(join6(dir, "profile"), profileDir(this.paths.home));
+    await this.deps.restoring?.().catch((error) => this.deps.log(`before restore: ${error.message}`));
+    await copyProfileFiles(join7(dir, "profile"), profileDir(this.paths.home));
+    await this.deps.restored?.().catch((error) => this.deps.log(`after restore: ${error.message}`));
     const r = await dsh(this.paths, this.paths.home, ["plugin", "--profile", PROFILE, "install", "--ignore-scripts"], { log: this.deps.log });
     if (r.code !== 0) this.deps.log(`restore install failed: ${tail(r.out, 6)}`);
     return r.code === 0;
@@ -1237,13 +1492,13 @@ var PluginManager = class {
 
 // src/engine/runtime.mjs
 import { createHash as createHash2 } from "node:crypto";
-import { createReadStream, existsSync as existsSync5, readFileSync as readFileSync3 } from "node:fs";
-import { mkdir as mkdir5, readFile as readFile5, rm as rm3, writeFile as writeFile5, rename } from "node:fs/promises";
-import { join as join7 } from "node:path";
+import { createReadStream, existsSync as existsSync6, readFileSync as readFileSync3 } from "node:fs";
+import { mkdir as mkdir5, readFile as readFile6, rm as rm3, writeFile as writeFile5, rename as rename2 } from "node:fs/promises";
+import { join as join8 } from "node:path";
 function runtimeInstalled(paths) {
   try {
     const marker = JSON.parse(readFileSync3(paths.runtimeMarker, "utf8"));
-    return marker.dsh === (paths.dshVersion ?? DSH_VERSION) && marker.node === NODE_VERSION && marker.pnpm === PNPM_VERSION && existsSync5(paths.nodeBin) && existsSync5(paths.dshBin) && existsSync5(marker.lockSha256 ? paths.pnpmBin : paths.legacyPnpmBin);
+    return marker.dsh === (paths.dshVersion ?? DSH_VERSION) && marker.node === NODE_VERSION && marker.pnpm === PNPM_VERSION && existsSync6(paths.nodeBin) && existsSync6(paths.dshBin) && existsSync6(marker.lockSha256 ? paths.pnpmBin : paths.legacyPnpmBin);
   } catch {
     return false;
   }
@@ -1275,16 +1530,16 @@ async function download(url, file, signal) {
 }
 function tarBin() {
   if (process.platform !== "win32") return "tar";
-  const system = join7(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe");
-  return existsSync5(system) ? system : "tar";
+  const system = join8(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe");
+  return existsSync6(system) ? system : "tar";
 }
 async function installNode(paths, { source, log, signal }) {
-  if (existsSync5(paths.nodeBin)) return;
+  if (existsSync6(paths.nodeBin)) return;
   const plat = nodePlatform();
   if (!plat) throw new Error(`unsupported platform ${process.platform}-${process.arch}`);
   const name = `node-${NODE_VERSION}-${plat.id}`;
   const file = `${name}.${plat.ext}`;
-  const tmp = join7(paths.root, "downloads");
+  const tmp = join8(paths.root, "downloads");
   await mkdir5(tmp, { recursive: true });
   let lastError;
   for (const which of sources(source)) {
@@ -1293,22 +1548,22 @@ async function installNode(paths, { source, log, signal }) {
       log(`download ${file} (${which})`);
       let expected = NODE_SHA256[file];
       if (!expected) {
-        await download(`${base}/SHASUMS256.txt`, join7(tmp, "SHASUMS256.txt"), signal);
-        const sums = await readFile5(join7(tmp, "SHASUMS256.txt"), "utf8");
+        await download(`${base}/SHASUMS256.txt`, join8(tmp, "SHASUMS256.txt"), signal);
+        const sums = await readFile6(join8(tmp, "SHASUMS256.txt"), "utf8");
         expected = sums.split("\n").map((l) => l.trim().split(/\s+/)).find(([, f]) => f === file)?.[0];
       }
       if (!expected) throw new Error(`${file} missing from SHASUMS256.txt`);
-      await download(`${base}/${file}`, join7(tmp, file), signal);
-      const actual = await sha2562(join7(tmp, file));
+      await download(`${base}/${file}`, join8(tmp, file), signal);
+      const actual = await sha2562(join8(tmp, file));
       if (actual !== expected) throw new Error(`checksum mismatch for ${file}`);
       log(`checksum ok ${actual.slice(0, 12)}\u2026`);
       const stage = `${paths.nodeDir}.partial`;
       await rm3(stage, { recursive: true, force: true });
       await mkdir5(stage, { recursive: true });
-      const r = await run(tarBin(), ["-xf", join7(tmp, file), "-C", stage, "--strip-components=1"], { timeoutMs: 3e5, signal });
+      const r = await run(tarBin(), ["-xf", join8(tmp, file), "-C", stage, "--strip-components=1"], { timeoutMs: 3e5, signal });
       if (r.code !== 0) throw new Error(`extract failed: ${tail(r.out, 5)}`);
       await rm3(paths.nodeDir, { recursive: true, force: true });
-      await rename(stage, paths.nodeDir);
+      await rename2(stage, paths.nodeDir);
       await rm3(tmp, { recursive: true, force: true });
       return;
     } catch (error) {
@@ -1323,18 +1578,18 @@ function npm(paths, args, { registry, log, signal, cwd }) {
   signal?.throwIfAborted();
   const env = childEnv(process.env, {
     binDir: paths.nodeBinDir,
-    extra: { npm_config_cache: join7(paths.cache, "npm"), npm_config_registry: registry, npm_config_update_notifier: "false", npm_config_fund: "false", npm_config_audit: "false" }
+    extra: { npm_config_cache: join8(paths.cache, "npm"), npm_config_registry: registry, npm_config_update_notifier: "false", npm_config_fund: "false", npm_config_audit: "false" }
   });
   return run(paths.nodeBin, [paths.npmCli, ...args], { cwd, env, timeoutMs: 12e5, onLine: log, signal });
 }
 async function installDsh(paths, { source, log, signal, files }) {
   await mkdir5(paths.runtimeDir, { recursive: true });
-  const manifest = files ? Buffer.from(files.packageJson) : await readFile5(new URL("../runtime/package.json", import.meta.url));
-  const lock = files ? Buffer.from(files.lock) : await readFile5(new URL("../runtime/package-lock.json", import.meta.url));
+  const manifest = files ? Buffer.from(files.packageJson) : await readFile6(new URL("../runtime/package.json", import.meta.url));
+  const lock = files ? Buffer.from(files.lock) : await readFile6(new URL("../runtime/package-lock.json", import.meta.url));
   signal?.throwIfAborted();
   await rm3(paths.runtimeMarker, { force: true });
-  await writeFile5(join7(paths.runtimeDir, "package.json"), manifest);
-  await writeFile5(join7(paths.runtimeDir, "package-lock.json"), lock);
+  await writeFile5(join8(paths.runtimeDir, "package.json"), manifest);
+  await writeFile5(join8(paths.runtimeDir, "package-lock.json"), lock);
   let lastError;
   for (const which of sources(source)) {
     signal?.throwIfAborted();
@@ -1373,7 +1628,7 @@ async function installRuntime(paths, { source = "auto", log = () => {
   const { registry, lockSha256 } = await installDsh(paths, { source, log, signal, files });
   signal?.throwIfAborted();
   await writeFile5(paths.runtimeMarker, JSON.stringify({ dsh: paths.dshVersion ?? DSH_VERSION, node: NODE_VERSION, pnpm: PNPM_VERSION, registry, lockSha256, at: (/* @__PURE__ */ new Date()).toISOString() }) + "\n");
-  await rm3(join7(paths.cache, "npm"), { recursive: true, force: true }).catch(() => {
+  await rm3(join8(paths.cache, "npm"), { recursive: true, force: true }).catch(() => {
   });
   log("runtime ready");
 }
@@ -1578,14 +1833,14 @@ function createPlugin() {
         if (logs.length > LOG_LIMIT2) logs.splice(0, logs.length - LOG_LIMIT2);
       };
       let paths = layout(root, process.platform, { dshHome, dshVersion: activeVersion(root, log) });
-      const bridgeDir = join8(ctx.paths.pluginDir, "dsh-bridge");
-      const netHook = join8(bridgeDir, "trial-net-hook.mjs");
-      const compatDir = join8(ctx.paths.pluginDir, "compat");
+      const bridgeDir = join9(ctx.paths.pluginDir, "dsh-bridge");
+      const netHook = join9(bridgeDir, "trial-net-hook.mjs");
+      const compatDir = join9(ctx.paths.pluginDir, "compat");
       const store = ctx.sdk.pluginStore;
       const settings = () => ({ autoStart: true, exposeTools: false, downloadSource: "auto", updateChannel: "pinned", ...store.getScopeSettings(PLUGIN_ID, "global") ?? {} });
       const enabled = () => !disposed && store.isPluginEnabledSync(PLUGIN_ID);
-      const baseline = () => readJson(join8(compatDir, `baseline-${paths.dshVersion}.json`), readJson(join8(compatDir, `baseline-${DSH_VERSION}.json`), { tools: [], sections: [] }));
-      const known = () => readJson(join8(compatDir, "known.json"), { plugins: {}, exemptions: [] });
+      const baseline = () => readJson(join9(compatDir, `baseline-${paths.dshVersion}.json`), readJson(join9(compatDir, `baseline-${DSH_VERSION}.json`), { tools: [], sections: [] }));
+      const known = () => readJson(join9(compatDir, "known.json"), { plugins: {}, exemptions: [] });
       const sidecar = new Sidecar(paths, { onState: (s) => log(`sidecar ${s.state}${s.error ? `: ${s.error}` : ""}`), cwd: dshHome });
       const tools = new ToolBridge({ sidecar, baseline, log, enabled: () => enabled() && settings().exposeTools === true });
       const job = { name: null, running: false, error: null, lines: [] };
@@ -1607,6 +1862,7 @@ function createPlugin() {
         }
         if (disposed) throw offline;
         if (await ensureBridge(paths, paths.home, bridgeDir, { log })) log("bridge installed / updated");
+        await indexes.beforeStart().catch((error) => log(`plugin indexes: ${error.message}`));
         if (disposed) throw offline;
         await sidecar.start();
         if (disposed) {
@@ -1627,6 +1883,7 @@ function createPlugin() {
         }
         incompatible = null;
         await plugins.saveLastGood().catch((error) => log(`save last good failed: ${error.message}`));
+        void indexes.afterStart().catch((error) => log(`plugin indexes: ${error.message}`));
         await tools.refresh();
         if (disposed) return;
         tools.startPolling();
@@ -1654,7 +1911,8 @@ function createPlugin() {
         await stop();
         if (!disposed) await start().catch((error) => log(`restart failed: ${error.message}`));
       };
-      const plugins = new PluginManager(paths, { main: sidecar, bridgeDir, netHook, known, log, restart });
+      const indexes = new PluginIndexes(paths, { sidecar, log });
+      const plugins = new PluginManager(paths, { main: sidecar, bridgeDir, netHook, known, log, restart, restoring: () => indexes.beforeRestore(), restored: () => indexes.afterRestore() });
       const reviews = {
         items: /* @__PURE__ */ new Map(),
         timer: null,
@@ -1728,6 +1986,7 @@ function createPlugin() {
         paths = layout(root, process.platform, { dshHome, dshVersion: version });
         sidecar.paths = paths;
         plugins.paths = paths;
+        indexes.paths = paths;
         incompatible = null;
         log(`switched to DSH ${version}`);
         if (!disposed) await start().catch((error) => log(`start on DSH ${version} failed: ${error.message}`));
@@ -1868,6 +2127,8 @@ function createPlugin() {
         reviews: reviews.list().filter((r) => r.state === "checking" || r.state === "ready").length,
         // DSH 自己的审批:mode 'forsion' = Forsion 发的轮问到 Forsion 的审批卡;'workbench' = 自检没过,退回工作台提示(reason 写原因)
         approvals: sidecar.state === "running" ? await sidecar.bridge("/approvals", { signal: AbortSignal.timeout(1500) }).catch(() => null) : null,
+        // 拓展登记的插件目录（DSH「发现」页）：加上了几个、要不要重启 DSH 才生效
+        indexes: indexes.status(),
         settings: settings(),
         nativeSkills: { supported: typeof ctx.registerSkillProvider === "function" }
       });
@@ -1922,6 +2183,7 @@ function createPlugin() {
           if (sidecar.state !== "running") return { ok: false, reason: "not running" };
           return sidecar.bridge("/appearance", { method: "POST", body: JSON.stringify({ theme: req.body?.theme, locale: req.body?.locale }) });
         }));
+        router.post("/indexes", (req, res) => send(res, () => indexes.sync(req.body?.items, req.body?.complete)));
         router.get("/plugins", (_req, res) => send(res, async () => ({ plugins: await plugins.list(), known: known() })));
         router.get("/reviews", (_req, res) => send(res, () => ({ reviews: reviews.list() })));
         router.post("/reviews/decide", (req, res) => send(res, () => reviews.decide(String(req.body?.id ?? ""), req.body?.allow === true)));
@@ -1957,7 +2219,7 @@ function createPlugin() {
       });
       if (runtimeInstalled(paths) && settings().autoStart !== false) {
         void start().catch((error) => log(`auto start failed: ${error.message}`));
-      } else if (!existsSync6(paths.root)) {
+      } else if (!existsSync7(paths.root)) {
         log("runtime not installed yet");
       }
       if (settings().updateChannel === "follow" && runtimeInstalled(paths)) void checkChannel().catch(() => {

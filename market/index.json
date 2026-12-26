@@ -1,0 +1,2024 @@
+{
+ "format": 1,
+ "title": {
+  "en": "Forsion picks",
+  "zh": "Forsion 精选"
+ },
+ "description": {
+  "en": "DSH plugins picked by hand and trial-started by DSH2Forsion before listing. Not made or endorsed by DeepSeek.",
+  "zh": "人工挑选、列出前由 DSH2Forsion 实际试启动过的 DSH 插件。不是 DeepSeek 出品，也没有它的背书。"
+ },
+ "plugins": [
+  {
+   "name": "dsh-union-search",
+   "title": "Union Search",
+   "description": {
+    "en": "Search the web across many engines; free ones need no key, paid ones use yours",
+    "zh": "多个搜索源合在一起查，免费的不用填 key，付费的填了 key 才用"
+   },
+   "homepage": "https://github.com/drscrewdriver/dsh-union-search#readme",
+   "repository": {
+    "url": "https://github.com/drscrewdriver/dsh-union-search"
+   },
+   "metadata": {
+    "category": "search",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.41.84"
+   },
+   "versions": [
+    {
+     "version": "0.41.84",
+     "publishTimestamp": 1797761674,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.1.0-rc.2 <0.4.0-0"
+     },
+     "integrity": "sha512-AnyByeWIYyOtB8SwZI8kg6YLnGwjZrQnlDw8gUtJXH2uENqtcbWl2z2Y7IphqWKafoijjO+RVyiK9Ce1V1WCYA=="
+    }
+   ]
+  },
+  {
+   "name": "@liustack/modsearch",
+   "title": "ModSearch",
+   "description": {
+    "en": "Web search, X search and page fetch that work without signing up",
+    "zh": "联网搜索、X 搜索和网页抓取，不注册也能用"
+   },
+   "author": "Leon Liu",
+   "homepage": "https://github.com/liustack/modsearch#readme",
+   "repository": {
+    "url": "https://github.com/liustack/modsearch"
+   },
+   "metadata": {
+    "category": "search",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "5.10.17"
+   },
+   "versions": [
+    {
+     "version": "5.10.17",
+     "publishTimestamp": 1795632626,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-kth6FVSFLXsgvNJIZQed38T2EucJrLfqojjnydT4++HMN3gaME6WMjFVkPFBR9C9TOCvQuCZuHXUmYYvVYafCg=="
+    }
+   ]
+  },
+  {
+   "name": "@kamitobi/dsh-multi-search",
+   "title": "Multi Search",
+   "description": {
+    "en": "Web search through DashScope or MiMo with your own key",
+    "zh": "用通义（DashScope）或小米 MiMo 的联网搜索，填自己的 key"
+   },
+   "homepage": "https://github.com/kamitobi/dsh-multi-search#readme",
+   "repository": {
+    "url": "https://github.com/kamitobi/dsh-multi-search"
+   },
+   "metadata": {
+    "category": "search",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.2.3"
+   },
+   "versions": [
+    {
+     "version": "0.2.3",
+     "publishTimestamp": 1786939658,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-OpUkIzFTJdmmM+gylfu0vFlmX5rC4pOsTZzglCFGbW3xJLFbWAkzYPjKIBoQa/VJiqtyZrNC028q5j1By7fbkg=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-builtin-browser",
+   "title": "Sidebar Browser",
+   "description": {
+    "en": "A browser in the sidebar the agent can read, click and quote from",
+    "zh": "右栏里开一个浏览器，AI 能看页面、点按钮、引用网页内容"
+   },
+   "homepage": "https://github.com/wqty123/dsh-browser#readme",
+   "repository": {
+    "url": "https://github.com/wqty123/dsh-browser"
+   },
+   "metadata": {
+    "category": "search",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "1.3.0"
+   },
+   "versions": [
+    {
+     "version": "1.3.0",
+     "publishTimestamp": 1797397082,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-rc.3 <0.3.0"
+     },
+     "integrity": "sha512-2+bwFn4UXLf18+niNjI/FQlTOXZylGo/0rftJlWf9PSfJycIa3wb9FflIh+V63xkIcapSDBIr/nNsT4v8N4dqg=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-reading-inbox",
+   "title": "Reading Inbox",
+   "description": {
+    "en": "Clip pages to local Markdown with full-text search, highlights and RSS",
+    "zh": "把网页剪成 Markdown 存在本机，能全文搜、划线批注、订阅 RSS"
+   },
+   "homepage": "https://github.com/Bit0620/dsh-reading-inbox#readme",
+   "repository": {
+    "url": "https://github.com/Bit0620/dsh-reading-inbox"
+   },
+   "metadata": {
+    "category": "search",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.150.0"
+   },
+   "versions": [
+    {
+     "version": "0.150.0",
+     "publishTimestamp": 1797509362,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.0 <0.3.0 || >=0.3.0-rc.3 <0.4.0"
+     },
+     "integrity": "sha512-FGe0xrYIxbPyCYI2/Ga6RMvEZBPhok8x+xBfacfxrnGZ9Pagwc8zy5AkFpsNUY8Bf7OrmluAYn3jPWgb9G0qCA=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-research-report",
+   "title": "Research Report",
+   "description": {
+    "en": "Research reports whose claims link to evidence you can verify",
+    "zh": "写调研报告，每条结论都连着证据，能核对有没有被改过"
+   },
+   "author": "dsh-research-report contributors",
+   "homepage": "https://github.com/PerryLink/dsh-research-report#readme",
+   "repository": {
+    "url": "https://github.com/PerryLink/dsh-research-report"
+   },
+   "metadata": {
+    "category": "search",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.5.7"
+   },
+   "versions": [
+    {
+     "version": "0.5.7",
+     "publishTimestamp": 1797959832,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+     },
+     "integrity": "sha512-GMvZIRiWoQxayahwrp9cCLJYZZZ9zz2g7+9FlSVOD8JRVlRbRg+1dgyCcg+GbmD3bfmtwtbjEaX0aPzL8YnYag=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-industry-research",
+   "title": "Industry Research",
+   "description": {
+    "en": "Industry and company research with supply-chain maps, company cards and sourced reports",
+    "zh": "查行业和公司：产业链图、公司卡片、可追溯来源的报告"
+   },
+   "author": "dsh-industry-research contributors",
+   "homepage": "https://github.com/PerryLink/dsh-industry-research#readme",
+   "repository": {
+    "url": "https://github.com/PerryLink/dsh-industry-research"
+   },
+   "metadata": {
+    "category": "search",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.3.43"
+   },
+   "versions": [
+    {
+     "version": "0.3.43",
+     "publishTimestamp": 1797959529,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+     },
+     "integrity": "sha512-y4o5KoE09pEQtJvqPu4Y6hpZVUwfpeWEWqeSj2H8SuZKjZxjJ+b6GAnE3FAN1P5U0jcToyF6RUfUYwQ2J4KxHA=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-office-kit",
+   "title": "Office Kit",
+   "description": {
+    "en": "Work with Word, PowerPoint, Excel and PDF files",
+    "zh": "读写 Word、PPT、Excel 和 PDF"
+   },
+   "author": "Hairy",
+   "homepage": "https://github.com/Tranquillitatis-Lab/dsh-office-kit#readme",
+   "repository": {
+    "url": "https://github.com/Tranquillitatis-Lab/dsh-office-kit"
+   },
+   "metadata": {
+    "category": "docs",
+    "labels": [
+     "build-scripts"
+    ]
+   },
+   "dist-tags": {
+    "latest": "0.6.0"
+   },
+   "versions": [
+    {
+     "version": "0.6.0",
+     "publishTimestamp": 1797060705,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-alpha.1 <0.4.0"
+     },
+     "integrity": "sha512-E8KRWyHyRVBYNKHxijDCekINphm2Fb89iP1tyCopQ2fD/4WCgWBL+BJJChtvrNBneFavlQNYbT+4EkWLaAwWHg=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-univer-office",
+   "title": "Univer Office",
+   "description": {
+    "en": "Preview and co-edit sheets and documents inside the chat",
+    "zh": "在对话里直接预览和协作编辑表格、文档"
+   },
+   "author": "DreamNum Co., Ltd.",
+   "homepage": "https://github.com/dream-num/dsh-univer-office",
+   "repository": {
+    "url": "https://github.com/dream-num/dsh-univer-office"
+   },
+   "metadata": {
+    "category": "docs",
+    "labels": [
+     "network"
+    ]
+   },
+   "dist-tags": {
+    "latest": "0.8.2"
+   },
+   "versions": [
+    {
+     "version": "0.8.2",
+     "publishTimestamp": 1797826103,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": "^0.3.0-rc.1"
+     },
+     "integrity": "sha512-dDZoLg1BYCgRL2FXeKeBbXJzCzDHgCHLlQ5avaz1t9z5wkrl7AE/m9p5EipJKGvM0d7VS1HjQwPImxlrIZZRcQ=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-ppt",
+   "title": "DSH PPT",
+   "description": {
+    "en": "Editable PowerPoint decks from outlines, Word, Excel, PDF or HTML, with 24 themes",
+    "zh": "用大纲、Word、Excel、PDF 或 HTML 做可编辑的 PPT，有 24 套主题"
+   },
+   "author": "stardustlc",
+   "homepage": "https://github.com/STARDUSTLC666/dsh-ppt#readme",
+   "repository": {
+    "url": "https://github.com/STARDUSTLC666/dsh-ppt"
+   },
+   "metadata": {
+    "category": "docs",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "1.3.2"
+   },
+   "versions": [
+    {
+     "version": "1.3.2",
+     "publishTimestamp": 1797310325,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-rc.3"
+     },
+     "integrity": "sha512-BitjTiUBxVn3TbBtuQlphJ10Db36ILWszjIXEzG4st76khxtCoDwKcX7WK169JcadEtdPOtmffp5ED9zkd/ZAQ=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-pdf-mineru",
+   "title": "MinerU PDF",
+   "description": {
+    "en": "Read PDFs with MinerU, hosted or self-hosted, and check against the page",
+    "zh": "用 MinerU 读 PDF，官方云端或自己搭的都行，能核对原页"
+   },
+   "author": "Yurzi",
+   "homepage": "https://github.com/Yurzi/dsh-pdf-mineru#readme",
+   "repository": {
+    "url": "https://github.com/Yurzi/dsh-pdf-mineru"
+   },
+   "metadata": {
+    "category": "docs",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.2.8"
+   },
+   "versions": [
+    {
+     "version": "0.2.8",
+     "publishTimestamp": 1797240944,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+     },
+     "integrity": "sha512-1xwzkHXNQDDqfPfT3GdMpD7cGZSE/wtX1Y1DxbwCUYhj4+xOKKQff2jsPn79vLoGOqAxfYTqwDju1iP1Ln5hYg=="
+    }
+   ]
+  },
+  {
+   "name": "@ggboy123/dsh-paper-reader",
+   "title": "Paper Reader",
+   "description": {
+    "en": "Read papers with transcription, search, chat and a built-in reader",
+    "zh": "论文伴读：转成文字、检索、边读边问，带阅读器"
+   },
+   "author": "GGboya",
+   "homepage": "https://github.com/GGboya/dsh-paper-reader#readme",
+   "repository": {
+    "url": "https://github.com/GGboya/dsh-paper-reader"
+   },
+   "metadata": {
+    "category": "docs",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "1.20.2"
+   },
+   "versions": [
+    {
+     "version": "1.20.2",
+     "publishTimestamp": 1797327282,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.0-rc.2 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0"
+     },
+     "integrity": "sha512-reIuQBBHxZziWIH7iplVpS+FLda/KVI6HniW8eXmZKKHUeRHi942NzTGj1OIJGj1VWgtf25Jz5vDSXzayM4wdg=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-library",
+   "title": "Library",
+   "description": {
+    "en": "A local document library with citations and offline search",
+    "zh": "把本机文档建成知识库，回答时带上引用，不联网也能检索"
+   },
+   "author": "PerryLink",
+   "homepage": "https://github.com/PerryLink/dsh-library#readme",
+   "repository": {
+    "url": "https://github.com/PerryLink/dsh-library"
+   },
+   "metadata": {
+    "category": "docs",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.4.12"
+   },
+   "versions": [
+    {
+     "version": "0.4.12",
+     "publishTimestamp": 1797959887,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+     },
+     "integrity": "sha512-9paE70TvkZA5SJ7v/ay8HqR/rgVQq0nK5lum+KCADezTPLq6wLI9Y9qGy8Bfc1N/0tu8xxqYLqIz0ZAtLn37sg=="
+    }
+   ]
+  },
+  {
+   "name": "@copylee/dsh-academic",
+   "title": "Academic",
+   "description": {
+    "en": "Find papers, read open-access text, verify references, connect Zotero",
+    "zh": "查论文、读开放获取全文、核对参考文献，能连 Zotero"
+   },
+   "author": "copylee",
+   "homepage": "https://github.com/copylee711/dsh-academic#readme",
+   "repository": {
+    "url": "https://github.com/copylee711/dsh-academic"
+   },
+   "metadata": {
+    "category": "docs",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.5.4"
+   },
+   "versions": [
+    {
+     "version": "0.5.4",
+     "publishTimestamp": 1795222157,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-5od5cm1oUbYpEuIsZXyZ3H/BJR9gR+HZq2oF4o90AbZ89EuWk1AQMdEqdX88J6jPah1ONjWsDqiIuSKypXykdA=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-plugin-zotero",
+   "title": "Zotero",
+   "description": {
+    "en": "Browse your Zotero library in the sidebar and cite items into the chat",
+    "zh": "在侧栏里浏览 Zotero 文库、看批注，把条目引用进对话"
+   },
+   "homepage": "https://github.com/peijiping/dsh-plugin-zotero#readme",
+   "repository": {
+    "url": "https://github.com/peijiping/dsh-plugin-zotero"
+   },
+   "metadata": {
+    "category": "docs",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "2.0.6"
+   },
+   "versions": [
+    {
+     "version": "2.0.6",
+     "publishTimestamp": 1797896493,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.1-rc.3 <0.5.0-0"
+     },
+     "integrity": "sha512-5qtwe0sk8AfLK0mb59rk86Q8Ner4gcMqS8heMWvV9F/XexDwVryh3hGLgT9P+KgoSlsiCFdYPOMC37w456o3nw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-cite",
+   "title": "Cite",
+   "description": {
+    "en": "Manage citations: import DOI or BibTeX, complete, dedupe and export",
+    "zh": "整理引文：导入 DOI 或 BibTeX、补全、去重、按格式导出"
+   },
+   "author": "stardustlc",
+   "homepage": "https://github.com/STARDUSTLC666/dsh-cite#readme",
+   "repository": {
+    "url": "https://github.com/STARDUSTLC666/dsh-cite"
+   },
+   "metadata": {
+    "category": "docs",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.15.0"
+   },
+   "versions": [
+    {
+     "version": "0.15.0",
+     "publishTimestamp": 1797158978,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-rc.3"
+     },
+     "integrity": "sha512-kgBXKKuxpHuf7Vs9zEz1oTImvmsenE5VtqbXvLS0wBRDrs7ZimoKzW9tMQsZUXKXjwlFzl1wWMsLsm87fxdzzw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-genui",
+   "title": "GenUI",
+   "description": {
+    "en": "Interactive charts, forms, calculators and mini apps inside replies",
+    "zh": "在回答里画出能操作的图表、表单、计算器和小应用"
+   },
+   "homepage": "https://lhuans.github.io/dsh-genui/",
+   "repository": {
+    "url": "https://github.com/lhuans/dsh-genui"
+   },
+   "metadata": {
+    "category": "create",
+    "labels": [
+     "long-prompt"
+    ]
+   },
+   "dist-tags": {
+    "latest": "0.3.6"
+   },
+   "versions": [
+    {
+     "version": "0.3.6",
+     "publishTimestamp": 1797336478,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.4.0-0"
+     },
+     "integrity": "sha512-q0cRfJMoVVnjvJekmCjUIhItY6y0+uY6J7kPFU3IqFr+yFpOWjOQHRtA8hvywnQgTDI6seO6MbIkwT9e6ooxFQ=="
+    }
+   ]
+  },
+  {
+   "name": "@lucagiftzek/dsh-artifacts",
+   "title": "Artifacts",
+   "description": {
+    "en": "Keep pages and files in a sidebar with versions, diffs and follow-ups",
+    "zh": "把做出来的网页和文件放进侧栏，能看版本、比改动、继续追问"
+   },
+   "author": "Loukas \"Luca\" Tzekos",
+   "homepage": "https://github.com/lucagiftzek/dsh-artifacts#readme",
+   "repository": {
+    "url": "https://github.com/lucagiftzek/dsh-artifacts"
+   },
+   "metadata": {
+    "category": "create",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "2.2.0"
+   },
+   "versions": [
+    {
+     "version": "2.2.0",
+     "publishTimestamp": 1793596952,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-JyNl5lAHq2Ihin6VBkcCa0OPPJcIGufT0KWzBgy5iepqgqyhUMR7qTuIG9yhRV6vgISSuTuFzlvagaq75qe21Q=="
+    }
+   ]
+  },
+  {
+   "name": "@next-ai-drawio/dsh",
+   "title": "draw.io",
+   "description": {
+    "en": "The agent draws on a draw.io canvas you can edit and undo",
+    "zh": "AI 在侧栏的 draw.io 画布上画图，你也能动手改，能撤销"
+   },
+   "author": "DayuanJiang",
+   "homepage": "https://next-ai-drawio.jiang.jp/en/mcp",
+   "repository": {
+    "url": "https://github.com/DayuanJiang/next-ai-draw-io",
+    "directory": "packages/dsh-plugin"
+   },
+   "metadata": {
+    "category": "create",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.1.1"
+   },
+   "versions": [
+    {
+     "version": "0.1.1",
+     "publishTimestamp": 1795878842,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-IjdGy6NUsxKDTR4qD2aYSLG1HH0k3MeP0S4xw/Gqu0IS3VHdfoQ27RUYap2b5ABZ8MkO+x2kPODvBYV8yJKkDg=="
+    }
+   ]
+  },
+  {
+   "name": "@tt-a1i/archify-dsh",
+   "title": "Archify",
+   "description": {
+    "en": "A skill for drawing architecture diagrams",
+    "zh": "画架构图的技能包"
+   },
+   "homepage": "https://github.com/tt-a1i/archify/tree/main/integrations/deepseek-harness",
+   "repository": {
+    "url": "https://github.com/tt-a1i/archify",
+    "directory": "integrations/deepseek-harness"
+   },
+   "metadata": {
+    "category": "create",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "1.2.0"
+   },
+   "versions": [
+    {
+     "version": "1.2.0",
+     "publishTimestamp": 1795400050,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-zsS5PQjyx89OVMO/m9PexrmW/0sUxxscG16OrSpDYJ3prfWTYDc+NXj1cGqPn9JTK/LHaEmzIjWRFLpxuwT+ew=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-drawai",
+   "title": "DrawAI",
+   "description": {
+    "en": "Draw, animate and edit video; export SVG, PNG, MP4 and CapCut drafts",
+    "zh": "画图、做动画、剪视频，导出 SVG、PNG、MP4 和剪映草稿"
+   },
+   "author": "fourzkw",
+   "homepage": "https://fourzkw.github.io/dsh-drawai/",
+   "repository": {
+    "url": "https://github.com/fourzkw/dsh-drawai"
+   },
+   "metadata": {
+    "category": "create",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.5.5"
+   },
+   "versions": [
+    {
+     "version": "0.5.5",
+     "publishTimestamp": 1797179737,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.1.0-rc.1 <0.1.0 || >=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0"
+     },
+     "integrity": "sha512-RMKkpJmyryDD0zXzgh0Ox0vZCXw8rtqVi185aZq4olyyf4BqwIiE2pPN783sOPR8VB6wEieyxrQyOkcFtjU0Aw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-image-gen",
+   "title": "Image Gen",
+   "description": {
+    "en": "Generate images with Gemini, OpenAI, Seedream, DashScope or local ComfyUI",
+    "zh": "生成图片，支持 Gemini、OpenAI、即梦、通义和本地 ComfyUI，用自己的 key"
+   },
+   "author": "shanliuling",
+   "homepage": "https://github.com/shanliuling/dsh-image-gen#readme",
+   "repository": {
+    "url": "https://github.com/shanliuling/dsh-image-gen"
+   },
+   "metadata": {
+    "category": "create",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.14.1"
+   },
+   "versions": [
+    {
+     "version": "0.14.1",
+     "publishTimestamp": 1797958111,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-dW/kp5JJWW8DS4056/2USioBYcON6Bzg4V84ZlgBE/nam4odUejhoXrWd91449yrpM5+d0FaC64aO74Nf7NFVw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-design-studio",
+   "title": "Design Studio",
+   "description": {
+    "en": "Watch web, app and poster designs take shape and click to change them",
+    "zh": "在右栏看着网页、App、海报的设计稿生成，点哪里改哪里"
+   },
+   "homepage": "https://github.com/OrderG-X/dsh-design-studio#readme",
+   "repository": {
+    "url": "https://github.com/OrderG-X/dsh-design-studio"
+   },
+   "metadata": {
+    "category": "create",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "2.10.2"
+   },
+   "versions": [
+    {
+     "version": "2.10.2",
+     "publishTimestamp": 1797709213,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.1.0-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0"
+     },
+     "integrity": "sha512-buwCxXuE/JMOvAUKtwZ+Y7Wu/LPaNp30Xmq+35OT6+akBcRKRP96QJWUFX3VJzqOpkS8CjgsAqVqyzuKorl6Fw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-ffmpeg",
+   "title": "FFmpeg",
+   "description": {
+    "en": "Cut, convert, subtitle and extract frames with your local FFmpeg",
+    "zh": "剪辑、转码、压字幕、抽帧、转 GIF，用你电脑上的 FFmpeg"
+   },
+   "author": "stardustlc",
+   "homepage": "https://github.com/STARDUSTLC666/dsh-ffmpeg#readme",
+   "repository": {
+    "url": "https://github.com/STARDUSTLC666/dsh-ffmpeg"
+   },
+   "metadata": {
+    "category": "create",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.7.24"
+   },
+   "versions": [
+    {
+     "version": "0.7.24",
+     "publishTimestamp": 1797070871,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-rc.3"
+     },
+     "integrity": "sha512-xxgcgKEbRSdVIBTfOhK9X8tCjTAFQm9Hcao1zg6FAJAwWg1Zu2r92aDd0+3IoFsNfNhGt4Lm0yr45w28t9uikQ=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-gsv-tts",
+   "title": "GSV TTS",
+   "description": {
+    "en": "Read replies aloud and clone voices locally",
+    "zh": "把回答读出来，能在本机克隆声音"
+   },
+   "homepage": "https://github.com/TaoruiLiu19/dsh-gsv#readme",
+   "repository": {
+    "url": "https://github.com/TaoruiLiu19/dsh-gsv"
+   },
+   "metadata": {
+    "category": "create",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "5.9.0"
+   },
+   "versions": [
+    {
+     "version": "5.9.0",
+     "publishTimestamp": 1797427894,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-rc.1 <0.3.0-0 || ^0.3.0-rc.1"
+     },
+     "integrity": "sha512-zsdlqEnGP0RfRFGuKPrZbxNFc0f/X+m5ybAq/8QZDgFcWc2xXtETwDCIo6WVg1eor4e6jQlF34KFN5NM2KLVrQ=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-git-bar",
+   "title": "Git Bar",
+   "description": {
+    "en": "Branch, changes, commit graph and per-file diffs",
+    "zh": "看分支和改动、提交图、逐文件对比"
+   },
+   "homepage": "https://github.com/zhangxuesong-06/dsh-git-bar#readme",
+   "repository": {
+    "url": "https://github.com/zhangxuesong-06/dsh-git-bar"
+   },
+   "metadata": {
+    "category": "code",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "1.33.0"
+   },
+   "versions": [
+    {
+     "version": "1.33.0",
+     "publishTimestamp": 1797923556,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": "^0.3.0-rc.4"
+     },
+     "integrity": "sha512-vhMs23YYcX6Mm+g8AYfrpqkk42mIdy0wVZCVX/rgh8fif96Eg6T7jvtotXGA41h2zRPpMQupxAK2JKV937AVfg=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-lsp-actions",
+   "title": "LSP Actions",
+   "description": {
+    "en": "Diagnostics, formatting, rename and symbols from language servers",
+    "zh": "让 AI 用语言服务查错、格式化、重命名、跳转"
+   },
+   "author": "PerryLink",
+   "homepage": "https://github.com/PerryLink/dsh-lsp-actions#readme",
+   "repository": {
+    "url": "https://github.com/PerryLink/dsh-lsp-actions"
+   },
+   "metadata": {
+    "category": "code",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.5.38"
+   },
+   "versions": [
+    {
+     "version": "0.5.38",
+     "publishTimestamp": 1797959709,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+     },
+     "integrity": "sha512-OJDdb6kwsFC8URmvDXKtp9PqiN9IX2/O4vnx7/87QD9ZWQYlF8GdV4qkTf0z/8g0YVCSWMNMDShVeCwxBVCv6g=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-ide-code",
+   "title": "IDE Code",
+   "description": {
+    "en": "Turn the main panel into a code editor with files, Git and a terminal",
+    "zh": "把主面板变成代码编辑器：文件树、Git、终端"
+   },
+   "author": "shensilu",
+   "homepage": "https://github.com/learnerssl/dsh-ide-code#readme",
+   "repository": {
+    "url": "https://github.com/learnerssl/dsh-ide-code"
+   },
+   "metadata": {
+    "category": "code",
+    "labels": [
+     "build-scripts"
+    ]
+   },
+   "dist-tags": {
+    "latest": "1.18.5"
+   },
+   "versions": [
+    {
+     "version": "1.18.5",
+     "publishTimestamp": 1797865741,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.1"
+     },
+     "integrity": "sha512-L7T120K9cgfW04c7g/KPYDEmDc1ip+DqB3bjJcs/leDrSdgGirw7hlxFvE5Qhh7Pky87zpwp88gxRzNwMcyPng=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-locator",
+   "title": "Locator",
+   "description": {
+    "en": "Find files across the disk in milliseconds",
+    "zh": "整个硬盘按名字秒找文件，不用装 Everything"
+   },
+   "author": "PerryLink contributors",
+   "homepage": "https://github.com/PerryLink/dsh-locator#readme",
+   "repository": {
+    "url": "https://github.com/PerryLink/dsh-locator"
+   },
+   "metadata": {
+    "category": "code",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.24.9"
+   },
+   "versions": [
+    {
+     "version": "0.24.9",
+     "publishTimestamp": 1797972745,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+     },
+     "integrity": "sha512-Dq8ZZtRmMVhX27UbD1LExA8GZmhD66gRv5gCdodOfL9hU04kH0I+HFrX6uFuDFbzIcwIRuyGHvAeG/FGhXofhA=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-sql",
+   "title": "SQL",
+   "description": {
+    "en": "Query SQLite, MySQL and PostgreSQL; writes ask first",
+    "zh": "查 SQLite、MySQL、PostgreSQL，写操作先问你"
+   },
+   "author": "stardustlc",
+   "homepage": "https://github.com/STARDUSTLC666/dsh-sql#readme",
+   "repository": {
+    "url": "https://github.com/STARDUSTLC666/dsh-sql"
+   },
+   "metadata": {
+    "category": "code",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.9.6"
+   },
+   "versions": [
+    {
+     "version": "0.9.6",
+     "publishTimestamp": 1797070766,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-rc.3"
+     },
+     "integrity": "sha512-E6f9upxS1B+pLjYKaKzkhA96JoZX13YKzpS2HdaB+xrs5+pSIc9frftPZpa1cVVa+93lqvvYFvxXo4sxN2c01A=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-local-ai",
+   "title": "Local AI",
+   "description": {
+    "en": "Manage local Ollama models and fall back to the cloud",
+    "zh": "管理和使用本机的 Ollama 模型，不行时退回云端"
+   },
+   "author": "PerryLink",
+   "homepage": "https://github.com/PerryLink/dsh-local-ai#readme",
+   "repository": {
+    "url": "https://github.com/PerryLink/dsh-local-ai"
+   },
+   "metadata": {
+    "category": "code",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.2.45"
+   },
+   "versions": [
+    {
+     "version": "0.2.45",
+     "publishTimestamp": 1797959812,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+     },
+     "integrity": "sha512-9ytE+T9umI7+w1FiOCqzAek3F55j20DHRRpRxlgPBGySXpV1Q9/rPujBMD2xW/Na85b7WU15uYhzRcigszPb6w=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-files-workbench",
+   "title": "Files Workbench",
+   "description": {
+    "en": "Pin the workspace file tree in the right sidebar and preview files",
+    "zh": "把工作文件夹的文件树钉在右栏，直接预览"
+   },
+   "author": "zhangshiping",
+   "homepage": "https://github.com/laraveladmin-cn/dsh-files-workbench#readme",
+   "repository": {
+    "url": "https://github.com/laraveladmin-cn/dsh-files-workbench"
+   },
+   "metadata": {
+    "category": "code",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.35.1"
+   },
+   "versions": [
+    {
+     "version": "0.35.1",
+     "publishTimestamp": 1797940589,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-rc.5"
+     },
+     "integrity": "sha512-B98OKihBAVHgN77edSJ/elnpyOjoe18tWmRtISOtN6DQ/2Mxz9hpk5iiijpIW9F0UyKoILPgwbyX/oVRB5HbFg=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-remote",
+   "title": "SSH Remote",
+   "description": {
+    "en": "Open projects on other machines over SSH and work there",
+    "zh": "打开别的机器上的项目，在那边改文件、跑命令"
+   },
+   "author": "flymysql",
+   "homepage": "https://flymysql.github.io/dsh-remote/",
+   "repository": {
+    "url": "https://github.com/flymysql/dsh-remote"
+   },
+   "metadata": {
+    "category": "code",
+    "labels": [
+     "network"
+    ]
+   },
+   "dist-tags": {
+    "latest": "2.1.1"
+   },
+   "versions": [
+    {
+     "version": "2.1.1",
+     "publishTimestamp": 1797915397,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.1.0-rc.6 <0.2.3-0 || >=0.1.5-0 <0.1.6 || >=0.1.7-0 <0.1.8 || >=0.2.0-0 <0.2.1 || >=0.2.1-0 <0.2.2 || >=0.2.2-0 <0.2.3-0 || 0.2.3-alpha.4 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4"
+     },
+     "integrity": "sha512-6BfFDqYOzyWaDMqHA2KGParcf4KfktSI9LdjzozPMgxU9EmsP5QT1u2YwkqbryyDoRM91etvIUvXor3aGHB6Zw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-mnemon",
+   "title": "Mnemon",
+   "description": {
+    "en": "Layered long-term memory that grows its own skills",
+    "zh": "分层的长期记忆，能自己沉淀出技能"
+   },
+   "homepage": "https://github.com/omdsh-dev/dsh-mnemon#readme",
+   "repository": {
+    "url": "https://github.com/omdsh-dev/dsh-mnemon"
+   },
+   "metadata": {
+    "category": "memory",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.5.73"
+   },
+   "versions": [
+    {
+     "version": "0.5.73",
+     "publishTimestamp": 1797965224,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-rc.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+     },
+     "integrity": "sha512-JtBGMVMMwwLrt4o2Y4B0bCBSu0F8VkcuXRAnQA7h64L6pe7M8cZQF5mLenhFJjIudcP0unOYoSrH9FJltWx4xg=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-memento",
+   "title": "Memento",
+   "description": {
+    "en": "Bounded cross-session memory that asks before it writes",
+    "zh": "有上限、要你批准才写入的跨会话记忆"
+   },
+   "author": "PerryLink",
+   "homepage": "https://github.com/PerryLink/dsh-memento#readme",
+   "repository": {
+    "url": "https://github.com/PerryLink/dsh-memento"
+   },
+   "metadata": {
+    "category": "memory",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.6.7"
+   },
+   "versions": [
+    {
+     "version": "0.6.7",
+     "publishTimestamp": 1797959601,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+     },
+     "integrity": "sha512-bRoMIXK47UdI8GHo85bce16RJuCOPdBoMxYX7chtmXR+C5mkVk5jYKxGzxvh0B9yD+pbrahKszTSkQ2+fK49vg=="
+    }
+   ]
+  },
+  {
+   "name": "@modusensus/dsh-mneme",
+   "title": "Mneme",
+   "description": {
+    "en": "Cross-session memory in Markdown you can edit, with a panel",
+    "zh": "跨会话记忆，存成能手改的 Markdown，有记忆面板"
+   },
+   "homepage": "https://github.com/slow-stack/mneme#readme",
+   "repository": {
+    "url": "https://github.com/slow-stack/mneme"
+   },
+   "metadata": {
+    "category": "memory",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.18.3"
+   },
+   "versions": [
+    {
+     "version": "0.18.3",
+     "publishTimestamp": 1797750712,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.1.0-rc.6 <0.4.0-0"
+     },
+     "integrity": "sha512-cEYHT4ns9+Cqw6Wpfe3Rby2yIZ7M9c9uc2COfNfAVllmeo/JBMzKEnZYi9PPRBDu2845TqfzrF518CyN9/K1Mg=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-soul-md",
+   "title": "Soul",
+   "description": {
+    "en": "Give the agent a persona, per workspace or per chat",
+    "zh": "给 AI 设人设，可以按文件夹、按对话换"
+   },
+   "homepage": "https://github.com/Scorp1o117/dsh-soul-md",
+   "repository": {
+    "url": "https://github.com/Scorp1o117/dsh-soul-md"
+   },
+   "metadata": {
+    "category": "memory",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.17.0"
+   },
+   "versions": [
+    {
+     "version": "0.17.0",
+     "publishTimestamp": 1797514279,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.1 || >=0.2.2-rc.1"
+     },
+     "integrity": "sha512-7iFwif2YTB1OSsNrdxL4W6imn9aWk3Wx8dyZxMq1+FF3bFDn1bI2UayVJYGK84ra1v/BdUQGhpIvlOvYRfLXhg=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-paste-dock",
+   "title": "Paste Dock",
+   "description": {
+    "en": "Save long pastes as files so the composer stays clean",
+    "zh": "粘贴大段文字时自动存成文件，输入框保持清爽"
+   },
+   "author": "drscrewdriver",
+   "homepage": "https://github.com/drscrewdriver/dsh-paste-dock",
+   "repository": {
+    "url": "https://github.com/drscrewdriver/dsh-paste-dock"
+   },
+   "metadata": {
+    "category": "memory",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.2.27"
+   },
+   "versions": [
+    {
+     "version": "0.2.27",
+     "publishTimestamp": 1797274732,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.1.0-rc.2 <0.4.0-0"
+     },
+     "integrity": "sha512-WkKtDZD7dQsPjQdAyAdeB42yj+JeqC+U4jioYcc1IMTBHoqULmLILcsBefTs60cUOrmB3NFMxxTs/FMJ47xE3A=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-workflow-canvas",
+   "title": "Workflow Canvas",
+   "description": {
+    "en": "Arrange multi-agent workflows on a canvas",
+    "zh": "在画布上排多个 AI 一起干活的流程"
+   },
+   "author": "Wasabi2575",
+   "homepage": "https://github.com/Wasabi2575/dsh-workflow-canvas#readme",
+   "repository": {
+    "url": "https://github.com/Wasabi2575/dsh-workflow-canvas"
+   },
+   "metadata": {
+    "category": "agents",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "1.8.0"
+   },
+   "versions": [
+    {
+     "version": "1.8.0",
+     "publishTimestamp": 1797188265,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": "^0.3.0-rc.1"
+     },
+     "integrity": "sha512-Lnlb1jEQkE7d/qZAAmjE8vhcVT9VfN2JDbHumzdO7ETi3gvqTR+1Ap0jiByKLWBZNQbMcIuLMwR1VQHpM5Elpw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-agent-compare",
+   "title": "Agent Compare",
+   "description": {
+    "en": "Get 2–6 answers to one request and pick the best",
+    "zh": "同一个要求出 2–6 份答案，挑一份用"
+   },
+   "homepage": "https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare#readme",
+   "repository": {
+    "url": "https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare"
+   },
+   "metadata": {
+    "category": "agents",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "4.1.0"
+   },
+   "versions": [
+    {
+     "version": "4.1.0",
+     "publishTimestamp": 1797766044,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.1-rc.3 <0.3.0-0 || =0.3.0-rc.1 || =0.3.0-rc.2 || =0.3.0-rc.3 || =0.3.0-rc.4"
+     },
+     "integrity": "sha512-1ECmPZAxfIqopcb/CCheHznuA8hUszU18/y+yurJA4H0ItQyrIM1Z8ZTPplc8TpB/YMXj7P/QAnTWonpXPCsMA=="
+    }
+   ]
+  },
+  {
+   "name": "@aiwayds/dsh-orchestrator",
+   "title": "Orchestrator",
+   "description": {
+    "en": "A strong model plans and reviews; a cheaper one does the work",
+    "zh": "强模型定方案和检查，便宜模型干活"
+   },
+   "author": "fliu56",
+   "homepage": "https://github.com/fan56/dsh-orchestrator#readme",
+   "repository": {
+    "url": "https://github.com/fan56/dsh-orchestrator"
+   },
+   "metadata": {
+    "category": "agents",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "1.11.3"
+   },
+   "versions": [
+    {
+     "version": "1.11.3",
+     "publishTimestamp": 1797899713,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0"
+     },
+     "integrity": "sha512-a5W96BsBLnq53m6US86Kk++IV3JTqh5M2/xQqP4QxRq3sXE/eao60kwCGzhpuCvt5Z38fYi4tEhLdmRVMxx2wA=="
+    }
+   ]
+  },
+  {
+   "name": "@nanmicoder/dsh-agent-teams",
+   "title": "Agent Teams",
+   "description": {
+    "en": "A team with a captain, members, tasks and a progress tree",
+    "zh": "组一个团队：队长分任务，成员各做各的，有进度树"
+   },
+   "author": "程序员阿江",
+   "homepage": "https://github.com/NanmiCoder/dsh-agent-teams#readme",
+   "repository": {
+    "url": "https://github.com/NanmiCoder/dsh-agent-teams"
+   },
+   "metadata": {
+    "category": "agents",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.1.34"
+   },
+   "versions": [
+    {
+     "version": "0.1.34",
+     "publishTimestamp": 1797187460,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.1.2-alpha.2"
+     },
+     "integrity": "sha512-8sGBXaajkwYMvmHFCqvXApcXPnwWFjsMD6biNImhkHW5GSAXGD4UKeP8pTjNxJsZAiVIk2v+8V4MYWE659xluQ=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-doublecheck",
+   "title": "Doublecheck",
+   "description": {
+    "en": "A delivery gate: question the requirements, test and prove the result",
+    "zh": "交付前把关：问清需求、跑测试、给出证据"
+   },
+   "author": "PerryLink",
+   "homepage": "https://github.com/PerryLink/dsh-doublecheck#readme",
+   "repository": {
+    "url": "https://github.com/PerryLink/dsh-doublecheck"
+   },
+   "metadata": {
+    "category": "agents",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.9.48"
+   },
+   "versions": [
+    {
+     "version": "0.9.48",
+     "publishTimestamp": 1797959474,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+     },
+     "integrity": "sha512-B4NtFYtphNesi5X6pokc2DG8h08DDbws1msOFyGKf1gvfDwmPb0OLbGqmRje1ZDHv3JMdAGUBqH1FASEG9sQcQ=="
+    }
+   ]
+  },
+  {
+   "name": "@goodandready/dsh-cron",
+   "title": "Cron",
+   "description": {
+    "en": "Run background jobs on a schedule with a cost cap and notifications",
+    "zh": "定时在后台跑任务，有花费上限和通知"
+   },
+   "homepage": "https://github.com/GooDAnDReaDY/dsh-cron#readme",
+   "repository": {
+    "url": "https://github.com/GooDAnDReaDY/dsh-cron"
+   },
+   "metadata": {
+    "category": "agents",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.3.63"
+   },
+   "versions": [
+    {
+     "version": "0.3.63",
+     "publishTimestamp": 1797852884,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+     },
+     "integrity": "sha512-ZOzBYKkXG+sTEaM/e4ukLK5OAe0Iy1Xem0dzOgTipcRCE7n585w/zb05C70sFKOrZo7pZDW/jf5p4k+hFxB9YA=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-output-styles",
+   "title": "Output Styles",
+   "description": {
+    "en": "Switch reply styles, like output styles in Claude Code",
+    "zh": "切换回答风格，和 Claude Code 的输出风格一样用"
+   },
+   "author": "PerryLink",
+   "homepage": "https://github.com/PerryLink/dsh-output-styles#readme",
+   "repository": {
+    "url": "https://github.com/PerryLink/dsh-output-styles"
+   },
+   "metadata": {
+    "category": "agents",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.8.16"
+   },
+   "versions": [
+    {
+     "version": "0.8.16",
+     "publishTimestamp": 1797959916,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+     },
+     "integrity": "sha512-63M/A7ga3efbqnhcAZJbppRyHeamYTXAikv5AnrMgzXEfsGAdnmT1OlNG81GhxLcBGOB2TOctmDl9BPVS8PRvQ=="
+    }
+   ]
+  },
+  {
+   "name": "@michengai/dsh-skills-manager",
+   "title": "Skills Manager",
+   "description": {
+    "en": "View, enable, disable and create local agent skills",
+    "zh": "管理本机的 AI 技能：查看、启用、停用、新建"
+   },
+   "author": "MichengAI",
+   "homepage": "https://github.com/MichengAI/dsh-skills-manager#readme",
+   "repository": {
+    "url": "https://github.com/MichengAI/dsh-skills-manager"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": [
+     "build-scripts"
+    ]
+   },
+   "dist-tags": {
+    "latest": "1.5.20"
+   },
+   "versions": [
+    {
+     "version": "1.5.20",
+     "publishTimestamp": 1797906864,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-rc.1 <0.4.0-0"
+     },
+     "integrity": "sha512-oLkh3rsZsGvizEUfRb43ua5qwF/dE1SucKXqzwGZooOJH/xx+bXc0DNI4oMvlY4XluG2/gr42q2eDPdAEzWuZA=="
+    }
+   ]
+  },
+  {
+   "name": "@jacksun1994/dsh-skill-hub",
+   "title": "Skill Hub",
+   "description": {
+    "en": "Share and update skills through a Git repository",
+    "zh": "用一个 Git 仓库分发和更新技能，能逐个开关"
+   },
+   "homepage": "https://github.com/yyliucha/dsh-skill-hub#readme",
+   "repository": {
+    "url": "https://github.com/yyliucha/dsh-skill-hub"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "1.17.1"
+   },
+   "versions": [
+    {
+     "version": "1.17.1",
+     "publishTimestamp": 1797847539,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-iYI5wFMXxdE2Db0AmO4hgaqCtwawnxPNxEQRnK/k+J72RkP2Tk4VuSRcTKwtHy4Z+tdXLfkqsI6+zzLNlsBAtg=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-session-manager",
+   "title": "Session Manager",
+   "description": {
+    "en": "Group workspaces, move sessions and change models in bulk",
+    "zh": "给工作区分组，移动会话，批量换模型"
+   },
+   "homepage": "https://github.com/hkkz9522/dsh-session-manager",
+   "repository": {
+    "url": "https://github.com/hkkz9522/dsh-session-manager"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.8.3"
+   },
+   "versions": [
+    {
+     "version": "0.8.3",
+     "publishTimestamp": 1797868327,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-RPrplMkoh8AhxwO+uJX0EkSJAPvIBUnXbYB1X7lfbakt0BmApWbRqG5HZQJUNxXSPaPkUzBgVyVT9ZRxWi84Mw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-talk-map",
+   "title": "Talk Map",
+   "description": {
+    "en": "Lay out sessions as cards on an infinite board and fork by drawing a line",
+    "zh": "把会话摆在一张大白板上，拖着整理、连线分叉"
+   },
+   "homepage": "https://github.com/Da0Mine/dsh-talk-map#readme",
+   "repository": {
+    "url": "https://github.com/Da0Mine/dsh-talk-map"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.8.122"
+   },
+   "versions": [
+    {
+     "version": "0.8.122",
+     "publishTimestamp": 1797874769,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.1-rc.1 <0.4.0-0"
+     },
+     "integrity": "sha512-4SGKzSfZRMC58tUrDVqVDdjMiE+GsK8dMh5EdqzptRAzVA8+XMDjdSRrsmEJq5iaR0ddgQ8o9LUyuLoMG+Cvjw=="
+    }
+   ]
+  },
+  {
+   "name": "@240xu/dsh-message-ops",
+   "title": "Message Ops",
+   "description": {
+    "en": "Roll back, delete, restore or edit and resend single messages",
+    "zh": "逐条回滚、删除、恢复、编辑重发消息"
+   },
+   "author": "240xu",
+   "homepage": "https://github.com/240xu/dsh-message-ops#readme",
+   "repository": {
+    "url": "https://github.com/240xu/dsh-message-ops"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": [
+     "build-scripts"
+    ]
+   },
+   "dist-tags": {
+    "latest": "0.79.1"
+   },
+   "versions": [
+    {
+     "version": "0.79.1",
+     "publishTimestamp": 1797940890,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": "^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.2.2-rc.5 || ^0.2.3-alpha.3 || ^0.3.0-alpha.1"
+     },
+     "integrity": "sha512-asntl4vvTySK5omT76fzyaweVOV6fGqu1u9Ks6tWzJVOSelIr9PAjyKyRXPoLGH3uYOxUpZt9DpAaVRD+/qylA=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-notify-me",
+   "title": "Notify Me",
+   "description": {
+    "en": "System notifications when a reply is done or needs you",
+    "zh": "回答完了或等你操作时发系统通知"
+   },
+   "author": "chromoany",
+   "homepage": "https://github.com/chromoany/dsh-notify-me#readme",
+   "repository": {
+    "url": "https://github.com/chromoany/dsh-notify-me"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "1.28.16"
+   },
+   "versions": [
+    {
+     "version": "1.28.16",
+     "publishTimestamp": 1797949202,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": "^0.1.0-rc.6 || ^0.1.1-rc.2 || ^0.1.2-rc.1 || ^0.1.5-rc.1 || >=0.1.6-alpha.2 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
+     },
+     "integrity": "sha512-aMzixpvLsz36Xiz9RbJZFTBkw/AASBp8bn3gePJivuNWC7SWLTgyartcswFEBIc53hESvmlQ4j0j6CA0liuXIw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-live-token-stats",
+   "title": "Live Token Stats",
+   "description": {
+    "en": "Show live token count and speed under the composer",
+    "zh": "输入框下面实时显示用了多少 token、多快"
+   },
+   "author": "better-er",
+   "homepage": "https://space.bilibili.com/497200545",
+   "repository": {
+    "url": "https://github.com/better-er/dsh-live-token-stats"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": [
+     "build-scripts"
+    ]
+   },
+   "dist-tags": {
+    "latest": "0.5.1"
+   },
+   "versions": [
+    {
+     "version": "0.5.1",
+     "publishTimestamp": 1797706639,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": "^0.3.0-rc.1"
+     },
+     "integrity": "sha512-JTLHZSj/uTm+GWgEYlKpmtwqmWpw7hmonrEucEJMHrysDo5KJBJGJELXgudOTj1R5GtgAx7yKeEDIPf/5F0xQQ=="
+    }
+   ]
+  },
+  {
+   "name": "balance-dsh",
+   "title": "Balance",
+   "description": {
+    "en": "Show your DeepSeek balance and what this chat has cost",
+    "zh": "显示 DeepSeek 账户余额和这场对话花了多少"
+   },
+   "author": "Rannist",
+   "homepage": "https://github.com/Rannist/balance-dsh#readme",
+   "repository": {
+    "url": "https://github.com/Rannist/balance-dsh"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "2.4.9"
+   },
+   "versions": [
+    {
+     "version": "2.4.9",
+     "publishTimestamp": 1797968852,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-kx2YCjyOGAk+AyiGaiNAsMDZYBMdsSM820Uf5e1sR3PEGdWX5KTKsqNYgFooH0PdMy3eLLfcnPtnhGSXCdaj3Q=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-claude-move",
+   "title": "Claude Move",
+   "description": {
+    "en": "Copy sessions, memory and skills from Claude Code, Codex and others",
+    "zh": "把 Claude Code、Codex 等的会话、记忆和技能复制过来"
+   },
+   "homepage": "https://github.com/PerryLink/dsh-claude-move#readme",
+   "repository": {
+    "url": "https://github.com/PerryLink/dsh-claude-move"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.4.32"
+   },
+   "versions": [
+    {
+     "version": "0.4.32",
+     "publishTimestamp": 1797959440,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+     },
+     "integrity": "sha512-dWJS2ypF6IDoAmGi2jbDan/aNk8GrSupRhtVZGuiM4OGGzX0Wq8ErWUYx40/1o0Uy/Z2jdMVHSn/AJLDQ7LEcA=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-arrowkey-nav",
+   "title": "Arrow-key Nav",
+   "description": {
+    "en": "Switch sessions and workspaces with the arrow keys",
+    "zh": "用方向键换会话和工作区"
+   },
+   "homepage": "https://github.com/drscrewdriver/dsh-arrowkey-nav#readme",
+   "repository": {
+    "url": "https://github.com/drscrewdriver/dsh-arrowkey-nav"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.5.18"
+   },
+   "versions": [
+    {
+     "version": "0.5.18",
+     "publishTimestamp": 1797273211,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.1.0-rc.2 <0.4.0-0"
+     },
+     "integrity": "sha512-Pj2SThkY8Qg+EwJ6jO1gu7DUDDzjhONK8IO6c5btZS81HgO8+XaUZ3voHMfR8yRjSDXpBJRnKKhFTyOhnaPTuw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-calendar",
+   "title": "Calendar",
+   "description": {
+    "en": "A calendar with CalDAV, free slots and ICS import",
+    "zh": "日历：连 CalDAV、看空闲时段、导入 ICS"
+   },
+   "author": "stardustlc",
+   "homepage": "https://github.com/STARDUSTLC666/dsh-calendar#readme",
+   "repository": {
+    "url": "https://github.com/STARDUSTLC666/dsh-calendar"
+   },
+   "metadata": {
+    "category": "manage",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.22.0"
+   },
+   "versions": [
+    {
+     "version": "0.22.0",
+     "publishTimestamp": 1797151637,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-rc.3"
+     },
+     "integrity": "sha512-kp+13qhSA2WiHTZd3G8pxJa43KogYFp514MaYFateQvoRzs6vnIlLREEqcCaMz9OnNXWfBlr9B6gt+j6eSujTw=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-bloom-theme",
+   "title": "Bloom",
+   "description": {
+    "en": "A glassy theme with 15 light and dark palettes",
+    "zh": "玻璃质感的莫兰迪主题，15 套明暗配色"
+   },
+   "homepage": "https://github.com/webkubor/dsh-bloom-theme#readme",
+   "repository": {
+    "url": "https://github.com/webkubor/dsh-bloom-theme"
+   },
+   "metadata": {
+    "category": "look",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.34.0"
+   },
+   "versions": [
+    {
+     "version": "0.34.0",
+     "publishTimestamp": 1797526390,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-rc.1"
+     },
+     "integrity": "sha512-VQ9ncbnfxwrGEHigcKgm77jDyEPQC6ir+NMRgc6Ml/tGcXb75qnaX16IUyz24l4IxRkZySmqyS820825Z9L+Ng=="
+    }
+   ]
+  },
+  {
+   "name": "@nonamelego/dsh-catppuccin",
+   "title": "Catppuccin",
+   "description": {
+    "en": "The four Catppuccin palettes",
+    "zh": "Catppuccin 的四套配色"
+   },
+   "homepage": "https://github.com/NoNameLeGo/dsh-catppuccin-theme#readme",
+   "repository": {
+    "url": "https://github.com/NoNameLeGo/dsh-catppuccin-theme"
+   },
+   "metadata": {
+    "category": "look",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.7.6"
+   },
+   "versions": [
+    {
+     "version": "0.7.6",
+     "publishTimestamp": 1797220295,
+     "source": {
+      "type": "npm"
+     },
+     "engines": {
+      "dsh": ">=0.1.7-rc.1"
+     },
+     "integrity": "sha512-lJjj9ZtKfnuw/f/p1p98gDsD0nPbF3yHfGEjVWAZuorZG7lFW/iX24IIqWOhpu3AyrqiXCTX7rQcNR59ooZSpA=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-codex-effort-slider",
+   "title": "Effort Slider",
+   "description": {
+    "en": "Drag a slider to set the reasoning effort",
+    "zh": "把思考强度换成一根能拖的滑条"
+   },
+   "author": "Microqian2th",
+   "homepage": "https://github.com/Microqian2th/dsh-codex-effort-slider#readme",
+   "repository": {
+    "url": "https://github.com/Microqian2th/dsh-codex-effort-slider"
+   },
+   "metadata": {
+    "category": "look",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "2.0.6"
+   },
+   "versions": [
+    {
+     "version": "2.0.6",
+     "publishTimestamp": 1797311816,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-yVKVyUw2e5ybZrgU+fOIYyPNAK6nSwX0IJtraabbXkRt4JNMuWcIur7uSUGEXR+xuqJVS+sC5RFIQhFQKeYZfQ=="
+    }
+   ]
+  },
+  {
+   "name": "dsh-whale-widget",
+   "title": "Whale Widget",
+   "description": {
+    "en": "A little whale that shows your balance and today's cost",
+    "zh": "右下角的小鲸鱼，显示余额和今天花了多少"
+   },
+   "homepage": "https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget#readme",
+   "repository": {
+    "url": "https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget"
+   },
+   "metadata": {
+    "category": "look",
+    "labels": []
+   },
+   "dist-tags": {
+    "latest": "0.4.3"
+   },
+   "versions": [
+    {
+     "version": "0.4.3",
+     "publishTimestamp": 1797318057,
+     "source": {
+      "type": "npm"
+     },
+     "integrity": "sha512-RHuOCgzPvH8kVSStN66j/X7ZfSWyarjVolTeDXPAZyyoZu2CahSTKoIY/CEN5f67Xe094TmGuaSs543tolOzyQ=="
+    }
+   ]
+  }
+ ],
+ "metadata": {
+  "categories": {
+   "search": {
+    "title": {
+     "en": "Search and web",
+     "zh": "搜索与网页"
+    }
+   },
+   "docs": {
+    "title": {
+     "en": "Documents",
+     "zh": "文档与资料"
+    }
+   },
+   "create": {
+    "title": {
+     "en": "Images, media and charts",
+     "zh": "图像、音视频与图表"
+    }
+   },
+   "code": {
+    "title": {
+     "en": "Code and data",
+     "zh": "代码与数据"
+    }
+   },
+   "memory": {
+    "title": {
+     "en": "Memory and context",
+     "zh": "记忆与上下文"
+    }
+   },
+   "agents": {
+    "title": {
+     "en": "Agents and tasks",
+     "zh": "多 Agent 与任务"
+    }
+   },
+   "manage": {
+    "title": {
+     "en": "Chats and settings",
+     "zh": "会话与管理"
+    }
+   },
+   "look": {
+    "title": {
+     "en": "Appearance",
+     "zh": "外观"
+    }
+   }
+  },
+  "labels": {
+   "network": {
+    "title": {
+     "en": "Goes online at start",
+     "zh": "启动时联网"
+    }
+   },
+   "long-prompt": {
+    "title": {
+     "en": "Long prompt",
+     "zh": "提示词较长"
+    }
+   },
+   "build-scripts": {
+    "title": {
+     "en": "Runs build scripts",
+     "zh": "要跑构建脚本"
+    }
+   }
+  }
+ }
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 未发布 / Unreleased
+
+- **拓展点 `plugin-indexes`**：别的插件可以往 DSH「发现」页登记插件目录。头一次登记要重启 DSH 才看得到「发现」页，Harness 卡上会提示，不会自己重启；之后登记和撤销当场生效。停用拓展只撤它自己加的那条，用户自己加的目录不动；用户关掉「发现」页以后，不再替他打开。
+- **DSH 插件目录**（`market/`）：60 个插件，都在钉死的 DSH 上装过、起过，过了装前体检。每周自动看一遍有没有新版本，变化走 PR。
+- **拓展「DSH 插件精选」**（`addons/dsh-catalog/`）：把上面那份目录登记进「发现」页。单独打包，不随 DSH2Forsion 装上。
+- 桥 0.5.0。
+- New extension point `plugin-indexes`: add-ons register catalogs for DSH's Discover page. The first one needs a DSH restart, which the Harness card asks for; later changes apply at once. Turning an add-on off withdraws only its own entry; a Discover page the user switched off stays off. The repository now carries a catalog of 60 DSH plugins reviewed on the pinned DSH, and an add-on (packaged separately) that registers it.
+
 ## 0.4.0 — 未发布 / Unreleased
 
 换到 DSH `0.3.0-rc.4`（上游 npm `latest`），Node 换到 `v24.22.3`（DSH 0.3 要求 24.22.3 起）。

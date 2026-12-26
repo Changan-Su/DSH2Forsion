@@ -1,0 +1,1700 @@
+{
+ "dsh": "0.3.0-rc.4",
+ "records": {
+  "dsh-union-search": {
+   "accepted": {
+    "version": "0.41.84",
+    "integrity": "sha512-AnyByeWIYyOtB8SwZI8kg6YLnGwjZrQnlDw8gUtJXH2uENqtcbWl2z2Y7IphqWKafoijjO+RVyiK9Ce1V1WCYA==",
+    "publishedAt": "2026-12-20T10:14:34.051Z",
+    "license": "MIT",
+    "range": ">=0.1.0-rc.2 <0.4.0-0",
+    "homepage": "https://github.com/drscrewdriver/dsh-union-search#readme",
+    "repository": "git+https://github.com/drscrewdriver/dsh-union-search.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:39.564Z",
+    "tools": [
+     "platform_search",
+     "video_search",
+     "advanced_search",
+     "multi_search",
+     "advance_fetch",
+     "search_fetch_tool_manual"
+    ],
+    "promptChars": 1809,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@liustack/modsearch": {
+   "accepted": {
+    "version": "5.10.17",
+    "integrity": "sha512-kth6FVSFLXsgvNJIZQed38T2EucJrLfqojjnydT4++HMN3gaME6WMjFVkPFBR9C9TOCvQuCZuHXUmYYvVYafCg==",
+    "publishedAt": "2026-11-25T18:50:26.249Z",
+    "license": "MIT",
+    "range": null,
+    "homepage": "https://github.com/liustack/modsearch#readme",
+    "repository": "git+https://github.com/liustack/modsearch.git",
+    "directory": null,
+    "author": "Leon Liu",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:33.067Z",
+    "tools": [
+     "x_search",
+     "read_page"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@kamitobi/dsh-multi-search": {
+   "accepted": {
+    "version": "0.2.3",
+    "integrity": "sha512-OpUkIzFTJdmmM+gylfu0vFlmX5rC4pOsTZzglCFGbW3xJLFbWAkzYPjKIBoQa/VJiqtyZrNC028q5j1By7fbkg==",
+    "publishedAt": "2026-08-17T04:07:38.143Z",
+    "license": "MIT",
+    "range": null,
+    "homepage": "https://github.com/kamitobi/dsh-multi-search#readme",
+    "repository": "git+https://github.com/kamitobi/dsh-multi-search.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:39.792Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-builtin-browser": {
+   "accepted": {
+    "version": "1.3.0",
+    "integrity": "sha512-2+bwFn4UXLf18+niNjI/FQlTOXZylGo/0rftJlWf9PSfJycIa3wb9FflIh+V63xkIcapSDBIr/nNsT4v8N4dqg==",
+    "publishedAt": "2026-12-16T04:58:02.339Z",
+    "license": "MIT",
+    "range": ">=0.2.2-rc.3 <0.3.0",
+    "homepage": "https://github.com/wqty123/dsh-browser#readme",
+    "repository": "git+https://github.com/wqty123/dsh-browser.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:36.155Z",
+    "tools": [
+     "dsh_browser_load_tools",
+     "dsh_browser_request_takeover",
+     "dsh_browser_open",
+     "dsh_browser_snapshot",
+     "dsh_browser_a11y",
+     "dsh_browser_wait",
+     "dsh_browser_content",
+     "dsh_browser_scrape",
+     "dsh_browser_screenshot",
+     "dsh_browser_help",
+     "dsh_browser_do",
+     "dsh_browser_find",
+     "dsh_browser_state",
+     "dsh_browser_code"
+    ],
+    "promptChars": 605,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-reading-inbox": {
+   "accepted": {
+    "version": "0.150.0",
+    "integrity": "sha512-FGe0xrYIxbPyCYI2/Ga6RMvEZBPhok8x+xBfacfxrnGZ9Pagwc8zy5AkFpsNUY8Bf7OrmluAYn3jPWgb9G0qCA==",
+    "publishedAt": "2026-12-17T12:09:22.830Z",
+    "license": "MIT",
+    "range": ">=0.2.0 <0.3.0 || >=0.3.0-rc.3 <0.4.0",
+    "homepage": "https://github.com/Bit0620/dsh-reading-inbox#readme",
+    "repository": "git+https://github.com/Bit0620/dsh-reading-inbox.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:14.368Z",
+    "tools": [
+     "reading_clip",
+     "reading_save_text",
+     "reading_search",
+     "reading_list",
+     "reading_views",
+     "reading_tags",
+     "reading_rules",
+     "reading_links",
+     "reading_stats",
+     "reading_report",
+     "reading_collections",
+     "reading_export",
+     "reading_import",
+     "reading_import_feed",
+     "reading_feeds",
+     "reading_read",
+     "reading_evidence",
+     "reading_note",
+     "reading_update",
+     "reading_trash",
+     "reading_bulk",
+     "reading_enrich",
+     "reading_translate",
+     "reading_answer",
+     "reading_repair",
+     "reading_audit",
+     "reading_highlight",
+     "reading_digest"
+    ],
+    "promptChars": 2253,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-research-report": {
+   "accepted": {
+    "version": "0.5.7",
+    "integrity": "sha512-GMvZIRiWoQxayahwrp9cCLJYZZZ9zz2g7+9FlSVOD8JRVlRbRg+1dgyCcg+GbmD3bfmtwtbjEaX0aPzL8YnYag==",
+    "publishedAt": "2026-12-22T17:17:12.220Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "homepage": "https://github.com/PerryLink/dsh-research-report#readme",
+    "repository": "git+https://github.com/PerryLink/dsh-research-report.git",
+    "directory": null,
+    "author": "dsh-research-report contributors",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:35.675Z",
+    "tools": [
+     "evidence_add",
+     "research_report",
+     "ledger_query",
+     "research_trail"
+    ],
+    "promptChars": 910,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-industry-research": {
+   "accepted": {
+    "version": "0.3.43",
+    "integrity": "sha512-y4o5KoE09pEQtJvqPu4Y6hpZVUwfpeWEWqeSj2H8SuZKjZxjJ+b6GAnE3FAN1P5U0jcToyF6RUfUYwQ2J4KxHA==",
+    "publishedAt": "2026-12-22T17:12:09.011Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "homepage": "https://github.com/PerryLink/dsh-industry-research#readme",
+    "repository": "git+https://github.com/PerryLink/dsh-industry-research.git",
+    "directory": null,
+    "author": "dsh-industry-research contributors",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:58.566Z",
+    "tools": [
+     "industry_map",
+     "industry_track",
+     "industry_source",
+     "company_scan",
+     "industry_report"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-office-kit": {
+   "accepted": {
+    "version": "0.6.0",
+    "integrity": "sha512-E8KRWyHyRVBYNKHxijDCekINphm2Fb89iP1tyCopQ2fD/4WCgWBL+BJJChtvrNBneFavlQNYbT+4EkWLaAwWHg==",
+    "publishedAt": "2026-12-12T07:31:45.584Z",
+    "license": "MIT",
+    "range": ">=0.3.0-alpha.1 <0.4.0",
+    "homepage": "https://github.com/Tranquillitatis-Lab/dsh-office-kit#readme",
+    "repository": "git+https://github.com/Tranquillitatis-Lab/dsh-office-kit.git",
+    "directory": null,
+    "author": "Hairy",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:47.054Z",
+    "tools": [
+     "office_status"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": [
+     "dsh-office-kit@0.6.0"
+    ]
+   },
+   "left": null
+  },
+  "dsh-univer-office": {
+   "accepted": {
+    "version": "0.8.2",
+    "integrity": "sha512-dDZoLg1BYCgRL2FXeKeBbXJzCzDHgCHLlQ5avaz1t9z5wkrl7AE/m9p5EipJKGvM0d7VS1HjQwPImxlrIZZRcQ==",
+    "publishedAt": "2026-12-21T04:08:23.386Z",
+    "license": "Apache-2.0",
+    "range": "^0.3.0-rc.1",
+    "homepage": "https://github.com/dream-num/dsh-univer-office",
+    "repository": "git+https://github.com/dream-num/dsh-univer-office.git",
+    "directory": null,
+    "author": "DreamNum Co., Ltd.",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:58.466Z",
+    "tools": [
+     "univer_new",
+     "univer_status",
+     "univer_worktree",
+     "univer_unit",
+     "univer_import",
+     "univer_inspect",
+     "univer_execute",
+     "univer_export",
+     "univer_lint",
+     "univer_print_pdf",
+     "univer_compile_svg",
+     "univer_screenshot",
+     "univer_api",
+     "univer_resources"
+    ],
+    "promptChars": 0,
+    "hosts": [
+     "univer.ai"
+    ],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-ppt": {
+   "accepted": {
+    "version": "1.3.2",
+    "integrity": "sha512-BitjTiUBxVn3TbBtuQlphJ10Db36ILWszjIXEzG4st76khxtCoDwKcX7WK169JcadEtdPOtmffp5ED9zkd/ZAQ==",
+    "publishedAt": "2026-12-15T04:52:05.419Z",
+    "license": "MIT",
+    "range": ">=0.2.2-rc.3",
+    "homepage": "https://github.com/STARDUSTLC666/dsh-ppt#readme",
+    "repository": "git+https://github.com/STARDUSTLC666/dsh-ppt.git",
+    "directory": null,
+    "author": "stardustlc",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:28.251Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-pdf-mineru": {
+   "accepted": {
+    "version": "0.2.8",
+    "integrity": "sha512-1xwzkHXNQDDqfPfT3GdMpD7cGZSE/wtX1Y1DxbwCUYhj4+xOKKQff2jsPn79vLoGOqAxfYTqwDju1iP1Ln5hYg==",
+    "publishedAt": "2026-12-14T09:35:44.533Z",
+    "license": "MIT",
+    "range": ">=0.3.0-rc.1 <0.4.0-0",
+    "homepage": "https://github.com/Yurzi/dsh-pdf-mineru#readme",
+    "repository": "git+https://github.com/Yurzi/dsh-pdf-mineru.git",
+    "directory": null,
+    "author": "Yurzi",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:55.998Z",
+    "tools": [
+     "async_parse_pdf",
+     "read_pdf"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@ggboy123/dsh-paper-reader": {
+   "accepted": {
+    "version": "1.20.2",
+    "integrity": "sha512-reIuQBBHxZziWIH7iplVpS+FLda/KVI6HniW8eXmZKKHUeRHi942NzTGj1OIJGj1VWgtf25Jz5vDSXzayM4wdg==",
+    "publishedAt": "2026-12-15T09:34:42.145Z",
+    "license": "MIT",
+    "range": ">=0.2.0-rc.2 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "homepage": "https://github.com/GGboya/dsh-paper-reader#readme",
+    "repository": "git+https://github.com/GGboya/dsh-paper-reader.git",
+    "directory": null,
+    "author": "GGboya",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:16.870Z",
+    "tools": [
+     "list_papers",
+     "transcribe_pdf",
+     "search_paper",
+     "study_progress",
+     "study_update"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-library": {
+   "accepted": {
+    "version": "0.4.12",
+    "integrity": "sha512-9paE70TvkZA5SJ7v/ay8HqR/rgVQq0nK5lum+KCADezTPLq6wLI9Y9qGy8Bfc1N/0tu8xxqYLqIz0ZAtLn37sg==",
+    "publishedAt": "2026-12-22T17:18:07.834Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "homepage": "https://github.com/PerryLink/dsh-library#readme",
+    "repository": "git+https://github.com/PerryLink/dsh-library.git",
+    "directory": null,
+    "author": "PerryLink",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:02.511Z",
+    "tools": [
+     "library_add",
+     "library_remove",
+     "library_list",
+     "library_search",
+     "library_cite_check",
+     "library_diagnose"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@copylee/dsh-academic": {
+   "accepted": {
+    "version": "0.5.4",
+    "integrity": "sha512-5od5cm1oUbYpEuIsZXyZ3H/BJR9gR+HZq2oF4o90AbZ89EuWk1AQMdEqdX88J6jPah1ONjWsDqiIuSKypXykdA==",
+    "publishedAt": "2026-11-21T00:49:17.898Z",
+    "license": "MIT",
+    "range": null,
+    "homepage": "https://github.com/copylee711/dsh-academic#readme",
+    "repository": "git+https://github.com/copylee711/dsh-academic.git",
+    "directory": null,
+    "author": "copylee",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:12.331Z",
+    "tools": [
+     "zotero_search",
+     "zotero_browse",
+     "zotero_get",
+     "zotero_read",
+     "zotero_export",
+     "zotero_attachment",
+     "paper_search",
+     "paper_get",
+     "paper_citations",
+     "paper_read",
+     "paper_cite",
+     "reference_verify",
+     "paper_download"
+    ],
+    "promptChars": 3028,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-plugin-zotero": {
+   "accepted": {
+    "version": "2.0.6",
+    "integrity": "sha512-5qtwe0sk8AfLK0mb59rk86Q8Ner4gcMqS8heMWvV9F/XexDwVryh3hGLgT9P+KgoSlsiCFdYPOMC37w456o3nw==",
+    "publishedAt": "2026-12-21T23:41:33.442Z",
+    "license": "MIT",
+    "range": ">=0.2.1-rc.3 <0.5.0-0",
+    "homepage": "https://github.com/peijiping/dsh-plugin-zotero#readme",
+    "repository": "git+https://github.com/peijiping/dsh-plugin-zotero.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:17.436Z",
+    "tools": [
+     "zotero_research_search",
+     "zotero_research_read",
+     "zotero_research_export",
+     "zotero_research_import",
+     "zotero_research_plan",
+     "zotero_research_run",
+     "zotero_research_task",
+     "zotero_research_apply",
+     "zotero_library",
+     "zotero_citation"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-cite": {
+   "accepted": {
+    "version": "0.15.0",
+    "integrity": "sha512-kgBXKKuxpHuf7Vs9zEz1oTImvmsenE5VtqbXvLS0wBRDrs7ZimoKzW9tMQsZUXKXjwlFzl1wWMsLsm87fxdzzw==",
+    "publishedAt": "2026-12-13T10:49:38.818Z",
+    "license": "MIT",
+    "range": ">=0.2.2-rc.3",
+    "homepage": "https://github.com/STARDUSTLC666/dsh-cite#readme",
+    "repository": "git+https://github.com/STARDUSTLC666/dsh-cite.git",
+    "directory": null,
+    "author": "stardustlc",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:24:41.903Z",
+    "tools": [
+     "cite_lookup",
+     "cite_format",
+     "cite_bibtex",
+     "cite_check",
+     "cite_health",
+     "cite_batch"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-genui": {
+   "accepted": {
+    "version": "0.3.6",
+    "integrity": "sha512-q0cRfJMoVVnjvJekmCjUIhItY6y0+uY6J7kPFU3IqFr+yFpOWjOQHRtA8hvywnQgTDI6seO6MbIkwT9e6ooxFQ==",
+    "publishedAt": "2026-12-15T12:07:58.474Z",
+    "license": "MIT",
+    "range": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.4.0-0",
+    "homepage": "https://lhuans.github.io/dsh-genui/",
+    "repository": "git+https://github.com/lhuans/dsh-genui.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:17.869Z",
+    "tools": [],
+    "promptChars": 57982,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@lucagiftzek/dsh-artifacts": {
+   "accepted": {
+    "version": "2.2.0",
+    "integrity": "sha512-JyNl5lAHq2Ihin6VBkcCa0OPPJcIGufT0KWzBgy5iepqgqyhUMR7qTuIG9yhRV6vgISSuTuFzlvagaq75qe21Q==",
+    "publishedAt": "2026-11-02T05:22:32.381Z",
+    "license": "MIT",
+    "range": null,
+    "homepage": "https://github.com/lucagiftzek/dsh-artifacts#readme",
+    "repository": "git+https://github.com/lucagiftzek/dsh-artifacts.git",
+    "directory": null,
+    "author": "Loukas \"Luca\" Tzekos",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:28.251Z",
+    "tools": [
+     "artifact_templates",
+     "artifact_template_info",
+     "artifact_from_template",
+     "artifact_template_save",
+     "artifact_list",
+     "artifact_add",
+     "artifact_remove",
+     "artifact_update"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "deep-view": {
+   "accepted": null,
+   "left": {
+    "version": "0.1.2",
+    "reason": "装不上：它依赖的 `@deepseek-ai/dsh-type-meta` 在 npm 上没有能用的版本",
+    "certain": true
+   }
+  },
+  "@next-ai-drawio/dsh": {
+   "accepted": {
+    "version": "0.1.1",
+    "integrity": "sha512-IjdGy6NUsxKDTR4qD2aYSLG1HH0k3MeP0S4xw/Gqu0IS3VHdfoQ27RUYap2b5ABZ8MkO+x2kPODvBYV8yJKkDg==",
+    "publishedAt": "2026-11-28T15:14:02.227Z",
+    "license": "Apache-2.0",
+    "range": null,
+    "homepage": "https://next-ai-drawio.jiang.jp/en/mcp",
+    "repository": "git+https://github.com/DayuanJiang/next-ai-draw-io.git",
+    "directory": "packages/dsh-plugin",
+    "author": "DayuanJiang",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:00.312Z",
+    "tools": [
+     "list_mcp_resources",
+     "list_mcp_resource_templates",
+     "read_mcp_resource",
+     "mcp__drawio__get_drawing_guide",
+     "mcp__drawio__get_shape_library",
+     "mcp__drawio__start_session",
+     "mcp__drawio__list_saved_diagrams",
+     "mcp__drawio__create_new_diagram",
+     "mcp__drawio__load_diagram",
+     "mcp__drawio__edit_diagram",
+     "mcp__drawio__get_diagram",
+     "mcp__drawio__get_selection",
+     "mcp__drawio__screenshot_diagram",
+     "mcp__drawio__export_diagram",
+     "mcp__drawio__list_pages",
+     "mcp__drawio__add_page",
+     "mcp__drawio__rename_page",
+     "mcp__drawio__delete_page",
+     "mcp__drawio__restore_version"
+    ],
+    "promptChars": 2218,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@tt-a1i/archify-dsh": {
+   "accepted": {
+    "version": "1.2.0",
+    "integrity": "sha512-zsS5PQjyx89OVMO/m9PexrmW/0sUxxscG16OrSpDYJ3prfWTYDc+NXj1cGqPn9JTK/LHaEmzIjWRFLpxuwT+ew==",
+    "publishedAt": "2026-11-23T02:14:10.377Z",
+    "license": "MIT",
+    "range": null,
+    "homepage": "https://github.com/tt-a1i/archify/tree/main/integrations/deepseek-harness",
+    "repository": "git+https://github.com/tt-a1i/archify.git",
+    "directory": "integrations/deepseek-harness",
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:34.232Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-drawai": {
+   "accepted": {
+    "version": "0.5.5",
+    "integrity": "sha512-RMKkpJmyryDD0zXzgh0Ox0vZCXw8rtqVi185aZq4olyyf4BqwIiE2pPN783sOPR8VB6wEieyxrQyOkcFtjU0Aw==",
+    "publishedAt": "2026-12-13T16:35:37.905Z",
+    "license": "MIT",
+    "range": ">=0.1.0-rc.1 <0.1.0 || >=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "homepage": "https://fourzkw.github.io/dsh-drawai/",
+    "repository": "git+https://github.com/fourzkw/dsh-drawai.git",
+    "directory": null,
+    "author": "fourzkw",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:55.535Z",
+    "tools": [
+     "shotcraft_search",
+     "mg_style",
+     "audio_asset",
+     "diagram_read",
+     "diagram_export",
+     "motion_task",
+     "motion_project",
+     "motion_edit",
+     "motion_spec",
+     "motion_setup",
+     "motion_preview",
+     "motion_render",
+     "motion_qa",
+     "motion_export",
+     "motion_assets",
+     "motion_sfx",
+     "motion_audio",
+     "motion_sync",
+     "motion_audio_verify",
+     "motion_voice",
+     "diagram_apply"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-image-gen": {
+   "accepted": {
+    "version": "0.14.1",
+    "integrity": "sha512-dW/kp5JJWW8DS4056/2USioBYcON6Bzg4V84ZlgBE/nam4odUejhoXrWd91449yrpM5+d0FaC64aO74Nf7NFVw==",
+    "publishedAt": "2026-12-22T16:48:31.645Z",
+    "license": "Apache-2.0",
+    "range": null,
+    "homepage": "https://github.com/shanliuling/dsh-image-gen#readme",
+    "repository": "git+https://github.com/shanliuling/dsh-image-gen.git",
+    "directory": null,
+    "author": "shanliuling",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:33.097Z",
+    "tools": [
+     "canvas_state",
+     "view_canvas",
+     "generate_image",
+     "generate_images",
+     "edit_image",
+     "decompose_image_layers",
+     "find_inspiration",
+     "plan_video",
+     "generate_video",
+     "video_result",
+     "merge_videos"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-draw": {
+   "accepted": null,
+   "left": {
+    "version": "0.2.39",
+    "reason": "有一部分没启动：dsh-draw (dsh-draw): Error: cannot get property \"undefined\" without inject",
+    "certain": true
+   }
+  },
+  "dsh-design-studio": {
+   "accepted": {
+    "version": "2.10.2",
+    "integrity": "sha512-buwCxXuE/JMOvAUKtwZ+Y7Wu/LPaNp30Xmq+35OT6+akBcRKRP96QJWUFX3VJzqOpkS8CjgsAqVqyzuKorl6Fw==",
+    "publishedAt": "2026-12-19T19:40:13.156Z",
+    "license": "MIT",
+    "range": ">=0.1.0-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "homepage": "https://github.com/OrderG-X/dsh-design-studio#readme",
+    "repository": "git+https://github.com/OrderG-X/dsh-design-studio.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:52.398Z",
+    "tools": [
+     "preview_page",
+     "read_design_changes",
+     "check_design",
+     "look_design",
+     "extract_design_system",
+     "handoff_design",
+     "compare_design",
+     "find_photos",
+     "find_icons",
+     "use_icons",
+     "find_components",
+     "use_fonts",
+     "pick_style",
+     "save_frame"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-ffmpeg": {
+   "accepted": {
+    "version": "0.7.24",
+    "integrity": "sha512-xxgcgKEbRSdVIBTfOhK9X8tCjTAFQm9Hcao1zg6FAJAwWg1Zu2r92aDd0+3IoFsNfNhGt4Lm0yr45w28t9uikQ==",
+    "publishedAt": "2026-12-12T10:21:11.853Z",
+    "license": "MIT",
+    "range": ">=0.2.2-rc.3",
+    "homepage": "https://github.com/STARDUSTLC666/dsh-ffmpeg#readme",
+    "repository": "git+https://github.com/STARDUSTLC666/dsh-ffmpeg.git",
+    "directory": null,
+    "author": "stardustlc",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:52.951Z",
+    "tools": [
+     "ffmpeg_probe",
+     "ffmpeg_cut",
+     "ffmpeg_concat",
+     "ffmpeg_encode",
+     "ffmpeg_subtitle",
+     "ffmpeg_extract",
+     "ffmpeg_gif",
+     "ffmpeg_frames",
+     "ffmpeg_storyboard",
+     "ffmpeg_adjust",
+     "ffmpeg_health"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-gsv-tts": {
+   "accepted": {
+    "version": "5.9.0",
+    "integrity": "sha512-zsdlqEnGP0RfRFGuKPrZbxNFc0f/X+m5ybAq/8QZDgFcWc2xXtETwDCIo6WVg1eor4e6jQlF34KFN5NM2KLVrQ==",
+    "publishedAt": "2026-12-16T13:31:34.877Z",
+    "license": "MIT",
+    "range": ">=0.2.2-rc.1 <0.3.0-0 || ^0.3.0-rc.1",
+    "homepage": "https://github.com/TaoruiLiu19/dsh-gsv#readme",
+    "repository": "git+https://github.com/TaoruiLiu19/dsh-gsv.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:14.101Z",
+    "tools": [
+     "tts_speak",
+     "tts_narrate",
+     "tts_narrate_book",
+     "tts_narration_book_source",
+     "tts_narration_publish",
+     "tts_narration_status",
+     "tts_list_voices",
+     "tts_health_check",
+     "tts_doctor",
+     "tts_lexicon_preview",
+     "tts_setup_engine",
+     "tts_voice_registry",
+     "tts_voice_install",
+     "tts_voice_remove"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-cad": {
+   "accepted": null,
+   "left": {
+    "version": "1.0.0",
+    "reason": "装不上：它依赖的 `@deepseek-ai/dsh-type-meta` 在 npm 上没有能用的版本",
+    "certain": true
+   }
+  },
+  "dsh-git-bar": {
+   "accepted": {
+    "version": "1.33.0",
+    "integrity": "sha512-vhMs23YYcX6Mm+g8AYfrpqkk42mIdy0wVZCVX/rgh8fif96Eg6T7jvtotXGA41h2zRPpMQupxAK2JKV937AVfg==",
+    "publishedAt": "2026-12-22T07:12:36.444Z",
+    "license": "MIT",
+    "range": "^0.3.0-rc.4",
+    "homepage": "https://github.com/zhangxuesong-06/dsh-git-bar#readme",
+    "repository": "git+https://github.com/zhangxuesong-06/dsh-git-bar.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:27.493Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-lsp-actions": {
+   "accepted": {
+    "version": "0.5.38",
+    "integrity": "sha512-OJDdb6kwsFC8URmvDXKtp9PqiN9IX2/O4vnx7/87QD9ZWQYlF8GdV4qkTf0z/8g0YVCSWMNMDShVeCwxBVCv6g==",
+    "publishedAt": "2026-12-22T17:15:09.531Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "homepage": "https://github.com/PerryLink/dsh-lsp-actions#readme",
+    "repository": "git+https://github.com/PerryLink/dsh-lsp-actions.git",
+    "directory": null,
+    "author": "PerryLink",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:12.191Z",
+    "tools": [
+     "lsp_diagnostics",
+     "lsp_completion",
+     "lsp_symbols",
+     "lsp_signature",
+     "lsp_inlay_hints"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-checkpoint-rewind": {
+   "accepted": null,
+   "left": {
+    "version": "0.6.50",
+    "reason": "有一部分没启动：perrylink-checkpoint-rewind (dsh-checkpoint-rewind): Error: cannot get property \"undefined\" without inject",
+    "certain": true
+   }
+  },
+  "dsh-patch-edit-plus": {
+   "accepted": null,
+   "left": {
+    "version": "0.4.36",
+    "reason": "有一部分没启动：dsh: warning: 1 entry did not activate",
+    "certain": true
+   }
+  },
+  "dsh-ide-code": {
+   "accepted": {
+    "version": "1.18.5",
+    "integrity": "sha512-L7T120K9cgfW04c7g/KPYDEmDc1ip+DqB3bjJcs/leDrSdgGirw7hlxFvE5Qhh7Pky87zpwp88gxRzNwMcyPng==",
+    "publishedAt": "2026-12-21T15:09:01.521Z",
+    "license": "MIT",
+    "range": ">=0.3.0-rc.1",
+    "homepage": "https://github.com/learnerssl/dsh-ide-code#readme",
+    "repository": "git+https://github.com/learnerssl/dsh-ide-code.git",
+    "directory": null,
+    "author": "shensilu",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:15.483Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": [
+     "protobufjs@8.3.0"
+    ]
+   },
+   "left": null
+  },
+  "dsh-locator": {
+   "accepted": {
+    "version": "0.24.9",
+    "integrity": "sha512-Dq8ZZtRmMVhX27UbD1LExA8GZmhD66gRv5gCdodOfL9hU04kH0I+HFrX6uFuDFbzIcwIRuyGHvAeG/FGhXofhA==",
+    "publishedAt": "2026-12-22T20:52:25.190Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "homepage": "https://github.com/PerryLink/dsh-locator#readme",
+    "repository": "git+https://github.com/PerryLink/dsh-locator.git",
+    "directory": null,
+    "author": "PerryLink contributors",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:27.905Z",
+    "tools": [
+     "locator_find",
+     "locator_status",
+     "locator_read",
+     "locator_resolve",
+     "locator_cite"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-sql": {
+   "accepted": {
+    "version": "0.9.6",
+    "integrity": "sha512-E6f9upxS1B+pLjYKaKzkhA96JoZX13YKzpS2HdaB+xrs5+pSIc9frftPZpa1cVVa+93lqvvYFvxXo4sxN2c01A==",
+    "publishedAt": "2026-12-12T10:19:26.796Z",
+    "license": "MIT",
+    "range": ">=0.2.2-rc.3",
+    "homepage": "https://github.com/STARDUSTLC666/dsh-sql#readme",
+    "repository": "git+https://github.com/STARDUSTLC666/dsh-sql.git",
+    "directory": null,
+    "author": "stardustlc",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:25:41.432Z",
+    "tools": [
+     "sql_list",
+     "sql_query",
+     "sql_exec",
+     "sql_schema",
+     "sql_stats",
+     "sql_health"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-semantic-layer": {
+   "accepted": null,
+   "left": {
+    "reason": "支持 DSH 0.3.0-rc.4 的版本发布还不满 3 天",
+    "certain": true
+   }
+  },
+  "dsh-local-ai": {
+   "accepted": {
+    "version": "0.2.45",
+    "integrity": "sha512-9ytE+T9umI7+w1FiOCqzAek3F55j20DHRRpRxlgPBGySXpV1Q9/rPujBMD2xW/Na85b7WU15uYhzRcigszPb6w==",
+    "publishedAt": "2026-12-22T17:16:52.232Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "homepage": "https://github.com/PerryLink/dsh-local-ai#readme",
+    "repository": "git+https://github.com/PerryLink/dsh-local-ai.git",
+    "directory": null,
+    "author": "PerryLink",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:45.993Z",
+    "tools": [
+     "ollama_list",
+     "ollama_show",
+     "ollama_pull",
+     "ollama_remove",
+     "ollama_health"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-files-workbench": {
+   "accepted": {
+    "version": "0.35.1",
+    "integrity": "sha512-B98OKihBAVHgN77edSJ/elnpyOjoe18tWmRtISOtN6DQ/2Mxz9hpk5iiijpIW9F0UyKoILPgwbyX/oVRB5HbFg==",
+    "publishedAt": "2026-12-22T11:56:29.743Z",
+    "license": "MIT",
+    "range": ">=0.2.2-rc.5",
+    "homepage": "https://github.com/laraveladmin-cn/dsh-files-workbench#readme",
+    "repository": "git+https://github.com/laraveladmin-cn/dsh-files-workbench.git",
+    "directory": null,
+    "author": "zhangshiping",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:12.000Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-remote": {
+   "accepted": {
+    "version": "2.1.1",
+    "integrity": "sha512-6BfFDqYOzyWaDMqHA2KGParcf4KfktSI9LdjzozPMgxU9EmsP5QT1u2YwkqbryyDoRM91etvIUvXor3aGHB6Zw==",
+    "publishedAt": "2026-12-22T04:56:37.061Z",
+    "license": "MIT",
+    "range": ">=0.1.0-rc.6 <0.2.3-0 || >=0.1.5-0 <0.1.6 || >=0.1.7-0 <0.1.8 || >=0.2.0-0 <0.2.1 || >=0.2.1-0 <0.2.2 || >=0.2.2-0 <0.2.3-0 || 0.2.3-alpha.4 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
+    "homepage": "https://flymysql.github.io/dsh-remote/",
+    "repository": "git+https://github.com/flymysql/dsh-remote.git",
+    "directory": null,
+    "author": "flymysql",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:32.265Z",
+    "tools": [
+     "rw_studio",
+     "rw_environment",
+     "rw_info",
+     "rw_connect",
+     "rw_machines",
+     "rw_pick_workspace",
+     "rw_sync",
+     "rw_push",
+     "rw_list_dir",
+     "rw_stat",
+     "rw_read_file",
+     "rw_write_file",
+     "rw_edit",
+     "rw_append",
+     "rw_mkdir",
+     "rw_remove",
+     "rw_move",
+     "rw_exec",
+     "rw_search",
+     "rw_download",
+     "rw_upload",
+     "rw_dsh_install",
+     "rw_forward",
+     "rw_disconnect",
+     "rw_memory_write",
+     "rw_memory_search",
+     "rw_memory_list",
+     "rw_memory_export",
+     "rw_memory_peer"
+    ],
+    "promptChars": 0,
+    "hosts": [
+     "registry.npmjs.org"
+    ],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-mnemon": {
+   "accepted": {
+    "version": "0.5.73",
+    "integrity": "sha512-JtBGMVMMwwLrt4o2Y4B0bCBSu0F8VkcuXRAnQA7h64L6pe7M8cZQF5mLenhFJjIudcP0unOYoSrH9FJltWx4xg==",
+    "publishedAt": "2026-12-22T18:47:04.666Z",
+    "license": "MIT",
+    "range": ">=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-rc.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0",
+    "homepage": "https://github.com/omdsh-dev/dsh-mnemon#readme",
+    "repository": "git+https://github.com/omdsh-dev/dsh-mnemon.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:48.041Z",
+    "tools": [
+     "mnemon_subagent_result",
+     "mnemon_view_route",
+     "mnemon_view_action",
+     "mnemon_memory_bodies",
+     "mnemon_recall",
+     "mnemon_related",
+     "mnemon_status",
+     "mnemon_document_search",
+     "mnemon_document_create",
+     "mnemon_document_manage",
+     "mnemon_runtime_memory",
+     "mnemon_remember",
+     "mnemon_link",
+     "mnemon_forget",
+     "mnemon_memory_body_create",
+     "mnemon_memory_body_update",
+     "mnemon_memory_body_merge"
+    ],
+    "promptChars": 291,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-memento": {
+   "accepted": {
+    "version": "0.6.7",
+    "integrity": "sha512-bRoMIXK47UdI8GHo85bce16RJuCOPdBoMxYX7chtmXR+C5mkVk5jYKxGzxvh0B9yD+pbrahKszTSkQ2+fK49vg==",
+    "publishedAt": "2026-12-22T17:13:21.643Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "homepage": "https://github.com/PerryLink/dsh-memento#readme",
+    "repository": "git+https://github.com/PerryLink/dsh-memento.git",
+    "directory": null,
+    "author": "PerryLink",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:50.796Z",
+    "tools": [
+     "memory",
+     "memory_recall"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@modusensus/dsh-mneme": {
+   "accepted": {
+    "version": "0.18.3",
+    "integrity": "sha512-cEYHT4ns9+Cqw6Wpfe3Rby2yIZ7M9c9uc2COfNfAVllmeo/JBMzKEnZYi9PPRBDu2845TqfzrF518CyN9/K1Mg==",
+    "publishedAt": "2026-12-20T07:11:52.108Z",
+    "license": "MIT",
+    "range": ">=0.1.0-rc.6 <0.4.0-0",
+    "homepage": "https://github.com/slow-stack/mneme#readme",
+    "repository": "git+https://github.com/slow-stack/mneme.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:04.767Z",
+    "tools": [
+     "memory_save",
+     "memory_search",
+     "memory_list",
+     "memory_get",
+     "memory_update",
+     "memory_delete",
+     "memory_forget",
+     "memory_pin",
+     "memory_archive",
+     "set_scope_state",
+     "memory_register_document",
+     "memory_runtime"
+    ],
+    "promptChars": 1288,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-soul-md": {
+   "accepted": {
+    "version": "0.17.0",
+    "integrity": "sha512-7iFwif2YTB1OSsNrdxL4W6imn9aWk3Wx8dyZxMq1+FF3bFDn1bI2UayVJYGK84ra1v/BdUQGhpIvlOvYRfLXhg==",
+    "publishedAt": "2026-12-17T13:31:19.121Z",
+    "license": "MIT",
+    "range": ">=0.2.0-rc.2 || >=0.2.1-rc.1 || >=0.2.2-rc.1",
+    "homepage": "https://github.com/Scorp1o117/dsh-soul-md",
+    "repository": "git+https://github.com/Scorp1o117/dsh-soul-md.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:26.581Z",
+    "tools": [
+     "memory_append",
+     "memory_read",
+     "memory_search",
+     "memory_rewrite",
+     "memory_digest",
+     "soul_read",
+     "soul_update"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-live-compact": {
+   "accepted": null,
+   "left": {
+    "version": "1.2.1",
+    "reason": "有一部分没启动：dsh: warning: 1 entry did not activate",
+    "certain": true
+   }
+  },
+  "@aiwayds/dsh-dcp": {
+   "accepted": null,
+   "left": {
+    "version": "0.17.0",
+    "reason": "有一部分没启动：dsh-dcp (@aiwayds/dsh-dcp): Error: service \"compaction\" has been registered at <BasicCompactionEngine>",
+    "certain": true
+   }
+  },
+  "dsh-paste-dock": {
+   "accepted": {
+    "version": "0.2.27",
+    "integrity": "sha512-WkKtDZD7dQsPjQdAyAdeB42yj+JeqC+U4jioYcc1IMTBHoqULmLILcsBefTs60cUOrmB3NFMxxTs/FMJ47xE3A==",
+    "publishedAt": "2026-12-14T18:58:52.640Z",
+    "license": "MIT",
+    "range": ">=0.1.0-rc.2 <0.4.0-0",
+    "homepage": "https://github.com/drscrewdriver/dsh-paste-dock",
+    "repository": "git+https://github.com/drscrewdriver/dsh-paste-dock.git",
+    "directory": null,
+    "author": "drscrewdriver",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:19.356Z",
+    "tools": [
+     "save_paste"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-workflow-canvas": {
+   "accepted": {
+    "version": "1.8.0",
+    "integrity": "sha512-Lnlb1jEQkE7d/qZAAmjE8vhcVT9VfN2JDbHumzdO7ETi3gvqTR+1Ap0jiByKLWBZNQbMcIuLMwR1VQHpM5Elpw==",
+    "publishedAt": "2026-12-13T18:57:45.279Z",
+    "license": "MIT",
+    "range": "^0.3.0-rc.1",
+    "homepage": "https://github.com/Wasabi2575/dsh-workflow-canvas#readme",
+    "repository": "git+https://github.com/Wasabi2575/dsh-workflow-canvas.git",
+    "directory": null,
+    "author": "Wasabi2575",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:09.773Z",
+    "tools": [
+     "canvas_inspect",
+     "canvas_preset",
+     "canvas_generate",
+     "canvas_patch",
+     "canvas_workflow"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-agent-compare": {
+   "accepted": {
+    "version": "4.1.0",
+    "integrity": "sha512-1ECmPZAxfIqopcb/CCheHznuA8hUszU18/y+yurJA4H0ItQyrIM1Z8ZTPplc8TpB/YMXj7P/QAnTWonpXPCsMA==",
+    "publishedAt": "2026-12-20T11:27:24.962Z",
+    "license": "MIT",
+    "range": ">=0.2.1-rc.3 <0.3.0-0 || =0.3.0-rc.1 || =0.3.0-rc.2 || =0.3.0-rc.3 || =0.3.0-rc.4",
+    "homepage": "https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare#readme",
+    "repository": "git+https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:22.321Z",
+    "tools": [
+     "agent_compare_start",
+     "agent_compare_status"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@aiwayds/dsh-orchestrator": {
+   "accepted": {
+    "version": "1.11.3",
+    "integrity": "sha512-a5W96BsBLnq53m6US86Kk++IV3JTqh5M2/xQqP4QxRq3sXE/eao60kwCGzhpuCvt5Z38fYi4tEhLdmRVMxx2wA==",
+    "publishedAt": "2026-12-22T00:35:13.704Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.1 <0.4.0",
+    "homepage": "https://github.com/fan56/dsh-orchestrator#readme",
+    "repository": "git+https://github.com/fan56/dsh-orchestrator.git",
+    "directory": null,
+    "author": "fliu56",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:42.079Z",
+    "tools": [
+     "orchestrator_handoff",
+     "git_inspect",
+     "orchestrator_run_tasks"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@nanmicoder/dsh-agent-teams": {
+   "accepted": {
+    "version": "0.1.34",
+    "integrity": "sha512-8sGBXaajkwYMvmHFCqvXApcXPnwWFjsMD6biNImhkHW5GSAXGD4UKeP8pTjNxJsZAiVIk2v+8V4MYWE659xluQ==",
+    "publishedAt": "2026-12-13T18:44:20.870Z",
+    "license": "MIT",
+    "range": ">=0.1.2-alpha.2",
+    "homepage": "https://github.com/NanmiCoder/dsh-agent-teams#readme",
+    "repository": "git+https://github.com/NanmiCoder/dsh-agent-teams.git",
+    "directory": null,
+    "author": "程序员阿江",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:20.310Z",
+    "tools": [
+     "agent_teams_create",
+     "agent_teams_edit_plan",
+     "agent_teams_approve",
+     "agent_teams_add_member",
+     "agent_teams_remove_member",
+     "agent_teams_create_task",
+     "agent_teams_reassign_task",
+     "agent_teams_claim_task",
+     "agent_teams_update_task",
+     "agent_teams_amend_task",
+     "agent_teams_send_message",
+     "agent_teams_status",
+     "agent_teams_resume",
+     "agent_teams_delete"
+    ],
+    "promptChars": 5424,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-doublecheck": {
+   "accepted": {
+    "version": "0.9.48",
+    "integrity": "sha512-B4NtFYtphNesi5X6pokc2DG8h08DDbws1msOFyGKf1gvfDwmPb0OLbGqmRje1ZDHv3JMdAGUBqH1FASEG9sQcQ==",
+    "publishedAt": "2026-12-22T17:11:14.672Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "homepage": "https://github.com/PerryLink/dsh-doublecheck#readme",
+    "repository": "git+https://github.com/PerryLink/dsh-doublecheck.git",
+    "directory": null,
+    "author": "PerryLink",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:33.548Z",
+    "tools": [
+     "doublecheck_skills",
+     "doublecheck_spec",
+     "doublecheck_report"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@goodandready/dsh-cron": {
+   "accepted": {
+    "version": "0.3.63",
+    "integrity": "sha512-ZOzBYKkXG+sTEaM/e4ukLK5OAe0Iy1Xem0dzOgTipcRCE7n585w/zb05C70sFKOrZo7pZDW/jf5p4k+hFxB9YA==",
+    "publishedAt": "2026-12-21T11:34:44.133Z",
+    "license": "MIT",
+    "range": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0",
+    "homepage": "https://github.com/GooDAnDReaDY/dsh-cron#readme",
+    "repository": "git+https://github.com/GooDAnDReaDY/dsh-cron.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:40.354Z",
+    "tools": [
+     "cron"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-output-styles": {
+   "accepted": {
+    "version": "0.8.16",
+    "integrity": "sha512-63M/A7ga3efbqnhcAZJbppRyHeamYTXAikv5AnrMgzXEfsGAdnmT1OlNG81GhxLcBGOB2TOctmDl9BPVS8PRvQ==",
+    "publishedAt": "2026-12-22T17:18:36.731Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "homepage": "https://github.com/PerryLink/dsh-output-styles#readme",
+    "repository": "git+https://github.com/PerryLink/dsh-output-styles.git",
+    "directory": null,
+    "author": "PerryLink",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:26:56.960Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@michengai/dsh-skills-manager": {
+   "accepted": {
+    "version": "1.5.20",
+    "integrity": "sha512-oLkh3rsZsGvizEUfRb43ua5qwF/dE1SucKXqzwGZooOJH/xx+bXc0DNI4oMvlY4XluG2/gr42q2eDPdAEzWuZA==",
+    "publishedAt": "2026-12-22T02:34:24.630Z",
+    "license": "Apache-2.0",
+    "range": ">=0.2.2-rc.1 <0.4.0-0",
+    "homepage": "https://github.com/MichengAI/dsh-skills-manager#readme",
+    "repository": "git+https://github.com/MichengAI/dsh-skills-manager.git",
+    "directory": null,
+    "author": "MichengAI",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:22.805Z",
+    "tools": [
+     "create_skill"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": [
+     "koffi@3.1.1"
+    ]
+   },
+   "left": null
+  },
+  "@michengai/dsh-archive-manager": {
+   "accepted": null,
+   "left": {
+    "version": "1.10.3",
+    "reason": "有一部分没启动：ui-workspace-archive-manager (@michengai/dsh-archive-manager): Error: cannot get property \"root\" without inject",
+    "certain": true
+   }
+  },
+  "dsh-mcp-panel": {
+   "accepted": null,
+   "left": {
+    "version": "0.7.8",
+    "reason": "有一部分没启动：perrylink-mcp-panel (dsh-mcp-panel): Error: cannot get property \"undefined\" without inject",
+    "certain": true
+   }
+  },
+  "@jacksun1994/dsh-skill-hub": {
+   "accepted": {
+    "version": "1.17.1",
+    "integrity": "sha512-iYI5wFMXxdE2Db0AmO4hgaqCtwawnxPNxEQRnK/k+J72RkP2Tk4VuSRcTKwtHy4Z+tdXLfkqsI6+zzLNlsBAtg==",
+    "publishedAt": "2026-12-21T10:05:39.148Z",
+    "license": "MIT",
+    "range": null,
+    "homepage": "https://github.com/yyliucha/dsh-skill-hub#readme",
+    "repository": "git+https://github.com/yyliucha/dsh-skill-hub.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:48.563Z",
+    "tools": [
+     "skillhub",
+     "skill_manager"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-session-manager": {
+   "accepted": {
+    "version": "0.8.3",
+    "integrity": "sha512-RPrplMkoh8AhxwO+uJX0EkSJAPvIBUnXbYB1X7lfbakt0BmApWbRqG5HZQJUNxXSPaPkUzBgVyVT9ZRxWi84Mw==",
+    "publishedAt": "2026-12-21T15:52:07.788Z",
+    "license": "MIT",
+    "range": null,
+    "homepage": "https://github.com/hkkz9522/dsh-session-manager",
+    "repository": "git+https://github.com/hkkz9522/dsh-session-manager.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:57.378Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-talk-map": {
+   "accepted": {
+    "version": "0.8.122",
+    "integrity": "sha512-4SGKzSfZRMC58tUrDVqVDdjMiE+GsK8dMh5EdqzptRAzVA8+XMDjdSRrsmEJq5iaR0ddgQ8o9LUyuLoMG+Cvjw==",
+    "publishedAt": "2026-12-21T17:39:29.709Z",
+    "license": "MIT",
+    "range": ">=0.2.1-rc.1 <0.4.0-0",
+    "homepage": "https://github.com/Da0Mine/dsh-talk-map#readme",
+    "repository": "git+https://github.com/Da0Mine/dsh-talk-map.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:12.154Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@240xu/dsh-message-ops": {
+   "accepted": {
+    "version": "0.79.1",
+    "integrity": "sha512-asntl4vvTySK5omT76fzyaweVOV6fGqu1u9Ks6tWzJVOSelIr9PAjyKyRXPoLGH3uYOxUpZt9DpAaVRD+/qylA==",
+    "publishedAt": "2026-12-22T12:01:30.550Z",
+    "license": "MIT",
+    "range": "^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.2.2-rc.5 || ^0.2.3-alpha.3 || ^0.3.0-alpha.1",
+    "homepage": "https://github.com/240xu/dsh-message-ops#readme",
+    "repository": "git+https://github.com/240xu/dsh-message-ops.git",
+    "directory": null,
+    "author": "240xu",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:51.604Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": [
+     "protobufjs@7.6.6",
+     "koffi@3.1.1",
+     "@deepseek-ai/dsh-subprocess-local@0.3.0-rc.4",
+     "node-pty@1.2.0-beta.15"
+    ]
+   },
+   "left": null
+  },
+  "dsh-notify-me": {
+   "accepted": {
+    "version": "1.28.16",
+    "integrity": "sha512-aMzixpvLsz36Xiz9RbJZFTBkw/AASBp8bn3gePJivuNWC7SWLTgyartcswFEBIc53hESvmlQ4j0j6CA0liuXIw==",
+    "publishedAt": "2026-12-22T14:20:02.483Z",
+    "license": "MIT",
+    "range": "^0.1.0-rc.6 || ^0.1.1-rc.2 || ^0.1.2-rc.1 || ^0.1.5-rc.1 || >=0.1.6-alpha.2 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-0 <0.4.0-0",
+    "homepage": "https://github.com/chromoany/dsh-notify-me#readme",
+    "repository": "git+https://github.com/chromoany/dsh-notify-me.git",
+    "directory": null,
+    "author": "chromoany",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:52.676Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-live-token-stats": {
+   "accepted": {
+    "version": "0.5.1",
+    "integrity": "sha512-JTLHZSj/uTm+GWgEYlKpmtwqmWpw7hmonrEucEJMHrysDo5KJBJGJELXgudOTj1R5GtgAx7yKeEDIPf/5F0xQQ==",
+    "publishedAt": "2026-12-19T18:57:19.128Z",
+    "license": "MIT",
+    "range": "^0.3.0-rc.1",
+    "homepage": "https://space.bilibili.com/497200545",
+    "repository": "git+https://github.com/better-er/dsh-live-token-stats.git",
+    "directory": null,
+    "author": "better-er",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:07.198Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": [
+     "protobufjs@7.6.6",
+     "koffi@3.1.1",
+     "@deepseek-ai/dsh-subprocess-local@0.3.0-rc.4",
+     "node-pty@1.2.0-beta.15"
+    ]
+   },
+   "left": null
+  },
+  "balance-dsh": {
+   "accepted": {
+    "version": "2.4.9",
+    "integrity": "sha512-kx2YCjyOGAk+AyiGaiNAsMDZYBMdsSM820Uf5e1sR3PEGdWX5KTKsqNYgFooH0PdMy3eLLfcnPtnhGSXCdaj3Q==",
+    "publishedAt": "2026-12-22T19:47:32.667Z",
+    "license": "MIT",
+    "range": null,
+    "homepage": "https://github.com/Rannist/balance-dsh#readme",
+    "repository": "git+https://github.com/Rannist/balance-dsh.git",
+    "directory": null,
+    "author": "Rannist",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:28:07.293Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-chat-import": {
+   "accepted": null,
+   "left": {
+    "version": "0.26.10",
+    "reason": "装不上：它依赖的 `@deepseek-ai/dsh-llm` 在 npm 上没有能用的版本",
+    "certain": true
+   }
+  },
+  "dsh-claude-move": {
+   "accepted": {
+    "version": "0.4.32",
+    "integrity": "sha512-dWJS2ypF6IDoAmGi2jbDan/aNk8GrSupRhtVZGuiM4OGGzX0Wq8ErWUYx40/1o0Uy/Z2jdMVHSn/AJLDQ7LEcA==",
+    "publishedAt": "2026-12-22T17:10:40.520Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "homepage": "https://github.com/PerryLink/dsh-claude-move#readme",
+    "repository": "git+https://github.com/PerryLink/dsh-claude-move.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:27.213Z",
+    "tools": [
+     "claude_scan",
+     "import_claude",
+     "claude_export",
+     "move_detect",
+     "move_preview",
+     "move_run"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-arrowkey-nav": {
+   "accepted": {
+    "version": "0.5.18",
+    "integrity": "sha512-Pj2SThkY8Qg+EwJ6jO1gu7DUDDzjhONK8IO6c5btZS81HgO8+XaUZ3voHMfR8yRjSDXpBJRnKKhFTyOhnaPTuw==",
+    "publishedAt": "2026-12-14T18:33:31.684Z",
+    "license": "MIT",
+    "range": ">=0.1.0-rc.2 <0.4.0-0",
+    "homepage": "https://github.com/drscrewdriver/dsh-arrowkey-nav#readme",
+    "repository": "git+https://github.com/drscrewdriver/dsh-arrowkey-nav.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:28:11.054Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-calendar": {
+   "accepted": {
+    "version": "0.22.0",
+    "integrity": "sha512-kp+13qhSA2WiHTZd3G8pxJa43KogYFp514MaYFateQvoRzs6vnIlLREEqcCaMz9OnNXWfBlr9B6gt+j6eSujTw==",
+    "publishedAt": "2026-12-13T08:47:17.571Z",
+    "license": "MIT",
+    "range": ">=0.2.2-rc.3",
+    "homepage": "https://github.com/STARDUSTLC666/dsh-calendar#readme",
+    "repository": "git+https://github.com/STARDUSTLC666/dsh-calendar.git",
+    "directory": null,
+    "author": "stardustlc",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:22.100Z",
+    "tools": [
+     "calendar_list",
+     "calendar_create",
+     "calendar_update",
+     "calendar_delete",
+     "calendar_search",
+     "calendar_health",
+     "calendar_find_time"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-bloom-theme": {
+   "accepted": {
+    "version": "0.34.0",
+    "integrity": "sha512-VQ9ncbnfxwrGEHigcKgm77jDyEPQC6ir+NMRgc6Ml/tGcXb75qnaX16IUyz24l4IxRkZySmqyS820825Z9L+Ng==",
+    "publishedAt": "2026-12-17T16:53:10.622Z",
+    "license": "MIT",
+    "range": ">=0.2.2-rc.1",
+    "homepage": "https://github.com/webkubor/dsh-bloom-theme#readme",
+    "repository": "git+https://github.com/webkubor/dsh-bloom-theme.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:28:33.569Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "@nonamelego/dsh-catppuccin": {
+   "accepted": {
+    "version": "0.7.6",
+    "integrity": "sha512-lJjj9ZtKfnuw/f/p1p98gDsD0nPbF3yHfGEjVWAZuorZG7lFW/iX24IIqWOhpu3AyrqiXCTX7rQcNR59ooZSpA==",
+    "publishedAt": "2026-12-14T03:51:35.963Z",
+    "license": "MIT",
+    "range": ">=0.1.7-rc.1",
+    "homepage": "https://github.com/NoNameLeGo/dsh-catppuccin-theme#readme",
+    "repository": "git+https://github.com/NoNameLeGo/dsh-catppuccin-theme.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:42.399Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-codex-effort-slider": {
+   "accepted": {
+    "version": "2.0.6",
+    "integrity": "sha512-yVKVyUw2e5ybZrgU+fOIYyPNAK6nSwX0IJtraabbXkRt4JNMuWcIur7uSUGEXR+xuqJVS+sC5RFIQhFQKeYZfQ==",
+    "publishedAt": "2026-12-15T05:16:56.856Z",
+    "license": "MIT",
+    "range": null,
+    "homepage": "https://github.com/Microqian2th/dsh-codex-effort-slider#readme",
+    "repository": "git+https://github.com/Microqian2th/dsh-codex-effort-slider.git",
+    "directory": null,
+    "author": "Microqian2th",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:28:29.388Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  },
+  "dsh-whale-widget": {
+   "accepted": {
+    "version": "0.4.3",
+    "integrity": "sha512-RHuOCgzPvH8kVSStN66j/X7ZfSWyarjVolTeDXPAZyyoZu2CahSTKoIY/CEN5f67Xe094TmGuaSs543tolOzyQ==",
+    "publishedAt": "2026-12-15T07:00:57.955Z",
+    "license": "MIT",
+    "range": null,
+    "homepage": "https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget#readme",
+    "repository": "git+https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-25T23:27:36.487Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
+  }
+ }
+}

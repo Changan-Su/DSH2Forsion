@@ -43,3 +43,5 @@ export const NPM_REGISTRIES = {
 
 export const READY_TIMEOUT_MS = 90_000
 export const PROMPT_SECTION_CAP = 4000
+/** DSH 自带的「自定义插件索引」：开了以后 DSH 插件页多出「发现」。随 DSH 运行时一起装，缺省不开。 */
+export const MARKET_BUNDLE = '@deepseek-ai/dsh-experimental-plugin-market-bundle'

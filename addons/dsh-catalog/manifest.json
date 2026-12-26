@@ -1,0 +1,13 @@
+{
+  "id": "dsh2forsion-catalog",
+  "name": "DSH 插件精选",
+  "nameEn": "DSH plugin picks",
+  "version": "1.0.0",
+  "apiVersion": 2,
+  "minAppVersion": "2.15.3",
+  "isDesktopOnly": true,
+  "description": "给 DSH 工作台的「发现」页加一份精选插件目录：人工挑选、固定版本、每个都实际试启动过。装上后到 Harness 卡上点「重启 DSH」。需要先装 DSH2Forsion。非 DeepSeek 官方出品。",
+  "descriptionEn": "Adds a hand-picked plugin catalog to Discover in the DSH workbench: exact versions, each one trial-started first. After installing, choose Restart DSH on the Harness card. Requires DSH2Forsion. Not made or endorsed by DeepSeek.",
+  "main": "main.js",
+  "extends": { "id": "dsh2forsion", "uses": { "points": ["plugin-indexes"] } }
+}
