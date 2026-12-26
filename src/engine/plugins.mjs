@@ -370,6 +370,7 @@ export class PluginManager {
 
   async restore(dir) {
     if (!this.owned() || !await this.sameHome(dir)) { this.deps.log('restore refused: profile not ours or snapshot from another DSH folder'); return false }
+    await this.deps.restoring?.().catch(error => this.deps.log(`before restore: ${error.message}`))
     // 只还原自己那份组合；DSH 目录顶层的 cordis.patch.yml 是用户所有组合共用的，从不往回写
     await copyProfileFiles(join(dir, 'profile'), profileDir(this.paths.home))
     await this.deps.restored?.().catch(error => this.deps.log(`after restore: ${error.message}`))

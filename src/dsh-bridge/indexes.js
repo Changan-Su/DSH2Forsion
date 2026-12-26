@@ -9,7 +9,10 @@ export function readIndexes(ctx) {
   return market ? { available: true, urls: urls(market) } : { available: false, urls: [] }
 }
 
-/** 在 DSH 此刻的地址表上加几条、去几条，别的原样、顺序不动。读不出来就抛错，不当成空表写回去。 */
+/**
+ * 在 DSH 此刻的地址表上加几条、去几条，别的原样、顺序不动。读不出来就抛错，不当成空表写回去。
+ * DSH 只有「整张换」的写法，没有版本号可比：读表和交回去在同一拍里做完，中间插不进用户的改动。
+ */
 export async function changeIndexes(ctx, { add = [], remove = [] }) {
   const strings = list => { if (!Array.isArray(list) || list.some(x => typeof x !== 'string')) throw new Error('add and remove must be lists of addresses'); return list }
   const drop = new Set(strings(remove)), extra = strings(add)

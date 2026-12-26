@@ -15,7 +15,7 @@ import { mkdir, readFile, rename, symlink, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DSH_VERSION } from '../src/engine/constants.mjs'
-import { buildIndex, judge, mergeOne, pickVersion, renderList, writeRefusal } from './lib.mjs'
+import { buildIndex, checkAccepted, judge, mergeOne, pickVersion, renderList, writeRefusal } from './lib.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const repo = join(here, '..')
@@ -64,21 +64,26 @@ async function packument(name) {
 }
 
 async function plan(out) {
-  const now = Date.now(), plans = {}
+  const now = Date.now(), plans = {}, changed = []
   const queue = picks.picks.map(p => p.name)
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let name; (name = queue.shift());) {
-      try { plans[name] = pickVersion(await packument(name), DSH_VERSION, now) }
+      try {
+        const pack = await packument(name), last = state.records[name]?.accepted
+        plans[name] = pickVersion(pack, DSH_VERSION, now)
+        const was = last ? checkAccepted(last, pack) : 'ok'
+        if (was === 'changed') changed.push(`${name}@${last.version}`)
+        if (was === 'gone') plans[name].gone = true
+      }
       catch (error) { console.error(`${name}: ${error.message}`); plans[name] = null }
     }
   }))
+  if (changed.length) throw new Error(`these records in state.json do not match npm: ${changed.join(', ')}`)
   const unread = Object.values(plans).filter(p => !p).length
   if (unread > picks.picks.length * 0.2) throw new Error(`npm: ${unread} of ${picks.picks.length} packages could not be read; nothing written`)
   for (const [name, p] of Object.entries(plans)) {
     const last = state.records[name]?.accepted
     if (!p || p.reason || !last || last.version !== p.version) continue
-    // npm 上同一个版本的内容不会变；校验值对不上说明来源不对，不能继续
-    if (last.integrity !== p.integrity) throw new Error(`${name}@${p.version}: npm now reports ${p.integrity}, the catalog has ${last.integrity}`)
     if (last.dsh === DSH_VERSION && !rest.includes('--all')) p.unchanged = true
   }
   await writeFile(out, JSON.stringify({ dsh: DSH_VERSION, at: new Date(now).toISOString(), plans }, null, 1) + '\n')
@@ -93,6 +98,7 @@ async function review(planFile, out) {
   const only = flag('only')?.split(',')
   const [part, parts] = (flag('shard') ?? '1/1').split('/').map(Number)
   const names = picks.picks.map(p => p.name).filter(n => planned.plans[n]?.version && !planned.plans[n].unchanged && (!only || only.includes(n))).filter((_, i) => i % parts === part - 1)
+  if (!names.length) { await writeFile(out, JSON.stringify({ dsh: DSH_VERSION, results: {} }) + '\n'); return console.log('nothing to review in this part') }
   const work = join(repo, '.tmp', `market-${new Date().toISOString().replace(/[:.]/g, '-')}`)
   for (const d of ['home', 'dsh', 'xc', 'xd', 'xs', 'tmp', 'ws', 'data', 'page']) await mkdir(join(work, d), { recursive: true })
   const chrome = process.env.CHROME_EXE || ['/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync)
@@ -122,8 +128,11 @@ async function review(planFile, out) {
   const plugins = new PluginManager(paths, { main, bridgeDir, netHook: join(bridgeDir, 'trial-net-hook.mjs'), known: () => ({}), log: () => {}, restart: async () => {} })
   const browser = await chromium.launch({ executablePath: chrome, headless: true, env: browserEnv })
 
-  /** 装上以后真起一次，用无头浏览器打开 DSH 的网页：启动页自己收掉 = 打得开；「Failed to load plugins」= 打不开。 */
-  const openPage = async spec => {
+  /**
+   * 装上以后真起一次，用无头浏览器打开 DSH 的网页。启动页自己收掉、按钮不少于什么都没装时的一半（need）= 打得开；
+   * 「Failed to load plugins」、一直停在启动页、收掉以后没画出界面 = 打不开。
+   */
+  const openPage = async (spec, need = 1) => {
     const home = join(work, 'page', 'home')
     execFileSync('rm', ['-rf', home])
     await copyProfileTo(paths.home, home)
@@ -138,14 +147,16 @@ async function review(planFile, out) {
       const page = await context.newPage()
       await page.goto(sidecar.spaceUrl(), { waitUntil: 'domcontentloaded', timeout: PAGE_MS })
       const end = Date.now() + PAGE_MS
-      let seen = false
+      let seen = false, last = null
       while (Date.now() < end) {
-        const s = await page.evaluate(() => ({ boot: Boolean(document.querySelector('[data-dsh-boot]')), text: document.querySelector('[data-dsh-boot]')?.innerText ?? '', body: document.body.innerText.trim().length })).catch(() => null)
+        const s = await page.evaluate(() => ({ boot: Boolean(document.querySelector('[data-dsh-boot]')), text: document.querySelector('[data-dsh-boot]')?.innerText ?? '', buttons: document.querySelectorAll('button').length, body: document.body.innerText.replace(/\s+/g, ' ').trim().slice(0, 160) })).catch(() => null)
         if (s?.boot) seen = true
+        if (s) last = s
         if (s && /Failed to load plugins/.test(s.text)) return { state: 'failed', detail: s.text.replace(/\s+/g, ' ').trim().slice(0, 200) }
-        if (s && !s.boot && s.body > 0) return { state: 'ok', detail: '' }
+        if (s && !s.boot && s.buttons >= need) return { state: 'ok', detail: '', buttons: s.buttons }
         await new Promise(r => setTimeout(r, 300))
       }
+      if (last && !last.boot && last.body) return { state: 'failed', detail: `the interface did not come up: ${last.body}` }
       return { state: seen ? 'failed' : 'unknown', detail: seen ? `the start page was still up after ${PAGE_MS / 1000}s` : 'the page never showed anything' }
     } catch (error) { return { state: 'unknown', detail: String(error.message).replace(/token=[^\s&"']+/g, 'token=<redacted>').slice(0, 200) } }
     finally { await context.close().catch(() => {}); await sidecar.stop(2000) }
@@ -156,12 +167,14 @@ async function review(planFile, out) {
     // 先看什么都不装时打得开，打不开就是这台机器或这一版 DSH 的问题，后面的结果都不能信
     const control = await openPage(null)
     if (control.state !== 'ok') throw new Error(`the DSH page does not open even without any plugin: ${control.detail}`)
+    const need = Math.ceil(control.buttons / 2)
+    console.log(`the page without plugins has ${control.buttons} buttons`)
     for (const name of names) {
       const spec = `${name}@${planned.plans[name].version}`, t0 = Date.now()
       let report = null, page = null, judged = null
-      for (let i = 0; i < 2; i++) { // 没测成的再来一次：多半是网络
+      for (let i = 0; i < 2; i++) { // 没测成的再来一次
         report = await plugins.review(spec).catch(error => ({ verdict: 'failed', reasons: [error.message] }))
-        page = report.verdict === 'ok' ? await openPage(spec) : null
+        page = report.verdict === 'ok' ? await openPage(spec, need) : null
         judged = judge(report, page)
         if (judged.ok || judged.certain) break
       }

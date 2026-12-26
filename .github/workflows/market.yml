@@ -1,8 +1,8 @@
 name: market
 
 # DSH 插件目录（market/）：每周看一遍候选插件有没有能收的新版本，跑装前体检，有变化就开一个 PR，合并了才对用户生效。
-# review 会运行第三方插件的代码：只给只读权限、不给任何密钥，和写仓库的那一步分在不同的机器上，只交回一份 JSON。
-# 改到目录规则或候选的 PR 也跑一遍，结果留作构件，不写仓库。
+# review 会运行第三方插件的代码：只给只读权限、不给任何密钥，和写仓库的那一步分在不同的机器上，只交回一份 JSON。写仓库的那一步（propose）不装依赖、不跑脚本，PR 上不跑。
+# 改到目录规则、候选或收下的记录（state.json）的 PR 也跑一遍：记录和 npm 对不上就红；结果留作构件，不写仓库。
 
 on:
   schedule:
@@ -18,6 +18,7 @@ on:
       - '.github/workflows/market.yml'
       - 'market/picks.json'
       - 'market/*.mjs'
+      - 'market/state.json'
 
 permissions:
   contents: read
@@ -87,12 +88,10 @@ jobs:
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: write
-      pull-requests: write
-      actions: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -112,8 +111,24 @@ jobs:
             market/state.json
             market/index.json
             market/LIST.md
+
+  # 唯一能写仓库的一步：只搬 assemble 写好的三个文件，不装依赖、不跑仓库里的脚本
+  propose:
+    needs: assemble
+    if: ${{ !cancelled() && needs.assemble.result == 'success' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: market-catalog
+          path: market
       - name: Open a pull request with the new catalog
-        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
           BASE: ${{ github.ref_name }}

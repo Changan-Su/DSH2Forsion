@@ -1,7 +1,7 @@
 // 插件目录的规则（market/lib.mjs）：不联网、不跑插件。
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { buildIndex, dshRange, entryOf, judge, licenseOk, mergeOne, pickVersion, renderList, staticReason, writeRefusal } from '../market/lib.mjs'
+import { buildIndex, checkAccepted, dshRange, entryOf, judge, licenseOk, mergeOne, pickVersion, renderList, staticReason, writeRefusal } from '../market/lib.mjs'
 
 let n = 0
 const it = async (name, fn) => { await fn(); n++; console.log(`ok ${n} ${name}`) }
@@ -57,6 +57,19 @@ await it('merge: keeps the last accepted version when a source is unreadable, a 
   assert.equal(mergeOne(old, plan('1.0.0'), bad(true), DSH).accepted, null)
   assert.equal(mergeOne(old, plan('1.1.0'), bad(false), '0.4.0').accepted, null, 'a pass on another DSH version does not count')
   assert.equal(mergeOne(undefined, plan('1.0.0'), bad(true), DSH).left.reason, 'r')
+})
+await it('a listed version must still be what npm has: gone or deprecated ones are dropped, a record npm does not confirm is an error', () => {
+  const m = manifest('1.0.0'), npm = pack([m], '1.0.0', { '1.0.0': '2026-11-01' })
+  const plan = pickVersion(npm, DSH, NOW), { accepted } = mergeOne(undefined, plan, { judged: { ok: true, certain: true }, measured: {} }, DSH)
+  assert.equal(checkAccepted(accepted, npm), 'ok')
+  for (const over of [{ integrity: 'sha512-other' }, { license: 'ISC' }, { publishedAt: '2026-10-01T00:00:00.000Z' }]) assert.equal(checkAccepted({ ...accepted, ...over }, npm), 'changed', JSON.stringify(over))
+  assert.equal(checkAccepted({ ...accepted, version: '0.9.0' }, npm), 'gone')
+  assert.equal(checkAccepted(accepted, pack([{ ...m, deprecated: 'broken' }], '1.0.0', { '1.0.0': '2026-11-01' })), 'gone')
+  const prev = { accepted, left: null }
+  assert.equal(mergeOne(prev, { reason: 'r', gone: true }, null, DSH).accepted, null)
+  assert.equal(mergeOne(prev, { ...plan, version: '1.1.0', gone: true }, null, DSH).accepted, null, 'the next one is not reviewed yet')
+  assert.equal(mergeOne(prev, { ...plan, version: '1.1.0' }, null, DSH).accepted, accepted)
+  assert.ok(!('gone' in mergeOne(prev, { ...plan, version: '1.1.0', gone: true }, { judged: { ok: true, certain: true }, measured: {} }, DSH).accepted))
 })
 await it('an entry takes version, checksum and license from npm only, never from the machine that ran the plugin', () => {
   const e = entryOf({ version: '1.0.0', integrity: 'sha512-a', license: 'MIT' }, { version: '9.9.9', integrity: 'sha512-evil', license: 'X', tools: ['a', { b: 1 }], hosts: 'x', promptChars: 'many', at: 'nonsense' }, DSH)

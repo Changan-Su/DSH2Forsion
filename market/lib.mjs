@@ -84,18 +84,30 @@ export function judge(report, page) {
 }
 
 /**
+ * 上一份收下的那一版，npm 上还是不是原来那份：'ok'；'gone' = 撤了或被作者标了弃用；'changed' = 校验值、发布时间或许可对不上。
+ * npm 上同一个版本的内容不会变，对不上说明那条记录不是从 npm 来的。
+ */
+export function checkAccepted(accepted, packument) {
+  const m = packument?.versions?.[accepted.version]
+  if (!m || m.deprecated) return 'gone'
+  const same = m.dist?.integrity === accepted.integrity && m.license === accepted.license && Date.parse(packument.time?.[accepted.version] ?? '') === Date.parse(accepted.publishedAt)
+  return same ? 'ok' : 'changed'
+}
+
+/**
  * 把一个插件这次的结果并进上一份的记录。
  * - 过了 → 换成新的；
  * - 新版本没过、上一次收的是别的版本 → 留着上一次收的（换了 DSH 版本时上一次的不算数，见 stale）；
  * - 同一个版本这次确定不行 → 去掉；这次没测成 → 留着；
- * - 读不到来源（plan 为 null）→ 原样留着。
+ * - 读不到来源（plan 为 null）→ 原样留着；
+ * - 上一次收的那一版在 npm 上没了（plan.gone）→ 不留。
  * @param {{ accepted: any, left: any } | undefined} prev
  */
 export function mergeOne(prev, plan, result, dsh) {
-  const kept = prev?.accepted?.dsh === dsh ? prev.accepted : null
+  const kept = prev?.accepted?.dsh === dsh && !plan?.gone ? prev.accepted : null
   if (!plan) return prev ?? { accepted: null, left: { reason: '读不到 npm 上的信息', certain: false } }
   if (plan.reason) return { accepted: kept, left: { reason: plan.reason, certain: true } }
-  if (!result) return prev ?? { accepted: null, left: { version: plan.version, reason: '还没体检', certain: false } }
+  if (!result) return prev && !plan.gone ? prev : { accepted: null, left: { version: plan.version, reason: '还没体检', certain: false } }
   if (result.judged.ok) return { accepted: entryOf(plan, result.measured, dsh), left: null }
   const same = kept?.version === plan.version
   return { accepted: same && result.judged.certain ? null : kept, left: { version: plan.version, reason: result.judged.reason, certain: result.judged.certain } }
@@ -107,7 +119,7 @@ const strings = value => (Array.isArray(value) ? value : []).filter(x => typeof 
  * 它写的只当量到的数字用。
  */
 export function entryOf(plan, measured, dsh) {
-  const { unchanged, ...fromNpm } = plan
+  const { unchanged, gone, ...fromNpm } = plan
   return { ...fromNpm, dsh, reviewedAt: new Date(measured?.at ?? NaN).toString() === 'Invalid Date' ? null : measured.at,
     tools: strings(measured?.tools), promptChars: Number.isFinite(measured?.promptChars) ? Math.max(0, measured.promptChars) : 0, hosts: strings(measured?.hosts), builds: strings(measured?.builds) }
 }

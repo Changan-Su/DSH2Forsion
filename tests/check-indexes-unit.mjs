@@ -149,11 +149,14 @@ try {
 
   await it('an unreadable ledger means "unknown": nothing is added, withdrawn or turned on, and the file is left as it is', async () => {
     const w = await world({ urls: [MINE] })
-    for (const broken of ['', '{"version":9}', '{"version":1,"entries":{"x":1},"withdraw":[],"past":[],"discover":{}}']) {
+    const ledger = over => JSON.stringify({ version: 1, entries: {}, withdraw: [], past: [], discover: { seenOn: false, turnedOff: false }, ...over })
+    for (const broken of ['', '{"version":9}', '{"version":1,"entries":{"x":1},"withdraw":[],"past":[],"discover":{}}', ledger({ entries: [] }), ledger({ discover: { seenOn: 'yes', turnedOff: false } }),
+      ledger({ entries: { 'cat/main': { url: A, state: 'later' } } }), ledger({ entries: { 'cat/main': { url: 'file:///x', state: 'added' } } }), ledger({ withdraw: [MINE, 7] }), ledger({ past: 'x' })]) {
       await writeFile(join(w.paths.profileDir, LEDGER_FILE), broken)
       await w.restart()
       await w.engine.sync([item('cat', A)], true)
       assert.match(w.engine.status().error, /cannot read/)
+      assert.deepEqual([w.engine.status().count, w.engine.status().needsRestart], [0, false], 'no numbers from an earlier read')
       assert.deepEqual([w.urls, (await w.bundles()).includes(MARKET_BUNDLE), await readFile(join(w.paths.profileDir, LEDGER_FILE), 'utf8')], [[MINE], false, broken])
     }
   })
@@ -181,6 +184,53 @@ try {
     await w.engine.afterRestore()
     await w.start()
     assert.deepEqual([w.urls, (await w.bundles()).includes(MARKET_BUNDLE)], [[MINE, A], true])
+  })
+
+  await it('restoring a snapshot respects what the user did just before: Discover they had turned off stays off, an address they added back is theirs', async () => {
+    const w = await world({ bundle: true })
+    await w.start()
+    await w.engine.sync([item('cat', A), item('old', B)], true)
+    await w.engine.sync([item('cat', A)], true)
+    w.urls.push(B) // 拓展撤掉以后，用户自己又加了同一个地址
+    await w.restart()
+    await w.bundles((await w.bundles()).filter(b => b !== MARKET_BUNDLE)) // DSH 还开着时在插件页关掉的
+    await w.engine.beforeRestore()
+    w.stop() // 快照里「发现」页也是关着的
+    await w.engine.afterRestore()
+    await w.start()
+    assert.equal((await w.bundles()).includes(MARKET_BUNDLE), false)
+    await w.bundles([...await w.bundles(), MARKET_BUNDLE])
+    await w.restart()
+    assert.deepEqual(w.urls, [A, B])
+    // 一个拓展都不剩时也一样
+    await w.engine.sync([], true); await w.engine.sync([item('cat', A)], true); await w.engine.sync([], true)
+    w.urls.push(A)
+    await w.restart()
+    await w.engine.beforeRestore(); w.stop(); await w.engine.afterRestore(); await w.start()
+    assert.deepEqual(w.urls, [B, A])
+  })
+
+  await it('more entries than the limit: the extra ones are not taken, and nothing is withdrawn on that report', async () => {
+    const w = await world({ bundle: true })
+    await w.start()
+    await w.engine.sync([item('cat', A)], true)
+    const many = Array.from({ length: 32 }, (_, i) => item(`x${i}`, B))
+    const s = await w.engine.sync([...many, item('cat', A)], true)
+    assert.deepEqual([w.urls, s.rejected.length], [[A, B], 1])
+  })
+
+  await it('the ledger cannot be written: nothing is sent to DSH and the status keeps the last saved numbers', async () => {
+    const w = await world({ bundle: true })
+    await w.start()
+    await w.engine.sync([item('cat', A)], true)
+    await mkdir(join(w.paths.profileDir, `${LEDGER_FILE}.tmp`))
+    await assert.rejects(w.engine.sync([item('cat', A), item('two', B)], true), /EISDIR|EPERM|EACCES/)
+    assert.deepEqual([w.urls, w.posts.length, w.engine.status().count], [[A], 1, 1])
+  })
+
+  await it('names from an add-on are cut to one short line before they reach the log', () => {
+    const [line] = readItems([{ addonId: `a\nb${'x'.repeat(500)}`, id: 'i', value: {} }]).rejected
+    assert.ok(!/[\n\r]/.test(line) && line.length < 200, line)
   })
 
   await it('someone else\'s profile is left alone', async () => {

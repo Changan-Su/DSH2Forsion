@@ -81,8 +81,9 @@ export function createPlugin() {
           throw new Error(incompatible.reason)
         }
         incompatible = null
-        void indexes.afterStart().catch(error => log(`plugin indexes: ${error.message}`))
         await plugins.saveLastGood().catch(error => log(`save last good failed: ${error.message}`))
+        // 排在快照后面：DSH 存目录地址时写的就是快照要拷的那份组合
+        void indexes.afterStart().catch(error => log(`plugin indexes: ${error.message}`))
         await tools.refresh()
         if (disposed) return
         tools.startPolling()
@@ -103,7 +104,7 @@ export function createPlugin() {
         if (!disposed) await start().catch(error => log(`restart failed: ${error.message}`))
       }
       const indexes = new PluginIndexes(paths, { sidecar, log })
-      const plugins = new PluginManager(paths, { main: sidecar, bridgeDir, netHook, known, log, restart, restored: () => indexes.afterRestore() })
+      const plugins = new PluginManager(paths, { main: sidecar, bridgeDir, netHook, known, log, restart, restoring: () => indexes.beforeRestore(), restored: () => indexes.afterRestore() })
 
       // 工作台里装插件：桥把安装停住 → 这里体检 → 界面问用户 → 回桥放行 / 拒绝
       const reviews = {

@@ -240,12 +240,13 @@ async function ensureFusedProfile(paths, { log = () => {
 
 // src/engine/indexes.mjs
 import { existsSync as existsSync3 } from "node:fs";
-import { readFile as readFile3, rename, writeFile as writeFile3 } from "node:fs/promises";
+import { open, readFile as readFile3, rename } from "node:fs/promises";
 import { join as join3 } from "node:path";
 var LEDGER_FILE = ".dsh2forsion-indexes.json";
 var MAX_ITEMS = 32;
 var MAX_PAST = 64;
 var LIVE_WAIT_MS = 1e4;
+var STATES = ["pending", "adding", "added", "present", "removed"];
 var emptyLedger = () => ({ version: 1, entries: {}, withdraw: [], past: [], discover: { seenOn: false, turnedOff: false } });
 function indexUrl(value) {
   if (typeof value !== "string" || value.length > 2048) return null;
@@ -257,13 +258,14 @@ function indexUrl(value) {
     return null;
   }
 }
+var label = (value) => String(value ?? "?").replace(/[\x00-\x1f\x7f]/g, " ").slice(0, 64);
 function readItems(items) {
   if (!Array.isArray(items)) throw new Error("items must be an array");
   const out = /* @__PURE__ */ new Map(), rejected = [];
   for (const item of items.slice(0, MAX_ITEMS)) {
     const url = indexUrl(item?.value?.url);
     if (typeof item?.addonId !== "string" || !item.addonId || typeof item.id !== "string" || !item.id || !url) {
-      rejected.push(`${item?.addonId ?? "?"}/${item?.id ?? "?"}: needs a plain https address`);
+      rejected.push(`${label(item?.addonId)}/${label(item?.id)}: needs an id and a plain https address (http only on this computer)`);
       continue;
     }
     out.set(`${item.addonId}/${item.id}`, url);
@@ -335,7 +337,18 @@ function planDiscover(before, on) {
   const wanted = Object.values(ledger.entries).some((e) => e.state !== "removed");
   return { ledger, enable: !on && !d.turnedOff && wanted };
 }
-var isLedger = (l) => l?.version === 1 && l.entries && typeof l.entries === "object" && Array.isArray(l.withdraw) && Array.isArray(l.past) && l.discover && typeof l.discover === "object" && Object.values(l.entries).every((e) => typeof e?.url === "string" && typeof e.state === "string");
+var isUrls = (list) => Array.isArray(list) && list.every((u) => indexUrl(u) !== null);
+var isLedger = (l) => l?.version === 1 && l.entries !== null && typeof l.entries === "object" && !Array.isArray(l.entries) && isUrls(l.withdraw) && isUrls(l.past) && typeof l.discover?.seenOn === "boolean" && typeof l.discover.turnedOff === "boolean" && Object.values(l.entries).every((e) => indexUrl(e?.url) !== null && STATES.includes(e.state));
+async function replaceFile(file, text) {
+  const handle = await open(`${file}.tmp`, "w");
+  try {
+    await handle.writeFile(text);
+    await handle.sync();
+  } finally {
+    await handle.close();
+  }
+  await rename(`${file}.tmp`, file);
+}
 var PluginIndexes = class {
   /** @param {any} paths @param {{ sidecar: any, log: (line: string) => void }} deps */
   constructor(paths, { sidecar, log }) {
@@ -367,10 +380,8 @@ var PluginIndexes = class {
     return ledger;
   }
   async save(ledger) {
+    await replaceFile(this.file(), JSON.stringify(ledger, null, 2) + "\n");
     this.ledger = ledger;
-    const file = this.file();
-    await writeFile3(`${file}.tmp`, JSON.stringify(ledger, null, 2) + "\n");
-    await rename(`${file}.tmp`, file);
   }
   /** 读出账本来做一件事；读不懂就什么都不做，把原因留在 error 里。 */
   async withLedger(fn) {
@@ -379,6 +390,7 @@ var PluginIndexes = class {
       ledger = await this.load();
     } catch (error) {
       this.error = `cannot read ${this.file()}: ${error.message}`;
+      this.ledger = emptyLedger();
       this.log(`plugin indexes: ${this.error}`);
       return null;
     }
@@ -391,7 +403,7 @@ var PluginIndexes = class {
     const read = readItems(items);
     this.rejected = read.rejected;
     for (const line of read.rejected) this.log(`plugin indexes: skipped ${line}`);
-    this.wanted = { items: read.items, complete: complete === true };
+    this.wanted = { items: read.items, complete: complete === true && items.length <= MAX_ITEMS };
     return this.exclusive(async () => {
       if (this.owned()) await this.withLedger(async (before) => {
         const next = applyItems(before, this.wanted.items, this.wanted.complete);
@@ -414,8 +426,7 @@ var PluginIndexes = class {
       const { ledger, enable } = planDiscover(merged, bundles.includes(MARKET_BUNDLE));
       if (enable && existsSync3(join3(this.paths.runtimeDir, "node_modules", MARKET_BUNDLE, "package.json"))) {
         pkg.dsh.profile.bundles = [...bundles, MARKET_BUNDLE];
-        await writeFile3(`${pkgFile}.tmp`, JSON.stringify(pkg, null, 2) + "\n");
-        await rename(`${pkgFile}.tmp`, pkgFile);
+        await replaceFile(pkgFile, JSON.stringify(pkg, null, 2) + "\n");
         ledger.discover.seenOn = true;
         this.log("plugin indexes: turned on the Discover tab in the forsion profile");
       }
@@ -427,6 +438,14 @@ var PluginIndexes = class {
   afterStart() {
     return this.exclusive(() => this.withLedger((ledger) => this.reconcile(ledger, this.expected ? LIVE_WAIT_MS : 0)));
   }
+  /** 组合要从快照还原之前：「发现」页此刻要是被用户关了，先记下来，还原以后就看不出来了。 */
+  beforeRestore() {
+    return this.exclusive(async () => {
+      if (!this.owned()) return;
+      const bundles = JSON.parse(await readFile3(join3(this.paths.profileDir, "package.json"), "utf8"))?.dsh?.profile?.bundles;
+      if (Array.isArray(bundles)) await this.withLedger((ledger) => this.save(planDiscover(ledger, bundles.includes(MARKET_BUNDLE)).ledger));
+    });
+  }
   /** 组合从快照还原之后、重启 DSH 之前。 */
   afterRestore() {
     return this.exclusive(async () => {
@@ -434,7 +453,7 @@ var PluginIndexes = class {
     });
   }
   async reconcile(before, waitMs = 0) {
-    if (!Object.keys(before.entries).length && !before.withdraw.length) return;
+    if (!Object.keys(before.entries).length && !before.withdraw.length && !before.past.length) return;
     for (const end = Date.now() + waitMs; ; ) {
       this.live = await this.sidecar.bridge("/indexes");
       if (this.live.available || Date.now() >= end || this.sidecar.state !== "running") break;
@@ -517,12 +536,12 @@ function layout(root, platform = process.platform, { dshHome = join4(root, "home
 
 // src/engine/plugins.mjs
 import { existsSync as existsSync5 } from "node:fs";
-import { cp as cp2, mkdir as mkdir4, readFile as readFile5, readdir as readdir3, rm as rm2, writeFile as writeFile5 } from "node:fs/promises";
+import { cp as cp2, mkdir as mkdir4, readFile as readFile5, readdir as readdir3, rm as rm2, writeFile as writeFile4 } from "node:fs/promises";
 import { join as join7 } from "node:path";
 
 // src/engine/profile.mjs
 import { existsSync as existsSync4, readFileSync as readFileSync2 } from "node:fs";
-import { cp, mkdir as mkdir3, readdir as readdir2, readFile as readFile4, rm, stat, writeFile as writeFile4 } from "node:fs/promises";
+import { cp, mkdir as mkdir3, readdir as readdir2, readFile as readFile4, rm, stat, writeFile as writeFile3 } from "node:fs/promises";
 import { isAbsolute, join as join5, relative, resolve } from "node:path";
 
 // src/engine/env.mjs
@@ -748,7 +767,7 @@ function relocateLock(text, fromDir, toDir) {
 async function copyProfileTo(fromHome, toHome) {
   await copyProfileFiles(profileDir(fromHome), profileDir(toHome));
   const lock = join5(profileDir(toHome), "pnpm-lock.yaml");
-  if (existsSync4(lock)) await writeFile4(lock, relocateLock(await readFile4(lock, "utf8"), profileDir(fromHome), profileDir(toHome)));
+  if (existsSync4(lock)) await writeFile3(lock, relocateLock(await readFile4(lock, "utf8"), profileDir(fromHome), profileDir(toHome)));
 }
 async function newestBackup(backupsDir) {
   let entries = [];
@@ -789,11 +808,11 @@ var Sidecar = class {
    * @param {{ home?: string, onState?: (s: any) => void, label?: string, cwd?: string, preload?: string, extraEnv?: Record<string,string> }} [opts]
    */
   constructor(paths, { home = paths.home, onState = () => {
-  }, label = "main", cwd, preload, extraEnv } = {}) {
+  }, label: label2 = "main", cwd, preload, extraEnv } = {}) {
     this.paths = paths;
     this.home = home;
     this.onState = onState;
-    this.label = label;
+    this.label = label2;
     this.cwd = cwd ?? home;
     this.preload = preload;
     this.extraEnv = extraEnv ?? {};
@@ -1231,11 +1250,11 @@ var PluginManager = class {
     return existsSync5(join7(profileDir(this.paths.home), FUSION_MARKER));
   }
   /** 插件操作一次只做一件。停用以后不再接新活。 */
-  exclusive(label, fn) {
+  exclusive(label2, fn) {
     if (this.disposed) return Promise.reject(new Error("DSH2Forsion is being turned off"));
     const job = this.queue.then(async () => {
       if (this.disposed) throw new Error("DSH2Forsion is being turned off");
-      this.busy = label;
+      this.busy = label2;
       try {
         return await fn();
       } finally {
@@ -1360,11 +1379,11 @@ var PluginManager = class {
     return report;
   }
   /** 在体检目录里起一次组合，量工具、提示词分节和外连主机；起不来也返回（ready=false）。 */
-  async measure(trial, label) {
+  async measure(trial, label2) {
     if (this.disposed) return { ready: false, tools: [], sections: [], lines: [], hosts: [], deps: [] };
-    const netFile = join7(trial, `net-${label}.txt`);
-    await writeFile5(netFile, "");
-    const probe = new Sidecar(this.paths, { home: trial, label: `trial-${label}`, cwd: trial, preload: this.deps.netHook, extraEnv: { DSH2FORSION_TRIAL_NET: netFile } });
+    const netFile = join7(trial, `net-${label2}.txt`);
+    await writeFile4(netFile, "");
+    const probe = new Sidecar(this.paths, { home: trial, label: `trial-${label2}`, cwd: trial, preload: this.deps.netHook, extraEnv: { DSH2FORSION_TRIAL_NET: netFile } });
     this.probe = probe;
     let ready = false, tools = [], sections = [];
     try {
@@ -1424,9 +1443,9 @@ var PluginManager = class {
   async saveLastGood() {
     const dir = join7(this.paths.backups, LAST_GOOD);
     await copyProfileFiles(profileDir(this.paths.home), join7(dir, "profile"));
-    await writeFile5(join7(dir, "label.txt"), `last good start ${(/* @__PURE__ */ new Date()).toISOString()}
+    await writeFile4(join7(dir, "label.txt"), `last good start ${(/* @__PURE__ */ new Date()).toISOString()}
 `);
-    await writeFile5(join7(dir, HOME_FILE), this.paths.home);
+    await writeFile4(join7(dir, HOME_FILE), this.paths.home);
   }
   /** 快照只还原回建它的那份 DSH 目录（换过 DSH_HOME、或 v0.1 私有目录留下的快照都不认）。 */
   async sameHome(dir) {
@@ -1447,14 +1466,14 @@ var PluginManager = class {
       return { status: "restored" };
     });
   }
-  async snapshot(label, prefix = "") {
+  async snapshot(label2, prefix = "") {
     const stamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-");
     const dir = join7(this.paths.backups, `${prefix}${stamp}`);
     await mkdir4(dir, { recursive: true });
     await copyProfileFiles(profileDir(this.paths.home), join7(dir, "profile"));
-    await writeFile5(join7(dir, "label.txt"), `${label}
+    await writeFile4(join7(dir, "label.txt"), `${label2}
 `);
-    await writeFile5(join7(dir, HOME_FILE), this.paths.home);
+    await writeFile4(join7(dir, HOME_FILE), this.paths.home);
     return dir;
   }
   async restore(dir) {
@@ -1462,6 +1481,7 @@ var PluginManager = class {
       this.deps.log("restore refused: profile not ours or snapshot from another DSH folder");
       return false;
     }
+    await this.deps.restoring?.().catch((error) => this.deps.log(`before restore: ${error.message}`));
     await copyProfileFiles(join7(dir, "profile"), profileDir(this.paths.home));
     await this.deps.restored?.().catch((error) => this.deps.log(`after restore: ${error.message}`));
     const r = await dsh(this.paths, this.paths.home, ["plugin", "--profile", PROFILE, "install", "--ignore-scripts"], { log: this.deps.log });
@@ -1473,7 +1493,7 @@ var PluginManager = class {
 // src/engine/runtime.mjs
 import { createHash as createHash2 } from "node:crypto";
 import { createReadStream, existsSync as existsSync6, readFileSync as readFileSync3 } from "node:fs";
-import { mkdir as mkdir5, readFile as readFile6, rm as rm3, writeFile as writeFile6, rename as rename2 } from "node:fs/promises";
+import { mkdir as mkdir5, readFile as readFile6, rm as rm3, writeFile as writeFile5, rename as rename2 } from "node:fs/promises";
 import { join as join8 } from "node:path";
 function runtimeInstalled(paths) {
   try {
@@ -1506,7 +1526,7 @@ async function download(url, file, signal) {
   }
   const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`GET ${url} \u2192 ${res.status}`);
-  await writeFile6(file, Buffer.from(await res.arrayBuffer()));
+  await writeFile5(file, Buffer.from(await res.arrayBuffer()));
 }
 function tarBin() {
   if (process.platform !== "win32") return "tar";
@@ -1568,8 +1588,8 @@ async function installDsh(paths, { source, log, signal, files }) {
   const lock = files ? Buffer.from(files.lock) : await readFile6(new URL("../runtime/package-lock.json", import.meta.url));
   signal?.throwIfAborted();
   await rm3(paths.runtimeMarker, { force: true });
-  await writeFile6(join8(paths.runtimeDir, "package.json"), manifest);
-  await writeFile6(join8(paths.runtimeDir, "package-lock.json"), lock);
+  await writeFile5(join8(paths.runtimeDir, "package.json"), manifest);
+  await writeFile5(join8(paths.runtimeDir, "package-lock.json"), lock);
   let lastError;
   for (const which of sources(source)) {
     signal?.throwIfAborted();
@@ -1607,7 +1627,7 @@ async function installRuntime(paths, { source = "auto", log = () => {
   await installNode(paths, { source, log, signal });
   const { registry, lockSha256 } = await installDsh(paths, { source, log, signal, files });
   signal?.throwIfAborted();
-  await writeFile6(paths.runtimeMarker, JSON.stringify({ dsh: paths.dshVersion ?? DSH_VERSION, node: NODE_VERSION, pnpm: PNPM_VERSION, registry, lockSha256, at: (/* @__PURE__ */ new Date()).toISOString() }) + "\n");
+  await writeFile5(paths.runtimeMarker, JSON.stringify({ dsh: paths.dshVersion ?? DSH_VERSION, node: NODE_VERSION, pnpm: PNPM_VERSION, registry, lockSha256, at: (/* @__PURE__ */ new Date()).toISOString() }) + "\n");
   await rm3(join8(paths.cache, "npm"), { recursive: true, force: true }).catch(() => {
   });
   log("runtime ready");
@@ -1862,8 +1882,8 @@ function createPlugin() {
           throw new Error(incompatible.reason);
         }
         incompatible = null;
-        void indexes.afterStart().catch((error) => log(`plugin indexes: ${error.message}`));
         await plugins.saveLastGood().catch((error) => log(`save last good failed: ${error.message}`));
+        void indexes.afterStart().catch((error) => log(`plugin indexes: ${error.message}`));
         await tools.refresh();
         if (disposed) return;
         tools.startPolling();
@@ -1892,7 +1912,7 @@ function createPlugin() {
         if (!disposed) await start().catch((error) => log(`restart failed: ${error.message}`));
       };
       const indexes = new PluginIndexes(paths, { sidecar, log });
-      const plugins = new PluginManager(paths, { main: sidecar, bridgeDir, netHook, known, log, restart, restored: () => indexes.afterRestore() });
+      const plugins = new PluginManager(paths, { main: sidecar, bridgeDir, netHook, known, log, restart, restoring: () => indexes.beforeRestore(), restored: () => indexes.afterRestore() });
       const reviews = {
         items: /* @__PURE__ */ new Map(),
         timer: null,

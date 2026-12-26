@@ -1,7 +1,7 @@
 // 插件目录（DSH 自带「发现」页的自定义插件索引）的登记和撤销：Forsion 里叠在本插件上的拓展经拓展位置 plugin-indexes 交来目录地址，
 // 界面半身把整份名单报到这里，这里负责把它们加进 DSH、拓展停用后撤掉。
 //
-// 不变量（改这里先对一遍）：
+// 不变量：
 //  1. 只撤自己加进去的。加之前就在 DSH 里的地址是用户的，拓展走了也不动。
 //  2. 用户在 DSH 里删掉的地址不再加回去；用户关掉的「发现」页不再替他打开。拓展停用再启用算重新来过（只对地址，不对「发现」页）。
 //  3. 地址只经 DSH 自己的服务改（桥调 pluginMarket.setIndexes），不写 cordis.patch.yml。「发现」页那个 bundle 只在 DSH 没起来时、
@@ -12,7 +12,7 @@
 //
 // 账本放在组合目录里：组合删了它也跟着没，换一份 DSH 目录就是另一本。
 import { existsSync } from 'node:fs'
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { open, readFile, rename } from 'node:fs/promises'
 import { join } from 'node:path'
 import { FUSION_MARKER, MARKET_BUNDLE } from './constants.mjs'
 
@@ -20,6 +20,8 @@ export const LEDGER_FILE = '.dsh2forsion-indexes.json'
 const MAX_ITEMS = 32
 const MAX_PAST = 64
 const LIVE_WAIT_MS = 10_000
+
+const STATES = ['pending', 'adding', 'added', 'present', 'removed']
 
 export const emptyLedger = () => ({ version: 1, entries: {}, withdraw: [], past: [], discover: { seenOn: false, turnedOff: false } })
 
@@ -36,13 +38,16 @@ export function indexUrl(value) {
   } catch { return null }
 }
 
+/** 进日志的名字：拓展写什么都有可能，只留一行、不超过 64 个字。 */
+const label = value => String(value ?? '?').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 64)
+
 /** 界面半身报来的名单 → Map<键, 地址>。写得不对的那几条丢掉、说明原因，不连累别的。 */
 export function readItems(items) {
   if (!Array.isArray(items)) throw new Error('items must be an array')
   const out = new Map(), rejected = []
   for (const item of items.slice(0, MAX_ITEMS)) {
     const url = indexUrl(item?.value?.url)
-    if (typeof item?.addonId !== 'string' || !item.addonId || typeof item.id !== 'string' || !item.id || !url) { rejected.push(`${item?.addonId ?? '?'}/${item?.id ?? '?'}: needs a plain https address`); continue }
+    if (typeof item?.addonId !== 'string' || !item.addonId || typeof item.id !== 'string' || !item.id || !url) { rejected.push(`${label(item?.addonId)}/${label(item?.id)}: needs an id and a plain https address (http only on this computer)`); continue }
     out.set(`${item.addonId}/${item.id}`, url)
   }
   if (items.length > MAX_ITEMS) rejected.push(`only the first ${MAX_ITEMS} entries are used`)
@@ -124,8 +129,17 @@ export function planDiscover(before, on) {
   return { ledger, enable: !on && !d.turnedOff && wanted }
 }
 
-const isLedger = l => l?.version === 1 && l.entries && typeof l.entries === 'object' && Array.isArray(l.withdraw) && Array.isArray(l.past) && l.discover && typeof l.discover === 'object'
-  && Object.values(l.entries).every(e => typeof e?.url === 'string' && typeof e.state === 'string')
+const isUrls = list => Array.isArray(list) && list.every(u => indexUrl(u) !== null)
+const isLedger = l => l?.version === 1 && l.entries !== null && typeof l.entries === 'object' && !Array.isArray(l.entries) && isUrls(l.withdraw) && isUrls(l.past)
+  && typeof l.discover?.seenOn === 'boolean' && typeof l.discover.turnedOff === 'boolean'
+  && Object.values(l.entries).every(e => indexUrl(e?.url) !== null && STATES.includes(e.state))
+
+/** 写临时文件、刷到盘上、再改名：中途断电留下的是旧的那份，不是一个空文件。 */
+async function replaceFile(file, text) {
+  const handle = await open(`${file}.tmp`, 'w')
+  try { await handle.writeFile(text); await handle.sync() } finally { await handle.close() }
+  await rename(`${file}.tmp`, file)
+}
 
 export class PluginIndexes {
   /** @param {any} paths @param {{ sidecar: any, log: (line: string) => void }} deps */
@@ -151,10 +165,8 @@ export class PluginIndexes {
     return ledger
   }
   async save(ledger) {
+    await replaceFile(this.file(), JSON.stringify(ledger, null, 2) + '\n')
     this.ledger = ledger
-    const file = this.file()
-    await writeFile(`${file}.tmp`, JSON.stringify(ledger, null, 2) + '\n')
-    await rename(`${file}.tmp`, file)
   }
 
   /** 读出账本来做一件事；读不懂就什么都不做，把原因留在 error 里。 */
@@ -162,6 +174,7 @@ export class PluginIndexes {
     let ledger
     try { ledger = await this.load() } catch (error) {
       this.error = `cannot read ${this.file()}: ${error.message}`
+      this.ledger = emptyLedger() // 只影响给界面看的状态：上一份组合的数字不能接着报
       this.log(`plugin indexes: ${this.error}`)
       return null
     }
@@ -175,7 +188,8 @@ export class PluginIndexes {
     const read = readItems(items)
     this.rejected = read.rejected
     for (const line of read.rejected) this.log(`plugin indexes: skipped ${line}`)
-    this.wanted = { items: read.items, complete: complete === true }
+    // 超出上限没收下的那几条不是走了：这时名单不算齐，只加不撤
+    this.wanted = { items: read.items, complete: complete === true && items.length <= MAX_ITEMS }
     return this.exclusive(async () => {
       if (this.owned()) await this.withLedger(async before => {
         const next = applyItems(before, this.wanted.items, this.wanted.complete)
@@ -200,8 +214,7 @@ export class PluginIndexes {
       if (enable && existsSync(join(this.paths.runtimeDir, 'node_modules', MARKET_BUNDLE, 'package.json'))) {
         // 先写组合再记账：中途断了，下次看到它开着，照样记成开过
         pkg.dsh.profile.bundles = [...bundles, MARKET_BUNDLE]
-        await writeFile(`${pkgFile}.tmp`, JSON.stringify(pkg, null, 2) + '\n')
-        await rename(`${pkgFile}.tmp`, pkgFile)
+        await replaceFile(pkgFile, JSON.stringify(pkg, null, 2) + '\n')
         ledger.discover.seenOn = true
         this.log('plugin indexes: turned on the Discover tab in the forsion profile')
       }
@@ -215,13 +228,23 @@ export class PluginIndexes {
     return this.exclusive(() => this.withLedger(ledger => this.reconcile(ledger, this.expected ? LIVE_WAIT_MS : 0)))
   }
 
+  /** 组合要从快照还原之前：「发现」页此刻要是被用户关了，先记下来，还原以后就看不出来了。 */
+  beforeRestore() {
+    return this.exclusive(async () => {
+      if (!this.owned()) return
+      const bundles = JSON.parse(await readFile(join(this.paths.profileDir, 'package.json'), 'utf8'))?.dsh?.profile?.bundles
+      if (Array.isArray(bundles)) await this.withLedger(ledger => this.save(planDiscover(ledger, bundles.includes(MARKET_BUNDLE)).ledger))
+    })
+  }
+
   /** 组合从快照还原之后、重启 DSH 之前。 */
   afterRestore() {
     return this.exclusive(async () => { if (this.owned()) await this.withLedger(ledger => this.save(restored(ledger))) })
   }
 
   async reconcile(before, waitMs = 0) {
-    if (!Object.keys(before.entries).length && !before.withdraw.length) return
+    // 撤过的地址（past）也要对：用户后来自己加回来的，从此是他的，回滚时不能再撤
+    if (!Object.keys(before.entries).length && !before.withdraw.length && !before.past.length) return
     for (const end = Date.now() + waitMs; ;) {
       this.live = await this.sidecar.bridge('/indexes')
       if (this.live.available || Date.now() >= end || this.sidecar.state !== 'running') break
