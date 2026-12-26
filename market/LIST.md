@@ -50,7 +50,7 @@
 |---|---|---|---|---|---|---|
 | [Git Bar](https://www.npmjs.com/package/dsh-git-bar/v/1.33.0) `1.33.0` | 看分支和改动、提交图、逐文件对比 | 工作台里看 Git | 0 | 0 | 无 | MIT |
 | [LSP Actions](https://www.npmjs.com/package/dsh-lsp-actions/v/0.5.38) `0.5.38` | 让 AI 用语言服务查错、格式化、重命名、跳转 | 改代码前先查错，少猜 | 5 | 0 | 无 | Apache-2.0 |
-| [IDE Code](https://www.npmjs.com/package/dsh-ide-code/v/1.18.5) `1.18.5` | 把主面板变成代码编辑器：文件树、Git、终端 | 想在工作台里直接写代码的人 | 0 | 0 | 无 | MIT |
+| [IDE Code](https://www.npmjs.com/package/dsh-ide-code/v/1.19.0) `1.19.0` | 把主面板变成代码编辑器：文件树、Git、终端 | 想在工作台里直接写代码的人 | 0 | 0 | 无 | MIT |
 | [Locator](https://www.npmjs.com/package/dsh-locator/v/0.24.9) `0.24.9` | 整个硬盘按名字秒找文件，不用装 Everything | 文件多的电脑找得快 | 5 | 0 | 无 | Apache-2.0 |
 | [SQL](https://www.npmjs.com/package/dsh-sql/v/0.9.6) `0.9.6` | 查 SQLite、MySQL、PostgreSQL，写操作先问你 | 查库限流，写库要批准 | 6 | 0 | 无 | MIT |
 | [Local AI](https://www.npmjs.com/package/dsh-local-ai/v/0.2.45) `0.2.45` | 管理和使用本机的 Ollama 模型，不行时退回云端 | 想用本机模型的人 | 5 | 0 | 无 | Apache-2.0 |
