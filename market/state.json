@@ -828,9 +828,9 @@
   },
   "dsh-ide-code": {
    "accepted": {
-    "version": "1.18.5",
-    "integrity": "sha512-L7T120K9cgfW04c7g/KPYDEmDc1ip+DqB3bjJcs/leDrSdgGirw7hlxFvE5Qhh7Pky87zpwp88gxRzNwMcyPng==",
-    "publishedAt": "2026-12-21T15:09:01.521Z",
+    "version": "1.19.0",
+    "integrity": "sha512-XAnpYSh/dNQc2kMvU/0BGj0cX4ee3eZtWdRtuP1mLxIVHg5HlovucpISPKR2HMWxzIjNCnSeTlrmh8G3hkjlAQ==",
+    "publishedAt": "2026-12-23T01:01:49.596Z",
     "license": "MIT",
     "range": ">=0.3.0-rc.1",
     "homepage": "https://github.com/learnerssl/dsh-ide-code#readme",
@@ -838,7 +838,7 @@
     "directory": null,
     "author": "shensilu",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:26:15.483Z",
+    "reviewedAt": "2026-12-26T01:24:10.503Z",
     "tools": [],
     "promptChars": 0,
     "hosts": [],

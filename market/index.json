@@ -896,19 +896,19 @@
     ]
    },
    "dist-tags": {
-    "latest": "1.18.5"
+    "latest": "1.19.0"
    },
    "versions": [
     {
-     "version": "1.18.5",
-     "publishTimestamp": 1797865741,
+     "version": "1.19.0",
+     "publishTimestamp": 1797987709,
      "source": {
       "type": "npm"
      },
      "engines": {
       "dsh": ">=0.3.0-rc.1"
      },
-     "integrity": "sha512-L7T120K9cgfW04c7g/KPYDEmDc1ip+DqB3bjJcs/leDrSdgGirw7hlxFvE5Qhh7Pky87zpwp88gxRzNwMcyPng=="
+     "integrity": "sha512-XAnpYSh/dNQc2kMvU/0BGj0cX4ee3eZtWdRtuP1mLxIVHg5HlovucpISPKR2HMWxzIjNCnSeTlrmh8G3hkjlAQ=="
     }
    ]
   },
