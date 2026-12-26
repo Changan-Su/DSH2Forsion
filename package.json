@@ -1,10 +1,17 @@
 {
   "name": "dsh2forsion",
   "version": "0.5.0",
-  "private": true,
   "description": "Adapt DeepSeek Harness agent capabilities to Tangu and WebUI contributions to Forsion",
   "type": "module",
   "license": "MIT",
+  "author": "Changan-Su",
+  "homepage": "https://github.com/Changan-Su/DSH2Forsion#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Changan-Su/DSH2Forsion.git"
+  },
+  "keywords": ["forsion", "forsion-plugin", "deepseek-harness", "dsh"],
+  "files": ["plugin", "CHANGELOG.md"],
   "scripts": {
     "build": "node build.mjs",
     "check": "node tests/check-unit.mjs && node tests/check-fusion-unit.mjs && node tests/check-approvals-unit.mjs && node tests/check-bridge.mjs && node tests/check-skills.mjs && node tests/check-session-scope.mjs && node tests/check-models.mjs && node tests/check-native-execution.mjs && node tests/check-native-client.mjs && node tests/check-renderer.mjs && node tests/check-build.mjs && node tests/check-market-unit.mjs && node market/build.mjs render --check && node tests/check-indexes-unit.mjs && node tests/check-addon-unit.mjs && npm run check:runtime-lock",
