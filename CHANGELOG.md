@@ -5,11 +5,12 @@
 - **拓展点 `plugin-indexes`**：别的插件可以往 DSH「发现」页登记插件目录。头一次登记要重启 DSH 才看得到「发现」页，Harness 卡上会提示，不会自己重启；之后登记和撤销当场生效。停用拓展只撤它自己加的那条，用户自己加的目录不动；用户关掉「发现」页以后，不再替他打开。
 - **DSH 插件目录**（`market/`）：60 个插件，都在钉死的 DSH 上装过、起过，过了装前体检。每周自动看一遍有没有新版本，变化走 PR。
 - **拓展「DSH 插件精选」**（`addons/dsh-catalog/`）：把上面那份目录登记进「发现」页。单独打包，不随 DSH2Forsion 装上。
-- **跟版通道开了**：npm `latest` 自检过就发到 Release `dsh-channel`，打开了「跟版」的用户从那里更新；写 Release 的那一步和跑自检的机器分开。
+- **跟版通道开了**：npm `latest` 比随包的新、又自检过，就发到 Release `dsh-channel`，选了「跟版」的用户从那里更新；写 Release 的那一步和跑自检的机器分开。
+- 更新通道选「固定」时，「检查新版」只告诉你有没有新版，不再直接装上并重启 DSH。
 - 第一个发布到 npm 和 Forsion 商店的版本。
 - 桥 0.5.0。
 - New extension point `plugin-indexes`: add-ons register catalogs for DSH's Discover page. The first one needs a DSH restart, which the Harness card asks for; later changes apply at once. Turning an add-on off withdraws only its own entry; a Discover page the user switched off stays off. The repository now carries a catalog of 60 DSH plugins reviewed on the pinned DSH, and an add-on (packaged separately) that registers it.
-- The follow-version channel is on: a self-checked npm `latest` is published to the `dsh-channel` release, by a job separate from the one that runs the self-check. First version on npm and in the Forsion Store.
+- With the update channel pinned, "Check for a newer DSH" only reports a newer version; it no longer installs it and restarts DSH. The follow-version channel is on: an npm `latest` newer than the bundled DSH that passes the self-check is published to the `dsh-channel` release, by a job separate from the one that runs the self-check. First version on npm and in the Forsion Store.
 
 ## 0.4.0 — 未发布 / Unreleased
 
@@ -56,7 +57,7 @@
 
 - 修复带 DSH 二次审批的插件工具（例如 Skills Manager 创建技能）无法执行：桥接调用现在具有完整执行轮次和审批审计；同目录调用顺序执行，异常及取消正确结束轮次。
 - 已获 Tangu 批准的单次调用优先处理对应 DSH 审批，避免被 DSH 网页审批处理器无限等待；其他调用保持原审批流程。
-- Added reproducible real-model and Electron workflows for Free Search, Skills Manager, Task Board and Git Graph; see [SCENARIOS.md](SCENARIOS.md).
+- Added reproducible real-model and Electron workflows for Free Search, Skills Manager, Task Board and Git Graph; see [SCENARIOS.md](https://github.com/Changan-Su/DSH2Forsion/blob/main/SCENARIOS.md).
 - Fixed DSH approval-requiring tools by enclosing each external call in an audited turn and serializing calls per working directory. Exceptions and cancellation close the turn. The bridge consumes only the matching Tangu-approved request before the DSH web approval handler.
 
 - 新安装使用随包发布的完整依赖锁，固定 DSH、pnpm 及传递依赖的版本和官方完整性哈希；切换镜像时仍校验同一份锁。

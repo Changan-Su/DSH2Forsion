@@ -7,7 +7,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DSH_VERSION, ENGINE_ID, NODE_VERSION, PLUGIN_ID, PROFILE } from './constants.mjs'
-import { activeVersion, compareVersions, fetchChannel, installedVersions, PLUGIN_VERSION, previousVersion, setActiveVersion, storedManifest, verifiedVersions } from './channel.mjs'
+import { activeVersion, channelStep, compareVersions, fetchChannel, installedVersions, PLUGIN_VERSION, previousVersion, setActiveVersion, storedManifest, verifiedVersions } from './channel.mjs'
 import { ensureFusedProfile } from './fusion.mjs'
 import { PluginIndexes } from './indexes.mjs'
 import { layout, resolveDshHome } from './layout.mjs'
@@ -176,11 +176,15 @@ export function createPlugin() {
           channel.published = r.published
           channel.latest = r.manifest?.dsh ?? null
           channel.error = null
-          if (!r.published) { jlog('update channel: nothing published yet'); return }
-          if (compareVersions(r.manifest.dsh, paths.dshVersion) <= 0) { jlog(`update channel: DSH ${paths.dshVersion} is current`); return }
+          const step = channelStep(r, paths.dshVersion, settings().updateChannel)
+          if (step === 'none') { jlog('update channel: no manifest on the channel'); return }
+          if (step === 'current') { jlog(`update channel: DSH ${paths.dshVersion} is current`); return }
+          if (step === 'available') { jlog(`update channel: DSH ${r.manifest.dsh} is available; choose Follow to install it`); return }
           const next = layout(root, process.platform, { dshHome, dshVersion: r.manifest.dsh })
           jlog(`update channel: installing DSH ${r.manifest.dsh}`)
           await installRuntime(next, { source: settings().downloadSource, log: jlog, files: r.manifest.files })
+          // 下载要几分钟，这期间用户可能改回了固定：装好的留在盘上，不切
+          if (settings().updateChannel !== 'follow') { jlog(`update channel: DSH ${r.manifest.dsh} is installed but not used; the update channel was set back to pinned`); return }
           await switchRuntime(r.manifest.dsh)
         } catch (error) { channel.error = String(error.message ?? error); jlog(`update channel: ${channel.error}`) }
       }
@@ -277,7 +281,7 @@ export function createPlugin() {
         nodeVersion: NODE_VERSION,
         runtime: { installed: runtimeInstalled(paths), root: paths.root, installedVersions: await installedVersions(root), verifiedVersions: verifiedVersions(root), previous: await previousVersion(root, paths.dshVersion) },
         fusion: { home: dshHome, profile: PROFILE, profileError, incompatible, resident: typeof ctx.registerResidentEngine === 'function', hold: typeof ctx.sdk.engines?.hold === 'function', events: sessionEvents.slice(-10) },
-        channel: { ...channel, setting: settings().updateChannel },
+        channel: { ...channel, setting: settings().updateChannel, newer: Boolean(channel.latest) && compareVersions(channel.latest, paths.dshVersion) > 0 },
         job: { name: job.name, running: job.running, error: job.error, lines: job.lines.slice(-12) },
         sidecar: sidecar.snapshot(),
         tools: tools.schemas.map(t => t.name),

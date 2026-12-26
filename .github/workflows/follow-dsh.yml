@@ -94,7 +94,7 @@ jobs:
 
   publish:
     needs: follow
-    if: ${{ needs.follow.outputs.checked == 'success' && github.event_name != 'pull_request' && !inputs.version && github.ref_name == github.event.repository.default_branch }}
+    if: ${{ needs.follow.outputs.checked == 'success' && github.event_name != 'pull_request' && !inputs.version && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency: dsh-channel
@@ -107,7 +107,11 @@ jobs:
       - name: Check the manifest
         env:
           VERSION: ${{ needs.follow.outputs.version }}
+          REF: ${{ github.ref }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
         run: |
+          # 工作流表达式比字符串不分大小写，这里再逐字核一次
+          [ "$REF" = "refs/heads/$DEFAULT" ]
           sha256sum --check runtime-manifest.json.sha256
           jq -e --arg v "$VERSION" '.schema == 1 and .dsh == $v and .selfCheck.ok == true' runtime-manifest.json
       - name: Publish to the channel
@@ -118,5 +122,17 @@ jobs:
         run: |
           gh release view dsh-channel > /dev/null 2>&1 || gh release create dsh-channel --prerelease --latest=false --title "DSH channel" \
             --notes "Runtime manifest for DSH2Forsion's follow-version setting. Written by the follow-dsh workflow after its self-check; not a plugin release."
-          gh release upload dsh-channel runtime-manifest.json runtime-manifest.json.sha256 --clobber
+          # 自检要跑几分钟：这期间 latest 又动了，就把这一版让给后来的那次运行
+          latest=$(curl -fsS --retry 3 https://registry.npmjs.org/-/package/@deepseek-ai%2fdsh/dist-tags | jq -r .latest)
+          if [ "$latest" != "$VERSION" ]; then echo "npm latest is now \`$latest\`; \`$VERSION\` is not published." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          # 通道上已经是同一份（版本、Node、pnpm、要求的插件版本都一样）就不动：替换文件会先删后传，没必要每天冒一次险
+          same='{dsh, node, pnpm, plugin}'
+          if gh release download dsh-channel --pattern runtime-manifest.json --output current.json 2> /dev/null && [ "$(jq -cS "$same" current.json)" = "$(jq -cS "$same" runtime-manifest.json)" ]; then
+            echo "The channel already carries DSH \`$VERSION\`." >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          for try in 1 2 3; do
+            gh release upload dsh-channel runtime-manifest.json runtime-manifest.json.sha256 --clobber && break
+            [ "$try" = 3 ] && exit 1
+            sleep 10
+          done
           echo "Published DSH \`$VERSION\` to the channel." >> "$GITHUB_STEP_SUMMARY"

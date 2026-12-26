@@ -352,6 +352,13 @@ await it('harness rows: runtime with open / restart, the update channel select, 
   await until(() => calls.some(c => c.path === '/channel/set' && c.body?.updateChannel === 'follow'))
   await until(() => reg.refreshed > 0)
   assert.deepEqual(rows[2].text, { zh: '1 个', en: '1' })
+  assert.equal(rows[1].hint, undefined)
+})
+
+await it('a newer checked DSH is only announced while the update channel is pinned', async () => {
+  const { reg } = setup({ routes: { '/status': status({ channel: { published: true, latest: '0.9.0', newer: true, setting: 'pinned' } }), '/plugins': { plugins: [] } } })
+  const rows = await reg.harness.rows({ agentSlug: 'dsh-mate' })
+  assert.deepEqual(rows[1].hint, { zh: '有自检过的新版 0.9.0，选「跟版」就会装上。', en: 'DSH 0.9.0 has passed the daily check. Choose Follow to install it.' })
 })
 
 await it('harness rows while DSH is starting ask the host to read them again until DSH is up', async () => {

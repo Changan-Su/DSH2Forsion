@@ -19,8 +19,10 @@ const sha256 = text => createHash('sha256').update(text).digest('hex')
 
 /** semver 比较（含预发布段）：a<b → 负数。 */
 export function compareVersions(a, b) {
-  const [ma, pa = ''] = String(a).split('-', 2)
-  const [mb, pb = ''] = String(b).split('-', 2)
+  // 预发布段里自己也可以带横杠（0.3.0-rc.4-hotfix），只在第一个横杠处分开
+  const cut = v => { const s = String(v), i = s.indexOf('-'); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + 1)] }
+  const [ma, pa] = cut(a)
+  const [mb, pb] = cut(b)
   const na = ma.split('.').map(Number), nb = mb.split('.').map(Number)
   for (let i = 0; i < 3; i++) if ((na[i] ?? 0) !== (nb[i] ?? 0)) return (na[i] ?? 0) - (nb[i] ?? 0)
   if (pa === pb) return 0
@@ -50,6 +52,16 @@ export function validateManifest(m, { pluginVersion = PLUGIN_VERSION } = {}) {
   if (m.plugin?.min && compareVersions(pluginVersion, m.plugin.min) < 0) throw new Error(`DSH ${m.dsh} needs DSH2Forsion ${m.plugin.min} or newer`)
   if (m.selfCheck?.ok !== true) throw new Error(`DSH ${m.dsh} did not pass the fusion self-check`)
   return m
+}
+
+/**
+ * 取到通道之后做什么。active = 在用的版本，setting = 「更新通道」那一项。
+ * 'none' 通道上没有清单；'current' 不比在用的新；'available' 有新版，但用户选的是固定，只告诉他；'install' 装并切过去。
+ */
+export function channelStep({ published, manifest }, active, setting) {
+  if (!published) return 'none'
+  if (compareVersions(manifest.dsh, active) <= 0) return 'current'
+  return setting === 'follow' ? 'install' : 'available'
 }
 
 const channelDir = root => join(root, 'channel')
