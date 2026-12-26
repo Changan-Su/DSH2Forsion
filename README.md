@@ -78,10 +78,10 @@ DSH 工作台插件页的「发现」读的是「目录」（DSH 叫插件索引
 - **一份挑好的目录**（`market/`）：[LIST.md](market/LIST.md) 写着每个插件能做什么、为什么收，没收的也写明原因。
 - **一个拓展**（`addons/dsh-catalog/`，叠在 DSH2Forsion 上）：装上并重启 DSH 后，「发现」里直接有这份目录。装插件的还是 DSH，照旧先过装前体检。
 
-**往目录里加一个插件**：在 `market/picks.json` 的 `picks` 里加一条（npm 包名、显示名、分类、中英文各一句「能做什么」、一句「为什么收」），开 PR。`market` 工作流会在一次性机器上体检它，结果在那次运行的摘要和 `market-catalog` 构件里；把构件里的 `state.json`、`index.json`、`LIST.md` 放进 `market/` 一起提交，或者合并后等每周那次运行开 PR 更新。版本号、校验值、许可只从 npm 读，手写了也不算。
+**往目录里加一个插件**：在 `market/picks.json` 的 `picks` 里加一条（npm 包名、显示名、分类、中英文各一句「能做什么」、一句「为什么收」），跑一次 `node market/build.mjs render`（清单里先记成「还没体检」），开 PR。`market` 工作流会在一次性机器上体检它，结果在那次运行的摘要和 `market-catalog` 构件里；把构件里的 `state.json`、`index.json`、`LIST.md` 放进 `market/` 一起提交，或者合并后等每周那次运行开 PR 更新。版本号、校验值、许可只从 npm 读，手写的和 npm 对不上，工作流就红。
 
 **收下的条件**（`market/lib.mjs`）：
-- 是 DSH 插件（`package.json` 有 `dsh`），声明的版本范围容得下钉死的 DSH；没声明的看实跑。
+- 是 DSH 插件（`package.json` 里有 `dsh.bundle`），声明的版本范围容得下钉死的 DSH；没声明的看实跑。
 - 许可证是常见的开源许可；没被作者标成弃用；npm 给了校验值。
 - 那一版发布满 3 天。目录写死这个版本。
 - 装前体检全过：DSH 起得来，插件每一部分都启动了，DSH 自带的工具一个没少，DSH 的网页打得开。
@@ -104,7 +104,7 @@ ctx.base.point('plugin-indexes').add({ id: 'my-catalog', value: { url: 'https://
 - 头一次登记时替用户打开「发现」页；用户关掉以后不再替他打开。用户在 DSH 里删掉的地址，也不再加回去。
 - 要 Forsion 2.15.3 以上，并且打开了插件拓展点（`pluginAddonPointsEnabled`）。
 
-An add-on in `addons/dsh-catalog/` puts a reviewed catalog into Discover on DSH's plugin page. To propose a plugin, add an entry to `market/picks.json` and open a pull request; the `market` workflow installs and starts it on a throwaway machine, and version, checksum and license come from npm only. The job runs weekly and opens a pull request; nothing reaches users before it is merged. A plugin that cannot be read or measured keeps its last accepted version, and a catalog that would lose more than 30% is not written. Other add-ons can register their own catalog through the `plugin-indexes` extension point shown above; the first registration needs a DSH restart to show Discover (the Harness card says so, DSH2Forsion never restarts it by itself), later ones apply at once. Turning the add-on off withdraws only its own entry, and a Discover page the user switched off stays off.
+An add-on in `addons/dsh-catalog/` puts a reviewed catalog into Discover on DSH's plugin page. To propose a plugin, add an entry to `market/picks.json`, run `node market/build.mjs render` and open a pull request; the `market` workflow installs and starts it on a throwaway machine, and version, checksum and license come from npm only. The job runs weekly and opens a pull request; nothing reaches users before it is merged. A plugin that cannot be read or measured keeps its last accepted version, and a catalog that would lose more than 30% is not written. Other add-ons can register their own catalog through the `plugin-indexes` extension point shown above; the first registration needs a DSH restart to show Discover (the Harness card says so, DSH2Forsion never restarts it by itself), later ones apply at once. Turning the add-on off withdraws only its own entry, and a Discover page the user switched off stays off.
 
 ## 开发 / Development
 
