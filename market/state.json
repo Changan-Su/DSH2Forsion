@@ -3,9 +3,9 @@
  "records": {
   "dsh-union-search": {
    "accepted": {
-    "version": "0.41.84",
-    "integrity": "sha512-AnyByeWIYyOtB8SwZI8kg6YLnGwjZrQnlDw8gUtJXH2uENqtcbWl2z2Y7IphqWKafoijjO+RVyiK9Ce1V1WCYA==",
-    "publishedAt": "2026-12-20T10:14:34.051Z",
+    "version": "0.41.93",
+    "integrity": "sha512-s3P7d22l8cTX0jjNI5sc/hIjt4+CLHtIqthRyJqfCaJx9wH+HLo2j3XwLYzHmC51T+bhUd86v9NGYb1vPODODg==",
+    "publishedAt": "2026-12-23T05:48:12.378Z",
     "license": "MIT",
     "range": ">=0.1.0-rc.2 <0.4.0-0",
     "homepage": "https://github.com/drscrewdriver/dsh-union-search#readme",
@@ -13,7 +13,7 @@
     "directory": null,
     "author": null,
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:24:39.564Z",
+    "reviewedAt": "2026-12-28T13:39:59.286Z",
     "tools": [
      "platform_search",
      "video_search",
@@ -22,7 +22,7 @@
      "advance_fetch",
      "search_fetch_tool_manual"
     ],
-    "promptChars": 1809,
+    "promptChars": 2021,
     "hosts": [],
     "builds": []
    },
@@ -30,9 +30,9 @@
   },
   "@liustack/modsearch": {
    "accepted": {
-    "version": "5.10.17",
-    "integrity": "sha512-kth6FVSFLXsgvNJIZQed38T2EucJrLfqojjnydT4++HMN3gaME6WMjFVkPFBR9C9TOCvQuCZuHXUmYYvVYafCg==",
-    "publishedAt": "2026-11-25T18:50:26.249Z",
+    "version": "5.10.19",
+    "integrity": "sha512-AR0QWobpPvnsAYwP0DMuHeZwpzyl+1PNXYcaBwxf4EvANc+ukOK1F11ju24wv9JxU2KG0QCxmpbeChc0ZSCh0Q==",
+    "publishedAt": "2026-12-24T19:58:21.779Z",
     "license": "MIT",
     "range": null,
     "homepage": "https://github.com/liustack/modsearch#readme",
@@ -40,7 +40,7 @@
     "directory": null,
     "author": "Leon Liu",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:24:33.067Z",
+    "reviewedAt": "2026-12-28T13:40:01.764Z",
     "tools": [
      "x_search",
      "read_page"
@@ -157,17 +157,17 @@
   },
   "dsh-research-report": {
    "accepted": {
-    "version": "0.5.7",
-    "integrity": "sha512-GMvZIRiWoQxayahwrp9cCLJYZZZ9zz2g7+9FlSVOD8JRVlRbRg+1dgyCcg+GbmD3bfmtwtbjEaX0aPzL8YnYag==",
-    "publishedAt": "2026-12-22T17:17:12.220Z",
+    "version": "0.5.8",
+    "integrity": "sha512-vkF2Lcacwf+8z6iftCMwsrTAu8bc56YEwbJAwfLTPEB3HzhxnqlbGdFyhdj0yCb5Vu3bu94gxzRtyRXPx2vdsg==",
+    "publishedAt": "2026-12-25T12:53:44.430Z",
     "license": "Apache-2.0",
-    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
     "homepage": "https://github.com/PerryLink/dsh-research-report#readme",
     "repository": "git+https://github.com/PerryLink/dsh-research-report.git",
     "directory": null,
     "author": "dsh-research-report contributors",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:24:35.675Z",
+    "reviewedAt": "2026-12-28T13:40:05.443Z",
     "tools": [
      "evidence_add",
      "research_report",
@@ -182,17 +182,17 @@
   },
   "dsh-industry-research": {
    "accepted": {
-    "version": "0.3.43",
-    "integrity": "sha512-y4o5KoE09pEQtJvqPu4Y6hpZVUwfpeWEWqeSj2H8SuZKjZxjJ+b6GAnE3FAN1P5U0jcToyF6RUfUYwQ2J4KxHA==",
-    "publishedAt": "2026-12-22T17:12:09.011Z",
+    "version": "0.3.45",
+    "integrity": "sha512-66evDm3eiX33OpgR2MWl/44Y+ksgvutGLyizyEk+PArTBJGm+PiAw7azoDLS/VcXG+aCamYVfGaLzfxNN2VI2g==",
+    "publishedAt": "2026-12-25T12:39:33.164Z",
     "license": "Apache-2.0",
-    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "range": ">=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
     "homepage": "https://github.com/PerryLink/dsh-industry-research#readme",
     "repository": "git+https://github.com/PerryLink/dsh-industry-research.git",
     "directory": null,
     "author": "dsh-industry-research contributors",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:24:58.566Z",
+    "reviewedAt": "2026-12-28T13:40:02.146Z",
     "tools": [
      "industry_map",
      "industry_track",
@@ -232,17 +232,17 @@
   },
   "dsh-univer-office": {
    "accepted": {
-    "version": "0.8.2",
-    "integrity": "sha512-dDZoLg1BYCgRL2FXeKeBbXJzCzDHgCHLlQ5avaz1t9z5wkrl7AE/m9p5EipJKGvM0d7VS1HjQwPImxlrIZZRcQ==",
-    "publishedAt": "2026-12-21T04:08:23.386Z",
+    "version": "0.8.3",
+    "integrity": "sha512-z6yo0K9Q/rVhmqITTTr4dLlKE327BDcFiGHXhM0Uv3fj+KEpyldjLECEXnZ0sqO/B27uzfAQZf1gTvj8wXFQlA==",
+    "publishedAt": "2026-12-25T06:24:35.500Z",
     "license": "Apache-2.0",
-    "range": "^0.3.0-rc.1",
+    "range": "^0.3.0-rc.1 || ^0.4.0-alpha.1",
     "homepage": "https://github.com/dream-num/dsh-univer-office",
     "repository": "git+https://github.com/dream-num/dsh-univer-office.git",
     "directory": null,
     "author": "DreamNum Co., Ltd.",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:24:58.466Z",
+    "reviewedAt": "2026-12-28T13:39:59.090Z",
     "tools": [
      "univer_new",
      "univer_status",
@@ -338,17 +338,17 @@
   },
   "dsh-library": {
    "accepted": {
-    "version": "0.4.12",
-    "integrity": "sha512-9paE70TvkZA5SJ7v/ay8HqR/rgVQq0nK5lum+KCADezTPLq6wLI9Y9qGy8Bfc1N/0tu8xxqYLqIz0ZAtLn37sg==",
-    "publishedAt": "2026-12-22T17:18:07.834Z",
+    "version": "0.4.13",
+    "integrity": "sha512-P+oYwOX7oQtACpSoKZKINqKWnyIO5OdweQw3w3UNp6H0wo3TtCFbSm/bB1kKWXKNOV5EQlY8GydIUfm69pKPRw==",
+    "publishedAt": "2026-12-25T12:40:23.419Z",
     "license": "Apache-2.0",
-    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
     "homepage": "https://github.com/PerryLink/dsh-library#readme",
     "repository": "git+https://github.com/PerryLink/dsh-library.git",
     "directory": null,
     "author": "PerryLink",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:25:02.511Z",
+    "reviewedAt": "2026-12-28T13:39:42.080Z",
     "tools": [
      "library_add",
      "library_remove",
@@ -399,9 +399,9 @@
   },
   "dsh-plugin-zotero": {
    "accepted": {
-    "version": "2.0.6",
-    "integrity": "sha512-5qtwe0sk8AfLK0mb59rk86Q8Ner4gcMqS8heMWvV9F/XexDwVryh3hGLgT9P+KgoSlsiCFdYPOMC37w456o3nw==",
-    "publishedAt": "2026-12-21T23:41:33.442Z",
+    "version": "2.1.1",
+    "integrity": "sha512-eMLcD51CarFu2uyxXCzWKtbhrZ4n/r/10OmFLTcY2Wq4mz9RK1CMEenXjxMethJHwMZEPSXhePGySdiykNlYRA==",
+    "publishedAt": "2026-12-25T12:02:34.577Z",
     "license": "MIT",
     "range": ">=0.2.1-rc.3 <0.5.0-0",
     "homepage": "https://github.com/peijiping/dsh-plugin-zotero#readme",
@@ -409,7 +409,7 @@
     "directory": null,
     "author": null,
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:25:17.436Z",
+    "reviewedAt": "2026-12-28T13:40:15.773Z",
     "tools": [
      "zotero_research_search",
      "zotero_research_read",
@@ -457,17 +457,17 @@
   },
   "dsh-genui": {
    "accepted": {
-    "version": "0.3.6",
-    "integrity": "sha512-q0cRfJMoVVnjvJekmCjUIhItY6y0+uY6J7kPFU3IqFr+yFpOWjOQHRtA8hvywnQgTDI6seO6MbIkwT9e6ooxFQ==",
-    "publishedAt": "2026-12-15T12:07:58.474Z",
+    "version": "0.3.7",
+    "integrity": "sha512-Ic5PKC9bR6Ql1gj6kmIBMkgYdJQ4WMiNqNzGHspsB1nGqmVnhRjeoz4F7+NUw1W5eGOG2HGtzeqjUdIxUd4sdw==",
+    "publishedAt": "2026-12-25T06:29:46.179Z",
     "license": "MIT",
-    "range": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.4.0-0",
+    "range": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.4.1-0",
     "homepage": "https://lhuans.github.io/dsh-genui/",
     "repository": "git+https://github.com/lhuans/dsh-genui.git",
     "directory": null,
     "author": null,
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:25:17.869Z",
+    "reviewedAt": "2026-12-28T13:40:17.476Z",
     "tools": [],
     "promptChars": 57982,
     "hosts": [],
@@ -505,18 +505,32 @@
    "left": null
   },
   "deep-view": {
-   "accepted": null,
-   "left": {
+   "accepted": {
     "version": "0.1.2",
-    "reason": "装不上：它依赖的 `@deepseek-ai/dsh-type-meta` 在 npm 上没有能用的版本",
-    "certain": true
-   }
+    "integrity": "sha512-hOOWWAcdqtQ0M1/+Dg7vfE+qDhqaTcrao+3jwsWQskCJjVSl8NN7stfvPLP9pnNK5nrW3fLTxWTNMdK1hiFdcQ==",
+    "publishedAt": "2026-11-05T06:16:48.223Z",
+    "license": "Apache-2.0",
+    "range": "*",
+    "homepage": "https://github.com/Fei2411/deep-view#readme",
+    "repository": "git+https://github.com/Fei2411/deep-view.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-28T13:40:19.404Z",
+    "tools": [
+     "show_view"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
   },
   "@next-ai-drawio/dsh": {
    "accepted": {
-    "version": "0.1.1",
-    "integrity": "sha512-IjdGy6NUsxKDTR4qD2aYSLG1HH0k3MeP0S4xw/Gqu0IS3VHdfoQ27RUYap2b5ABZ8MkO+x2kPODvBYV8yJKkDg==",
-    "publishedAt": "2026-11-28T15:14:02.227Z",
+    "version": "0.1.2",
+    "integrity": "sha512-V0HdMSH2PeQbQjBB1uQhRC+RJYXSb7J29IyzDgjt0/9inwuRtUtOydXC/92STFRFTmUxsVorCGlaXa7gTPD2Yg==",
+    "publishedAt": "2026-12-25T02:05:18.006Z",
     "license": "Apache-2.0",
     "range": null,
     "homepage": "https://next-ai-drawio.jiang.jp/en/mcp",
@@ -524,7 +538,7 @@
     "directory": "packages/dsh-plugin",
     "author": "DayuanJiang",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:25:00.312Z",
+    "reviewedAt": "2026-12-28T13:40:21.116Z",
     "tools": [
      "list_mcp_resources",
      "list_mcp_resource_templates",
@@ -616,9 +630,9 @@
   },
   "dsh-image-gen": {
    "accepted": {
-    "version": "0.14.1",
-    "integrity": "sha512-dW/kp5JJWW8DS4056/2USioBYcON6Bzg4V84ZlgBE/nam4odUejhoXrWd91449yrpM5+d0FaC64aO74Nf7NFVw==",
-    "publishedAt": "2026-12-22T16:48:31.645Z",
+    "version": "0.14.3",
+    "integrity": "sha512-Ezyoz1B4x/LCPf5cMS96cbJvTCXZUg15F+AS29VnnJg3oTi3w8RpENTfAzLU8cInQjYqOLMubAGNOwEwqWIUDw==",
+    "publishedAt": "2026-12-25T10:14:06.903Z",
     "license": "Apache-2.0",
     "range": null,
     "homepage": "https://github.com/shanliuling/dsh-image-gen#readme",
@@ -626,8 +640,9 @@
     "directory": null,
     "author": "shanliuling",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:25:33.097Z",
+    "reviewedAt": "2026-12-28T13:40:15.969Z",
     "tools": [
+     "propose_custom_channel",
      "canvas_state",
      "view_canvas",
      "generate_image",
@@ -649,24 +664,24 @@
   "dsh-draw": {
    "accepted": null,
    "left": {
-    "version": "0.2.39",
+    "version": "0.2.40",
     "reason": "有一部分没启动：dsh-draw (dsh-draw): Error: cannot get property \"undefined\" without inject",
     "certain": true
    }
   },
   "dsh-design-studio": {
    "accepted": {
-    "version": "2.10.2",
-    "integrity": "sha512-buwCxXuE/JMOvAUKtwZ+Y7Wu/LPaNp30Xmq+35OT6+akBcRKRP96QJWUFX3VJzqOpkS8CjgsAqVqyzuKorl6Fw==",
-    "publishedAt": "2026-12-19T19:40:13.156Z",
+    "version": "2.12.3",
+    "integrity": "sha512-oKzxiszaM7bojiDJl6isMqcte8aWvVwFjnLjcwFUBMF5g36dH+kDz5pAHiE3ImKdGH2XbQu6xraHtwC3AWSKKA==",
+    "publishedAt": "2026-12-24T14:44:49.901Z",
     "license": "MIT",
-    "range": ">=0.1.0-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "range": ">=0.1.0-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-0 <0.5.0-0",
     "homepage": "https://github.com/OrderG-X/dsh-design-studio#readme",
     "repository": "git+https://github.com/OrderG-X/dsh-design-studio.git",
     "directory": null,
     "author": null,
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:25:52.398Z",
+    "reviewedAt": "2026-12-28T13:40:32.841Z",
     "tools": [
      "preview_page",
      "read_design_changes",
@@ -757,18 +772,79 @@
    "left": null
   },
   "dsh-cad": {
-   "accepted": null,
-   "left": {
+   "accepted": {
     "version": "1.0.0",
-    "reason": "装不上：它依赖的 `@deepseek-ai/dsh-type-meta` 在 npm 上没有能用的版本",
-    "certain": true
-   }
+    "integrity": "sha512-BdZNsihkNujVwGs2pqhtU4UmED6gOrALCquXqPFHmtmsQ7Dk+W1ap3ryrVuPuUOPtFB8ENF3olZlH7k7KkhkIA==",
+    "publishedAt": "2026-12-17T09:51:02.067Z",
+    "license": "MIT",
+    "range": ">=0.1.0-rc.7",
+    "homepage": "https://lau-mars.github.io/dsh-cad/",
+    "repository": "git+https://github.com/LAU-MARS/dsh-cad.git",
+    "directory": null,
+    "author": "LAU-MARS",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-28T13:40:33.139Z",
+    "tools": [
+     "cad_view",
+     "cad_info",
+     "cad_create_prim",
+     "cad_sketch_new",
+     "cad_sketch_edit",
+     "cad_sketch_list",
+     "cad_sketch_delete",
+     "cad_extrude_profile",
+     "cad_revolve",
+     "cad_chamfer",
+     "cad_shell",
+     "cad_draft",
+     "cad_pattern",
+     "cad_loft",
+     "cad_sweep",
+     "cad_boolean",
+     "cad_fillet",
+     "cad_transform",
+     "cad_export",
+     "cad_delete",
+     "cad_volume",
+     "cad_drawing",
+     "cad_assembly_insert",
+     "cad_assembly_move",
+     "cad_assembly_remove",
+     "cad_assembly_joint",
+     "cad_assembly_connect",
+     "cad_assembly_drive",
+     "cad_assembly_solve",
+     "cad_assembly_explode",
+     "cad_assembly_info",
+     "cad_step_import",
+     "cad_docs",
+     "cad_doc_new",
+     "cad_doc_open",
+     "cad_doc_rename",
+     "cad_doc_delete",
+     "cad_constraint",
+     "cad_solve",
+     "cad_motion",
+     "cad_ansatz_list",
+     "cad_ansatz_import",
+     "cad_ansatz_drive",
+     "cad_freecad",
+     "cad_fusion",
+     "cad_onshape",
+     "cad_image_profile",
+     "cad_script"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
   },
   "dsh-git-bar": {
    "accepted": {
-    "version": "1.33.0",
-    "integrity": "sha512-vhMs23YYcX6Mm+g8AYfrpqkk42mIdy0wVZCVX/rgh8fif96Eg6T7jvtotXGA41h2zRPpMQupxAK2JKV937AVfg==",
-    "publishedAt": "2026-12-22T07:12:36.444Z",
+    "version": "1.40.1",
+    "integrity": "sha512-71bMtrEngYpwhY1WAA7SWdTaGqPGj5mP7xrg9j5iAIzEcdpLsk+1b129Xqh5ncQEHU2L0/YwtZtQnwGHgJLyjw==",
+    "publishedAt": "2026-12-24T09:36:29.250Z",
     "license": "MIT",
     "range": "^0.3.0-rc.4",
     "homepage": "https://github.com/zhangxuesong-06/dsh-git-bar#readme",
@@ -776,7 +852,7 @@
     "directory": null,
     "author": null,
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:25:27.493Z",
+    "reviewedAt": "2026-12-28T13:40:33.042Z",
     "tools": [],
     "promptChars": 0,
     "hosts": [],
@@ -786,17 +862,17 @@
   },
   "dsh-lsp-actions": {
    "accepted": {
-    "version": "0.5.38",
-    "integrity": "sha512-OJDdb6kwsFC8URmvDXKtp9PqiN9IX2/O4vnx7/87QD9ZWQYlF8GdV4qkTf0z/8g0YVCSWMNMDShVeCwxBVCv6g==",
-    "publishedAt": "2026-12-22T17:15:09.531Z",
+    "version": "0.5.39",
+    "integrity": "sha512-7Sx3mN80xhnmvtNXWigTqCWILGtqJ+hMkVokyZCn7Y6bFgFvsHDdzs/Ffb4ojqUdbx1sxoQOMH6VWhm6UolvqA==",
+    "publishedAt": "2026-12-25T12:41:22.483Z",
     "license": "Apache-2.0",
-    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
     "homepage": "https://github.com/PerryLink/dsh-lsp-actions#readme",
     "repository": "git+https://github.com/PerryLink/dsh-lsp-actions.git",
     "directory": null,
     "author": "PerryLink",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:26:12.191Z",
+    "reviewedAt": "2026-12-28T13:40:35.600Z",
     "tools": [
      "lsp_diagnostics",
      "lsp_completion",
@@ -828,9 +904,9 @@
   },
   "dsh-ide-code": {
    "accepted": {
-    "version": "1.19.0",
-    "integrity": "sha512-XAnpYSh/dNQc2kMvU/0BGj0cX4ee3eZtWdRtuP1mLxIVHg5HlovucpISPKR2HMWxzIjNCnSeTlrmh8G3hkjlAQ==",
-    "publishedAt": "2026-12-23T01:01:49.596Z",
+    "version": "1.19.2",
+    "integrity": "sha512-g9cYJNZLfbbK9fRglc9cn8iIJeJhGlt64R6HZKnJhrhzfLDBZcg+1avQicnzxn7CLuMiOHDted1LMIG+Ab4w0Q==",
+    "publishedAt": "2026-12-25T13:08:20.127Z",
     "license": "MIT",
     "range": ">=0.3.0-rc.1",
     "homepage": "https://github.com/learnerssl/dsh-ide-code#readme",
@@ -838,7 +914,7 @@
     "directory": null,
     "author": "shensilu",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-26T01:24:10.503Z",
+    "reviewedAt": "2026-12-28T13:40:52.837Z",
     "tools": [],
     "promptChars": 0,
     "hosts": [],
@@ -902,25 +978,57 @@
    "left": null
   },
   "dsh-semantic-layer": {
-   "accepted": null,
-   "left": {
-    "reason": "支持 DSH 0.3.0-rc.4 的版本发布还不满 3 天",
-    "certain": true
-   }
+   "accepted": {
+    "version": "0.1.3",
+    "integrity": "sha512-egwacTWi+la0jrUVosBncaONaM3WcVHfv59El9dGcpQ7gJphnRmz0q8vnlSJ6w4Bqsw5xXJ9VZwCgQoWwQcfAQ==",
+    "publishedAt": "2026-12-24T10:11:26.462Z",
+    "license": "MIT",
+    "range": ">=0.2.0-rc.0",
+    "homepage": "https://github.com/data-ai-platform/dsh-semantic-layer#readme",
+    "repository": "git+https://github.com/data-ai-platform/dsh-semantic-layer.git",
+    "directory": null,
+    "author": "axirow",
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-28T13:40:51.295Z",
+    "tools": [
+     "semantic_list_libraries",
+     "semantic_search",
+     "semantic_get_library",
+     "semantic_save_library",
+     "semantic_upsert_table",
+     "semantic_upsert_field",
+     "semantic_upsert_metric",
+     "semantic_upsert_relationship",
+     "semantic_upsert_analysis_rule",
+     "semantic_upsert_sql_template",
+     "semantic_save_memory",
+     "semantic_upsert_document",
+     "semantic_upsert_recommended_question",
+     "semantic_move_table",
+     "semantic_list_connections",
+     "semantic_upsert_connection",
+     "semantic_test_connection",
+     "semantic_query"
+    ],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
   },
   "dsh-local-ai": {
    "accepted": {
-    "version": "0.2.45",
-    "integrity": "sha512-9ytE+T9umI7+w1FiOCqzAek3F55j20DHRRpRxlgPBGySXpV1Q9/rPujBMD2xW/Na85b7WU15uYhzRcigszPb6w==",
-    "publishedAt": "2026-12-22T17:16:52.232Z",
+    "version": "0.2.46",
+    "integrity": "sha512-2xtafRh1U50Mtymo596mhOKj6B6jd0l4UXY8pvGXG4JRs2Qd/mtwy6dCfjBGB7ErHdZXxjQHOj+EIlm+moDn9g==",
+    "publishedAt": "2026-12-25T12:40:29.946Z",
     "license": "Apache-2.0",
-    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
     "homepage": "https://github.com/PerryLink/dsh-local-ai#readme",
     "repository": "git+https://github.com/PerryLink/dsh-local-ai.git",
     "directory": null,
     "author": "PerryLink",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:26:45.993Z",
+    "reviewedAt": "2026-12-28T13:40:47.003Z",
     "tools": [
      "ollama_list",
      "ollama_show",
@@ -936,9 +1044,9 @@
   },
   "dsh-files-workbench": {
    "accepted": {
-    "version": "0.35.1",
-    "integrity": "sha512-B98OKihBAVHgN77edSJ/elnpyOjoe18tWmRtISOtN6DQ/2Mxz9hpk5iiijpIW9F0UyKoILPgwbyX/oVRB5HbFg==",
-    "publishedAt": "2026-12-22T11:56:29.743Z",
+    "version": "0.39.0",
+    "integrity": "sha512-yCgvuyZqTfwpoF2zWf4Y3SMH7N7AY0KnpAUW6FQVv2S/G5v5ays5JI7suB9g3s8YbqgNj1LFqHKrG60ru8qOMg==",
+    "publishedAt": "2026-12-25T10:17:12.504Z",
     "license": "MIT",
     "range": ">=0.2.2-rc.5",
     "homepage": "https://github.com/laraveladmin-cn/dsh-files-workbench#readme",
@@ -946,7 +1054,7 @@
     "directory": null,
     "author": "zhangshiping",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:26:12.000Z",
+    "reviewedAt": "2026-12-28T13:40:49.730Z",
     "tools": [],
     "promptChars": 0,
     "hosts": [],
@@ -956,17 +1064,17 @@
   },
   "dsh-remote": {
    "accepted": {
-    "version": "2.1.1",
-    "integrity": "sha512-6BfFDqYOzyWaDMqHA2KGParcf4KfktSI9LdjzozPMgxU9EmsP5QT1u2YwkqbryyDoRM91etvIUvXor3aGHB6Zw==",
-    "publishedAt": "2026-12-22T04:56:37.061Z",
+    "version": "2.1.2",
+    "integrity": "sha512-3LwZy45O6JkB9PSH1B44GpFcFbTSYO22f7oTSmPVn1kxzIoUm31jTtJGnsmQZ4eJWvuFL8h4st23JzureEeQDQ==",
+    "publishedAt": "2026-12-24T03:25:19.696Z",
     "license": "MIT",
-    "range": ">=0.1.0-rc.6 <0.2.3-0 || >=0.1.5-0 <0.1.6 || >=0.1.7-0 <0.1.8 || >=0.2.0-0 <0.2.1 || >=0.2.1-0 <0.2.2 || >=0.2.2-0 <0.2.3-0 || 0.2.3-alpha.4 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
+    "range": ">=0.1.0-rc.6 <0.2.3-0 || >=0.1.5-0 <0.1.6 || >=0.1.7-0 <0.1.8 || >=0.2.0-0 <0.2.1 || >=0.2.1-0 <0.2.2 || >=0.2.2-0 <0.2.3-0 || 0.2.3-alpha.4 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4 || 0.3.0-rc.5",
     "homepage": "https://flymysql.github.io/dsh-remote/",
     "repository": "git+https://github.com/flymysql/dsh-remote.git",
     "directory": null,
     "author": "flymysql",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:26:32.265Z",
+    "reviewedAt": "2026-12-28T13:40:45.095Z",
     "tools": [
      "rw_studio",
      "rw_environment",
@@ -1008,17 +1116,17 @@
   },
   "dsh-mnemon": {
    "accepted": {
-    "version": "0.5.73",
-    "integrity": "sha512-JtBGMVMMwwLrt4o2Y4B0bCBSu0F8VkcuXRAnQA7h64L6pe7M8cZQF5mLenhFJjIudcP0unOYoSrH9FJltWx4xg==",
-    "publishedAt": "2026-12-22T18:47:04.666Z",
+    "version": "1.0.5",
+    "integrity": "sha512-Bi9udftKtqaLFlItzJeEvZXyQFJBQroMddOkHZfXxC97cmYul7KfTyQe6DvdF+V8PTLHM2Qy2fIzIGD37DWTDg==",
+    "publishedAt": "2026-12-24T20:05:07.780Z",
     "license": "MIT",
-    "range": ">=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-rc.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0",
+    "range": ">=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-rc.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || 0.4.0-alpha.1",
     "homepage": "https://github.com/omdsh-dev/dsh-mnemon#readme",
     "repository": "git+https://github.com/omdsh-dev/dsh-mnemon.git",
     "directory": null,
     "author": null,
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:26:48.041Z",
+    "reviewedAt": "2026-12-28T13:40:18.078Z",
     "tools": [
      "mnemon_subagent_result",
      "mnemon_view_route",
@@ -1065,7 +1173,11 @@
     "hosts": [],
     "builds": []
    },
-   "left": null
+   "left": {
+    "version": "0.6.8",
+    "reason": "有一部分没启动：memento (dsh-memento): failed to import: file:///home/runner/work/DSH2Forsion/DSH2Forsion/.tmp/market-2026-12-28T13-39-03-571Z/data/trial/profiles/forsion/node_modules/.pnpm/@deepseek-ai+cordis-plugin",
+    "certain": true
+   }
   },
   "@modusensus/dsh-mneme": {
    "accepted": {
@@ -1102,17 +1214,17 @@
   },
   "dsh-soul-md": {
    "accepted": {
-    "version": "0.17.0",
-    "integrity": "sha512-7iFwif2YTB1OSsNrdxL4W6imn9aWk3Wx8dyZxMq1+FF3bFDn1bI2UayVJYGK84ra1v/BdUQGhpIvlOvYRfLXhg==",
-    "publishedAt": "2026-12-17T13:31:19.121Z",
+    "version": "0.18.0",
+    "integrity": "sha512-77mz/gUK1FxeUc69opZPqV9cEPCDXvae6rlLiKs0ITXLktr7J9V5KxRQcJ4OuFjfWcwkBxwb87wGkLPFjaF1ag==",
+    "publishedAt": "2026-12-24T06:51:19.328Z",
     "license": "MIT",
-    "range": ">=0.2.0-rc.2 || >=0.2.1-rc.1 || >=0.2.2-rc.1",
+    "range": ">=0.2.0-rc.2 || >=0.2.1-rc.1 || >=0.2.2-rc.1 || >=0.3.0-rc.3",
     "homepage": "https://github.com/Scorp1o117/dsh-soul-md",
     "repository": "git+https://github.com/Scorp1o117/dsh-soul-md.git",
     "directory": null,
     "author": null,
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:26:26.581Z",
+    "reviewedAt": "2026-12-28T13:41:07.530Z",
     "tools": [
      "memory_append",
      "memory_read",
@@ -1131,18 +1243,30 @@
   "dsh-live-compact": {
    "accepted": null,
    "left": {
-    "version": "1.2.1",
+    "version": "1.3.0",
     "reason": "有一部分没启动：dsh: warning: 1 entry did not activate",
     "certain": true
    }
   },
   "@aiwayds/dsh-dcp": {
-   "accepted": null,
-   "left": {
-    "version": "0.17.0",
-    "reason": "有一部分没启动：dsh-dcp (@aiwayds/dsh-dcp): Error: service \"compaction\" has been registered at <BasicCompactionEngine>",
-    "certain": true
-   }
+   "accepted": {
+    "version": "0.20.1",
+    "integrity": "sha512-ptH0Ya32VAIw8HttxWt7RHS3kzxUMtKaYvUwSNvPPxE2B/imbazlOvoTBVoNhm1iDKSchu8eeprEdKEc1A9GHw==",
+    "publishedAt": "2026-12-25T12:09:57.759Z",
+    "license": "Apache-2.0",
+    "range": ">=0.3.0-rc.1 <0.4.0",
+    "homepage": "https://github.com/fan56/dsh-dcp",
+    "repository": "git+https://github.com/fan56/dsh-dcp.git",
+    "directory": null,
+    "author": null,
+    "dsh": "0.3.0-rc.4",
+    "reviewedAt": "2026-12-28T13:41:03.861Z",
+    "tools": [],
+    "promptChars": 0,
+    "hosts": [],
+    "builds": []
+   },
+   "left": null
   },
   "dsh-paste-dock": {
    "accepted": {
@@ -1217,9 +1341,9 @@
   },
   "@aiwayds/dsh-orchestrator": {
    "accepted": {
-    "version": "1.11.3",
-    "integrity": "sha512-a5W96BsBLnq53m6US86Kk++IV3JTqh5M2/xQqP4QxRq3sXE/eao60kwCGzhpuCvt5Z38fYi4tEhLdmRVMxx2wA==",
-    "publishedAt": "2026-12-22T00:35:13.704Z",
+    "version": "1.16.0",
+    "integrity": "sha512-m9XDYVf78NpU8i1nP1Dix7WWuCDQR1+Xm4zQbC6VxQSvMwUkgjKyTX55pQeRGRW3LxX9kO1cC3u64pvDoCflWg==",
+    "publishedAt": "2026-12-25T02:58:07.474Z",
     "license": "Apache-2.0",
     "range": ">=0.3.0-rc.1 <0.4.0",
     "homepage": "https://github.com/fan56/dsh-orchestrator#readme",
@@ -1227,10 +1351,11 @@
     "directory": null,
     "author": "fliu56",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:26:42.079Z",
+    "reviewedAt": "2026-12-28T13:41:02.299Z",
     "tools": [
      "orchestrator_handoff",
      "git_inspect",
+     "orchestrator_decide",
      "orchestrator_run_tasks"
     ],
     "promptChars": 0,
@@ -1276,17 +1401,17 @@
   },
   "dsh-doublecheck": {
    "accepted": {
-    "version": "0.9.48",
-    "integrity": "sha512-B4NtFYtphNesi5X6pokc2DG8h08DDbws1msOFyGKf1gvfDwmPb0OLbGqmRje1ZDHv3JMdAGUBqH1FASEG9sQcQ==",
-    "publishedAt": "2026-12-22T17:11:14.672Z",
+    "version": "0.10.0",
+    "integrity": "sha512-gRFF6VpGguD15SzFyE9tt5E5E80LGEg3nXFYUtrItE9pxtHgGNAeFx5LRspnBkiRRYpEwHYCeCtRCdHhE/xjeQ==",
+    "publishedAt": "2026-12-24T10:11:47.421Z",
     "license": "Apache-2.0",
-    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "range": ">=0.3.0-rc.4 <0.5.0-0",
     "homepage": "https://github.com/PerryLink/dsh-doublecheck#readme",
     "repository": "git+https://github.com/PerryLink/dsh-doublecheck.git",
     "directory": null,
     "author": "PerryLink",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:26:33.548Z",
+    "reviewedAt": "2026-12-28T13:40:32.000Z",
     "tools": [
      "doublecheck_skills",
      "doublecheck_spec",
@@ -1300,9 +1425,9 @@
   },
   "@goodandready/dsh-cron": {
    "accepted": {
-    "version": "0.3.63",
-    "integrity": "sha512-ZOzBYKkXG+sTEaM/e4ukLK5OAe0Iy1Xem0dzOgTipcRCE7n585w/zb05C70sFKOrZo7pZDW/jf5p4k+hFxB9YA==",
-    "publishedAt": "2026-12-21T11:34:44.133Z",
+    "version": "0.3.64",
+    "integrity": "sha512-ah9KweekqjEif13xOSUuXnqg1UolkoiwCMvgMx8QbuX1YyRq+ELZ8zNc2QEgVWirHzEVFSnxrnZO9YtD0QJ6gw==",
+    "publishedAt": "2026-12-24T15:20:16.120Z",
     "license": "MIT",
     "range": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0",
     "homepage": "https://github.com/GooDAnDReaDY/dsh-cron#readme",
@@ -1310,7 +1435,7 @@
     "directory": null,
     "author": null,
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:27:40.354Z",
+    "reviewedAt": "2026-12-28T13:41:21.764Z",
     "tools": [
      "cron"
     ],
@@ -1322,17 +1447,17 @@
   },
   "dsh-output-styles": {
    "accepted": {
-    "version": "0.8.16",
-    "integrity": "sha512-63M/A7ga3efbqnhcAZJbppRyHeamYTXAikv5AnrMgzXEfsGAdnmT1OlNG81GhxLcBGOB2TOctmDl9BPVS8PRvQ==",
-    "publishedAt": "2026-12-22T17:18:36.731Z",
+    "version": "0.8.17",
+    "integrity": "sha512-io2iAdlH1cc4wcNLVFCKTnshWtXQReNsBXBTrXOYIzoiyG5sLTTZMzs8AAtI0HaOHfQKJIKygEqaRGOBFW2G4g==",
+    "publishedAt": "2026-12-25T12:44:59.925Z",
     "license": "Apache-2.0",
-    "range": ">=0.3.0-rc.4 <0.4.0-0",
+    "range": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
     "homepage": "https://github.com/PerryLink/dsh-output-styles#readme",
     "repository": "git+https://github.com/PerryLink/dsh-output-styles.git",
     "directory": null,
     "author": "PerryLink",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:26:56.960Z",
+    "reviewedAt": "2026-12-28T13:41:22.732Z",
     "tools": [],
     "promptChars": 0,
     "hosts": [],
@@ -1342,17 +1467,17 @@
   },
   "@michengai/dsh-skills-manager": {
    "accepted": {
-    "version": "1.5.20",
-    "integrity": "sha512-oLkh3rsZsGvizEUfRb43ua5qwF/dE1SucKXqzwGZooOJH/xx+bXc0DNI4oMvlY4XluG2/gr42q2eDPdAEzWuZA==",
-    "publishedAt": "2026-12-22T02:34:24.630Z",
+    "version": "1.5.25",
+    "integrity": "sha512-XWpCH0fG2MsSWSuFBBmCbSf+0QulGQ/QijI6nP+wX/xwZWYGjgVUAvwnuRCR4rzlJvHI8jBjsyJygb3dBzXmGg==",
+    "publishedAt": "2026-12-25T12:36:23.598Z",
     "license": "Apache-2.0",
-    "range": ">=0.2.2-rc.1 <0.4.0-0",
+    "range": ">=0.2.2-rc.1 <0.5.0-0",
     "homepage": "https://github.com/MichengAI/dsh-skills-manager#readme",
     "repository": "git+https://github.com/MichengAI/dsh-skills-manager.git",
     "directory": null,
     "author": "MichengAI",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:27:22.805Z",
+    "reviewedAt": "2026-12-28T13:41:15.527Z",
     "tools": [
      "create_skill"
     ],
@@ -1367,7 +1492,7 @@
   "@michengai/dsh-archive-manager": {
    "accepted": null,
    "left": {
-    "version": "1.10.3",
+    "version": "1.11.1",
     "reason": "有一部分没启动：ui-workspace-archive-manager (@michengai/dsh-archive-manager): Error: cannot get property \"root\" without inject",
     "certain": true
    }
@@ -1375,7 +1500,7 @@
   "dsh-mcp-panel": {
    "accepted": null,
    "left": {
-    "version": "0.7.8",
+    "version": "0.7.10",
     "reason": "有一部分没启动：perrylink-mcp-panel (dsh-mcp-panel): Error: cannot get property \"undefined\" without inject",
     "certain": true
    }
@@ -1405,9 +1530,9 @@
   },
   "dsh-session-manager": {
    "accepted": {
-    "version": "0.8.3",
-    "integrity": "sha512-RPrplMkoh8AhxwO+uJX0EkSJAPvIBUnXbYB1X7lfbakt0BmApWbRqG5HZQJUNxXSPaPkUzBgVyVT9ZRxWi84Mw==",
-    "publishedAt": "2026-12-21T15:52:07.788Z",
+    "version": "0.8.4",
+    "integrity": "sha512-nKYqJFuvyDuyEqlI20lO72plQhFXBQjJxN++tROFrh4LMfXSIfGL8aFa3ylIf6KXVhwAengf0rA9ThZCBpbcRA==",
+    "publishedAt": "2026-12-23T12:42:21.784Z",
     "license": "MIT",
     "range": null,
     "homepage": "https://github.com/hkkz9522/dsh-session-manager",
@@ -1415,7 +1540,7 @@
     "directory": null,
     "author": null,
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:27:57.378Z",
+    "reviewedAt": "2026-12-28T13:40:45.460Z",
     "tools": [],
     "promptChars": 0,
     "hosts": [],
@@ -1445,24 +1570,24 @@
   },
   "@240xu/dsh-message-ops": {
    "accepted": {
-    "version": "0.79.1",
-    "integrity": "sha512-asntl4vvTySK5omT76fzyaweVOV6fGqu1u9Ks6tWzJVOSelIr9PAjyKyRXPoLGH3uYOxUpZt9DpAaVRD+/qylA==",
-    "publishedAt": "2026-12-22T12:01:30.550Z",
+    "version": "0.80.3",
+    "integrity": "sha512-0vdoe3A5P/ZxTyIjsu7tF31x/NrVLplHymQxjQOD9xS2CAY+Yt8vWbY9j33NK2OWn0OPYuMpyOAmWwGuZz2OUA==",
+    "publishedAt": "2026-12-25T11:59:10.352Z",
     "license": "MIT",
-    "range": "^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.2.2-rc.5 || ^0.2.3-alpha.3 || ^0.3.0-alpha.1",
+    "range": "^0.3.0-alpha.1 || ^0.4.0-alpha.1",
     "homepage": "https://github.com/240xu/dsh-message-ops#readme",
     "repository": "git+https://github.com/240xu/dsh-message-ops.git",
     "directory": null,
     "author": "240xu",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:27:51.604Z",
+    "reviewedAt": "2026-12-28T13:41:52.697Z",
     "tools": [],
     "promptChars": 0,
     "hosts": [],
     "builds": [
      "protobufjs@7.6.6",
      "koffi@3.1.1",
-     "@deepseek-ai/dsh-subprocess-local@0.3.0-rc.4",
+     "@deepseek-ai/dsh-subprocess-local@0.4.0-rc.1",
      "node-pty@1.2.0-beta.15"
     ]
    },
@@ -1470,17 +1595,17 @@
   },
   "dsh-notify-me": {
    "accepted": {
-    "version": "1.28.16",
-    "integrity": "sha512-aMzixpvLsz36Xiz9RbJZFTBkw/AASBp8bn3gePJivuNWC7SWLTgyartcswFEBIc53hESvmlQ4j0j6CA0liuXIw==",
-    "publishedAt": "2026-12-22T14:20:02.483Z",
+    "version": "1.28.18",
+    "integrity": "sha512-pdoTHK9Hfsyx57+WKscOPj5uhpwLz7dd9NavIbrcCyCiEe1qpqBH3FM7BJXC3ZDwRnR9oJwNCAJAfZvtCpcOzw==",
+    "publishedAt": "2026-12-24T15:08:19.583Z",
     "license": "MIT",
-    "range": "^0.1.0-rc.6 || ^0.1.1-rc.2 || ^0.1.2-rc.1 || ^0.1.5-rc.1 || >=0.1.6-alpha.2 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-0 <0.4.0-0",
+    "range": "^0.1.0-rc.6 || ^0.1.1-rc.2 || ^0.1.2-rc.1 || ^0.1.5-rc.1 || >=0.1.6-alpha.2 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-0 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
     "homepage": "https://github.com/chromoany/dsh-notify-me#readme",
     "repository": "git+https://github.com/chromoany/dsh-notify-me.git",
     "directory": null,
     "author": "chromoany",
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:27:52.676Z",
+    "reviewedAt": "2026-12-28T13:41:37.470Z",
     "tools": [],
     "promptChars": 0,
     "hosts": [],
@@ -1536,8 +1661,8 @@
   "dsh-chat-import": {
    "accepted": null,
    "left": {
-    "version": "0.26.10",
-    "reason": "装不上：它依赖的 `@deepseek-ai/dsh-llm` 在 npm 上没有能用的版本",
+    "version": "0.27.0",
+    "reason": "装不上：它依赖的 `@deepseek-ai/dsh-invariants` 在 npm 上没有能用的版本",
     "certain": true
    }
   },
@@ -1618,9 +1743,9 @@
   },
   "dsh-bloom-theme": {
    "accepted": {
-    "version": "0.34.0",
-    "integrity": "sha512-VQ9ncbnfxwrGEHigcKgm77jDyEPQC6ir+NMRgc6Ml/tGcXb75qnaX16IUyz24l4IxRkZySmqyS820825Z9L+Ng==",
-    "publishedAt": "2026-12-17T16:53:10.622Z",
+    "version": "0.35.3",
+    "integrity": "sha512-CFWkTe6dpCmQDozXlM/GLH8eCLcbhUUlnMOr9i2tevPrkM3YMrR490ldsqN2ADU7gGvu8za9rzMdrw8KPyx8Wg==",
+    "publishedAt": "2026-12-25T09:59:40.365Z",
     "license": "MIT",
     "range": ">=0.2.2-rc.1",
     "homepage": "https://github.com/webkubor/dsh-bloom-theme#readme",
@@ -1628,7 +1753,7 @@
     "directory": null,
     "author": null,
     "dsh": "0.3.0-rc.4",
-    "reviewedAt": "2026-12-25T23:28:33.569Z",
+    "reviewedAt": "2026-12-28T13:41:28.681Z",
     "tools": [],
     "promptChars": 0,
     "hosts": [],
